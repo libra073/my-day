@@ -1,0 +1,332 @@
+/* ══════════════════════════════════════════════════════════════════
+   DARK RECONCILIATION LAYER — imported last in the bundle.
+   The design system grew theme-agnostic `html[data-theme]` rules with
+   white `!important` fills that also match in dark mode, plus slate
+   text colors with no dark counterpart. This file supplies the
+   obsidian-violet equivalents for exactly those surfaces. Light mode
+   is never touched: every selector here is dark-scoped.
+   ══════════════════════════════════════════════════════════════════ */
+
+/* ── Typography: slate text that would vanish on obsidian ── */
+html[data-theme="dark"] #root .master-slab-title,
+html[data-theme="dark"] #root .mkt-title,
+html[data-theme="dark"] #root .celebration-couple-name,
+html[data-theme="dark"] #root .budget-target-amount,
+html[data-theme="dark"] #root .nav-brand,
+html[data-theme="dark"] #root .nav-brand:hover,
+html[data-theme="dark"] #root .nav-brand-name {
+  color: #f8fafc !important;
+}
+
+html[data-theme="dark"] #root .nav-brand-tag,
+html[data-theme="dark"] #root .nav-link,
+html[data-theme="dark"] #root .budget-stat-label {
+  color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"] #root .nav-link:hover {
+  color: #f8fafc !important;
+  background: rgba(48, 32, 84, 0.5) !important;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.14) !important;
+}
+
+/* ── Global form controls (covers vendor, booking, admin inputs) ── */
+html[data-theme="dark"] #root input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+html[data-theme="dark"] #root select,
+html[data-theme="dark"] #root textarea,
+html[data-theme="dark"] #root .liquid-pill-input {
+  color: #eae6ff !important;
+  background: rgba(34, 24, 62, 0.66) !important;
+  border-color: rgba(190, 165, 255, 0.28) !important;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.12),
+    0 4px 14px rgba(0, 0, 0, 0.35) !important;
+}
+
+html[data-theme="dark"] #root input::placeholder,
+html[data-theme="dark"] #root textarea::placeholder,
+html[data-theme="dark"] #root .liquid-pill-input::placeholder {
+  color: #a79bc8 !important;
+}
+
+html[data-theme="dark"] #root input:focus,
+html[data-theme="dark"] #root textarea:focus,
+html[data-theme="dark"] #root select:focus {
+  background: rgba(44, 30, 80, 0.75) !important;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.16),
+    0 0 0 3px rgba(124, 92, 252, 0.28) !important;
+}
+
+/* ── Liquid glass pills, chips, droplets ── */
+html[data-theme="dark"] #root .liquid-glass-pill,
+html[data-theme="dark"] #root .liquid-check-pill,
+html[data-theme="dark"] #root .strip-badge-premium {
+  color: #eae6ff !important;
+  background: rgba(48, 32, 84, 0.5) !important;
+  border-color: rgba(190, 165, 255, 0.28) !important;
+  box-shadow:
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.14),
+    0 4px 14px rgba(0, 0, 0, 0.4) !important;
+}
+
+html[data-theme="dark"] #root .liquid-bubble,
+html[data-theme="dark"] #root .liquid-icon-btn {
+  background: rgba(34, 24, 62, 0.66) !important;
+  border-color: rgba(190, 165, 255, 0.28) !important;
+  color: #eae6ff !important;
+  box-shadow:
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.14),
+    0 6px 18px rgba(0, 0, 0, 0.4) !important;
+}
+
+html[data-theme="dark"] #root .liquid-bubble:hover,
+html[data-theme="dark"] #root .liquid-icon-btn:hover {
+  background: rgba(48, 32, 84, 0.72) !important;
+  box-shadow:
+    inset 0 2px 2px rgba(255, 255, 255, 0.2),
+    0 10px 24px rgba(0, 0, 0, 0.5) !important;
+}
+
+html[data-theme="dark"] #root .liquid-water-droplet {
+  background: rgba(34, 24, 62, 0.72) !important;
+  color: #eae6ff !important;
+  box-shadow:
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.18),
+    0 3px 8px rgba(0, 0, 0, 0.45);
+}
+
+html[data-theme="dark"] #root .liquid-water-droplet::before {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+html[data-theme="dark"] #root .liquid-water-droplet:hover {
+  box-shadow:
+    inset 0 3px 4px rgba(255, 255, 255, 0.25),
+    0 16px 30px -3px rgba(0, 0, 0, 0.55);
+}
+
+/* ── Tab capsules / language toggles ── */
+html[data-theme="dark"] #root .liquid-tab-capsule button:hover,
+html[data-theme="dark"] #root .lang-toggle-btn:hover {
+  color: #f8fafc !important;
+}
+
+html[data-theme="dark"] #root .liquid-tab-capsule button.is-active,
+html[data-theme="dark"] #root .liquid-tab-capsule .tab-btn.is-active,
+html[data-theme="dark"] #root .lang-toggle-btn.is-active {
+  background: rgba(48, 32, 84, 0.62) !important;
+  color: #f8fafc !important;
+  box-shadow:
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.16),
+    0 4px 12px rgba(0, 0, 0, 0.45) !important;
+}
+
+/* ── White hover states that would flash ── */
+html[data-theme="dark"] #root .btn-liquid-white:hover,
+html[data-theme="dark"] #root .btn-upgrade-plan:hover {
+  background: rgba(58, 40, 96, 0.65) !important;
+  box-shadow:
+    inset 0 2px 2px rgba(255, 255, 255, 0.18),
+    0 12px 28px -4px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* ── Hero search dock ── */
+html[data-theme="dark"] #root .hero-popular-pill {
+  background: rgba(34, 24, 62, 0.55) !important;
+  border-color: rgba(190, 165, 255, 0.28) !important;
+  color: #eae6ff !important;
+  box-shadow:
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.12),
+    0 4px 12px rgba(0, 0, 0, 0.4) !important;
+}
+
+html[data-theme="dark"] #root .hero-popular-pill:hover {
+  background: rgba(48, 32, 84, 0.6) !important;
+  box-shadow:
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.18),
+    0 8px 18px rgba(0, 0, 0, 0.45) !important;
+}
+
+html[data-theme="dark"] #root .hero-field {
+  background: rgba(34, 24, 62, 0.55);
+}
+
+html[data-theme="dark"] #root .hero-field.is-active,
+html[data-theme="dark"] #root .hero-field:focus-within {
+  background: rgba(44, 30, 80, 0.7) !important;
+  box-shadow: 0 0 0 2px rgba(124, 92, 252, 0.4), inset 0 1px 1.5px rgba(255, 255, 255, 0.14);
+}
+
+html[data-theme="dark"] #root .nav-mobile-toggle {
+  background: rgba(34, 24, 62, 0.66) !important;
+  border-color: rgba(190, 165, 255, 0.28) !important;
+  color: #eae6ff !important;
+  box-shadow: inset 0 1px 1.5px rgba(255, 255, 255, 0.14), 0 4px 12px rgba(0, 0, 0, 0.45) !important;
+}
+
+html[data-theme="dark"] #root .site-header.is-scrolled {
+  background: rgba(16, 12, 32, 0.72);
+}
+
+/* ── Auth surfaces (modal shell, onboarding, close pucks) ── */
+html[data-theme="dark"] #root .ax-close,
+html[data-theme="dark"] #root .axp-close {
+  background: rgba(34, 24, 62, 0.6) !important;
+  color: #d9ccff !important;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
+    0 0 0 0.5px rgba(190, 165, 255, 0.2) !important;
+}
+
+html[data-theme="dark"] #root .ax-close:hover,
+html[data-theme="dark"] #root .axp-close:hover {
+  background: rgba(48, 32, 84, 0.6) !important;
+}
+
+html[data-theme="dark"] #root .ax-input:focus-within {
+  background: rgba(44, 30, 80, 0.72) !important;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
+    inset 0 0 0 1px rgba(124, 92, 252, 0.55),
+    0 0 0 3px rgba(124, 92, 252, 0.22) !important;
+}
+
+html[data-theme="dark"] #root .axp-card {
+  background-color: rgba(30, 20, 54, 0.82) !important;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%) !important;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
+    inset 0 0 0 1px rgba(190, 165, 255, 0.18),
+    0 50px 100px -50px rgba(0, 0, 0, 0.9) !important;
+}
+
+html[data-theme="dark"] #root .axp-icon {
+  color: #80b3ff !important;
+  background-image: linear-gradient(180deg, rgba(58, 40, 96, 0.9), rgba(34, 24, 62, 0.85)) !important;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.18),
+    inset 0 0 0 1px rgba(124, 92, 252, 0.35),
+    0 14px 30px -18px rgba(0, 0, 0, 0.8) !important;
+}
+
+html[data-theme="dark"] #root .axp-secondary {
+  color: #eae6ff !important;
+  background: rgba(34, 24, 62, 0.6) !important;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
+    inset 0 0 0 1px rgba(190, 165, 255, 0.22) !important;
+}
+
+html[data-theme="dark"] #root .axp-secondary:hover {
+  background: rgba(48, 32, 84, 0.6) !important;
+}
+
+html[data-theme="dark"] #root .ax-inline-link--muted:hover {
+  color: #c9b6ff !important;
+}
+
+/* ── Vendor program ── */
+html[data-theme="dark"] #root .vp-eyebrow,
+html[data-theme="dark"] #root .vp-hero__caption,
+html[data-theme="dark"] #root .vp-benefit__tag {
+  color: #c9b6ff !important;
+  background: rgba(34, 24, 62, 0.55) !important;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
+    inset 0 0 0 1px rgba(190, 165, 255, 0.24) !important;
+}
+
+html[data-theme="dark"] #root .vp-benefit__icon {
+  background: rgba(34, 24, 62, 0.6) !important;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.16),
+    inset 0 0 0 1px rgba(190, 165, 255, 0.26),
+    0 6px 14px -10px rgba(0, 0, 0, 0.7) !important;
+}
+
+html[data-theme="dark"] #root .vp-hero__frame,
+html[data-theme="dark"] #root .vp-quote__photo {
+  box-shadow:
+    inset 0 0 0 1px rgba(190, 165, 255, 0.22),
+    0 30px 60px -34px rgba(0, 0, 0, 0.75) !important;
+}
+
+html[data-theme="dark"] #root .vp-hero__frame--inset {
+  box-shadow:
+    inset 0 0 0 1px rgba(190, 165, 255, 0.26),
+    0 24px 50px -26px rgba(0, 0, 0, 0.8) !important;
+}
+
+html[data-theme="dark"] #root .vp-btn--primary,
+html[data-theme="dark"] #root .vp-submit {
+  box-shadow:
+    inset 0 1.2px 0 0 rgba(255, 255, 255, 0.3),
+    inset 0 -2px 4px 0 rgba(0, 26, 80, 0.4),
+    0 0 0 0.5px rgba(0, 40, 110, 0.5),
+    0 14px 30px -14px rgba(0, 102, 238, 0.7) !important;
+}
+
+/* ── Portfolio cards ── */
+html[data-theme="dark"] #root .pf-card {
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.16),
+    0 24px 48px -26px rgba(0, 0, 0, 0.6) !important;
+}
+
+html[data-theme="dark"] #root .pf-card__venue {
+  color: #eae6ff !important;
+  background: rgba(34, 24, 62, 0.6) !important;
+  box-shadow: inset 0 0 0 1px rgba(190, 165, 255, 0.24) !important;
+}
+
+html[data-theme="dark"] #root .pf-card__arrow {
+  color: #eae6ff !important;
+  background: rgba(34, 24, 62, 0.66) !important;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.16),
+    0 6px 14px -8px rgba(0, 0, 0, 0.6) !important;
+}
+
+/* ── Clay auth badges ── */
+html[data-theme="dark"] #root .clay-app-badge {
+  background: rgba(34, 24, 62, 0.66) !important;
+  color: #eae6ff !important;
+}
+
+html[data-theme="dark"] #root .cl-user__avatar {
+  border-color: rgba(190, 165, 255, 0.28) !important;
+}
+
+/* ── Back-to-top puck rims ── */
+html[data-theme="dark"] #root .lg-back-to-top.is-visible {
+  background: rgba(34, 24, 62, 0.62) !important;
+  border-color: rgba(190, 165, 255, 0.28) !important;
+  box-shadow:
+    inset 0 1.5px 0 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1.25px 1.5px 0 rgba(0, 0, 0, 0.35),
+    inset 0 0 0 1px rgba(190, 165, 255, 0.16),
+    0 18px 34px -12px rgba(0, 0, 0, 0.6) !important;
+}
+
+/* ── Inline-style rescue: components that hardcode ink colors ── */
+html[data-theme="dark"] #root [style*="1e1b4b"] {
+  color: #eae6ff !important;
+}
+
+html[data-theme="dark"] #root [style*="64748b"] {
+  color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"] #root .ax-role {
+  background: rgba(34, 24, 62, 0.55) !important;
+  box-shadow: inset 0 0 0 1px rgba(190, 165, 255, 0.2) !important;
+}
+
+html[data-theme="dark"] #root .ax-role__btn {
+  color: #c9b6ff !important;
+}
+
+html[data-theme="dark"] #root .ax-role__btn.is-active {
+  color: #2a1a4a !important;
+}

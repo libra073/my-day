@@ -7,7 +7,8 @@
 
 :root,
 html:not([data-theme="dark"]) {
-  /* â”€â”€ 1. Singular Noble Sapphire Identity (Restrained, High-Status Accent) â”€â”€ */
+  color-scheme: light;
+  /* ── 1. Singular Noble Sapphire Identity (Restrained, High-Status Accent) ── */
   --liquid-sapphire-600: #0052CC;
   --liquid-sapphire-500: #0066EE;
   /* Core MY DAY Brand Identity */
@@ -20,37 +21,37 @@ html:not([data-theme="dark"]) {
   /* Material A: Ultra-Thin Crystal Lens (True optical glass fill, high transmission) */
   --lens-bg: rgba(255, 255, 255, 0.16);
   --lens-hover-bg: rgba(255, 255, 255, 0.24);
-  --lens-blur: blur(24px) saturate(190%) brightness(102%);
+  --lens-blur: blur(24px) saturate(150%);
   --lens-border: 1px solid rgba(255, 255, 255, 0.35);
-  --lens-highlight: inset 0 1.25px 0 0 rgba(255, 255, 255, 0.85);
+  --lens-highlight: inset 0 1.25px 0 0 rgba(255, 255, 255, 0.60);
 
   /* Material B: Structural Solid Glass Slab (VisionOS Platter depth) */
   --slab-bg: rgba(255, 255, 255, 0.14);
-  --slab-blur: blur(36px) saturate(200%) brightness(102%);
+  --slab-blur: blur(36px) saturate(155%);
   --slab-border: 1px solid rgba(255, 255, 255, 0.28);
   --slab-shadow:
-    inset 0 1.5px 0 0 rgba(255, 255, 255, 0.85),
+    inset 0 1.5px 0 0 rgba(255, 255, 255, 0.60),
     inset 0 -1px 1px 0 rgba(0, 0, 0, 0.04),
     0 24px 60px -16px rgba(0, 30, 80, 0.09),
     0 4px 16px -2px rgba(0, 30, 80, 0.03);
 
   /* Material C: Floating Liquid Dock Substrate (Thick refractive meniscus) */
   --dock-bg: rgba(255, 255, 255, 0.22);
-  --dock-blur: blur(44px) saturate(210%) brightness(103%);
+  --dock-blur: blur(44px) saturate(160%);
   --dock-border: 1px solid rgba(255, 255, 255, 0.40);
   --dock-shadow:
-    inset 0 1.5px 0 0 rgba(255, 255, 255, 0.95),
+    inset 0 1.5px 0 0 rgba(255, 255, 255, 0.65),
     inset 0 -1.5px 2px 0 rgba(0, 0, 0, 0.05),
     0 32px 80px -18px rgba(0, 30, 80, 0.12),
     0 8px 24px -4px rgba(0, 30, 80, 0.04);
 
   /* Material D: Recessed Optical Control (Concave inner reflection tray) */
   --control-bg: rgba(255, 255, 255, 0.15);
-  --control-blur: blur(16px) saturate(170%);
+  --control-blur: blur(16px) saturate(145%);
   --control-border: 1px solid rgba(255, 255, 255, 0.32);
   --control-inner-shadow:
     inset 0 2px 4px 0 rgba(15, 23, 42, 0.04),
-    inset 0 -1px 1.5px 0 rgba(255, 255, 255, 0.70);
+    inset 0 -1px 1.5px 0 rgba(255, 255, 255, 0.55);
 
   /* Material E: Specular Liquid Puck (Dense tactile button, meniscus light) */
   --puck-bg: linear-gradient(180deg, #1A75FF 0%, #0066EE 60%, #0052CC 100%);
@@ -150,7 +151,8 @@ html:not([data-theme="dark"]) {
    â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 html[data-theme="dark"],
 [data-theme="dark"] {
-  /* â”€â”€ 1. Singular Noble Sapphire Identity (Luminous Night State) â”€â”€ */
+  color-scheme: dark;
+  /* ── 1. Singular Noble Sapphire Identity (Luminous Night State) ── */
   --liquid-sapphire-600: #1A75FF;
   --liquid-sapphire-500: #2980FF;
   --liquid-sapphire-400: #5297FF;
@@ -160,14 +162,14 @@ html[data-theme="dark"],
 
   /* â”€â”€ 2. Distinct Glass Material Parameters (Dark Optics) â”€â”€ */
   /* Material A: Ultra-Thin Crystal Lens (Dark) */
-  --lens-bg: rgba(18, 26, 44, 0.32);
-  --lens-blur: blur(24px) saturate(190%);
+  --lens-bg: rgba(18, 26, 44, 0.40);
+  --lens-blur: blur(24px) saturate(150%);
   --lens-border: 1px solid rgba(255, 255, 255, 0.14);
   --lens-highlight: inset 0 1.25px 0 0 rgba(255, 255, 255, 0.24);
 
   /* Material B: Structural Solid Glass Slab (Dark) */
-  --slab-bg: rgba(14, 20, 34, 0.28);
-  --slab-blur: blur(34px) saturate(180%) contrast(105%);
+  --slab-bg: rgba(14, 20, 34, 0.36);
+  --slab-blur: blur(34px) saturate(150%);
   --slab-border: 1px solid rgba(255, 255, 255, 0.12);
   --slab-shadow:
     inset 0 1.25px 0 0 rgba(255, 255, 255, 0.22),
@@ -176,8 +178,8 @@ html[data-theme="dark"],
     0 4px 14px -2px rgba(0, 0, 0, 0.55);
 
   /* Material C: Floating Liquid Dock Substrate (Dark) */
-  --dock-bg: rgba(10, 15, 26, 0.42);
-  --dock-blur: blur(44px) saturate(220%) brightness(102%);
+  --dock-bg: rgba(10, 15, 26, 0.50);
+  --dock-blur: blur(44px) saturate(155%);
   --dock-border: 1px solid rgba(255, 255, 255, 0.14);
   --dock-shadow:
     inset 0 1.25px 0 0 rgba(255, 255, 255, 0.25),
@@ -186,7 +188,7 @@ html[data-theme="dark"],
     0 8px 28px -4px rgba(0, 0, 0, 0.70);
 
   /* Material D: Recessed Optical Control (Dark) */
-  --control-bg: rgba(14, 20, 34, 0.32);
+  --control-bg: rgba(14, 20, 34, 0.42);
   --control-blur: blur(16px) saturate(150%);
   --control-border: 1px solid rgba(255, 255, 255, 0.12);
   --control-inner-shadow:
@@ -197,7 +199,7 @@ html[data-theme="dark"],
   --puck-bg: linear-gradient(180deg, #3385FF 0%, #2980FF 60%, #1A75FF 100%);
   --puck-hover: linear-gradient(180deg, #4D94FF 0%, #388CFF 60%, #247FFF 100%);
   --puck-shadow:
-    inset 0 1px 1.5px 0 rgba(255, 255, 255, 0.60),
+    inset 0 1px 1.5px 0 rgba(255, 255, 255, 0.32),
     inset 0 -1.5px 2px 0 rgba(0, 20, 60, 0.6),
     0 8px 26px -4px rgba(41, 128, 255, 0.45),
     0 2px 6px 0 rgba(41, 128, 255, 0.20);
@@ -228,9 +230,9 @@ html[data-theme="dark"],
   --clay-ink-2: #E2E8F0;
   --clay-muted: #94A3B8;
   --clay-line: rgba(255, 255, 255, 0.13);
-  --clay-lav: #1E293B;
-  --clay-lav-soft: #0F172A;
-  --clay-lav-tint: #1E293B;
+  --clay-lav: #2A2145;
+  --clay-lav-soft: #171029;
+  --clay-lav-tint: #241B3C;
   --clay-purple: var(--liquid-sapphire-400);
   --clay-purple-deep: var(--liquid-sapphire-500);
 
@@ -293,6 +295,8 @@ body[data-theme="dark"] {
     radial-gradient(80% 60% at 50% -5%, rgba(0, 102, 238, 0.32) 0%, rgba(0, 50, 160, 0.14) 50%, transparent 80%),
     radial-gradient(55% 45% at 10% 28%, rgba(26, 117, 255, 0.20) 0%, transparent 65%),
     radial-gradient(60% 50% at 90% 48%, rgba(0, 199, 190, 0.16) 0%, transparent 65%),
+    radial-gradient(48% 40% at 88% 12%, rgba(124, 92, 252, 0.16) 0%, transparent 62%),
+    radial-gradient(46% 38% at 12% 86%, rgba(244, 114, 182, 0.10) 0%, transparent 60%),
     radial-gradient(65% 55% at 50% 82%, rgba(15, 30, 70, 0.75) 0%, transparent 75%),
     linear-gradient(180deg, #060913 0%, #090E1A 50%, #0C1424 100%) !important;
   background-attachment: fixed !important;
@@ -450,11 +454,11 @@ html[data-theme="dark"] .caustic-cyan-lower {
 .vd-badge,
 .utask-chip {
   background: var(--lens-bg) !important;
-  -webkit-backdrop-filter: blur(14px) saturate(200%) brightness(104%) !important;
-  backdrop-filter: blur(14px) saturate(200%) brightness(104%) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(158%) !important;
+  backdrop-filter: blur(14px) saturate(158%) !important;
   border: 1px solid rgba(255, 255, 255, 0.38) !important;
   box-shadow:
-    inset 0 1.25px 0 0 rgba(255, 255, 255, 0.90),
+    inset 0 1.25px 0 0 rgba(255, 255, 255, 0.62),
     inset 0 -1px 1px 0 rgba(0, 0, 0, 0.03),
     0 8px 24px -4px rgba(0, 30, 80, 0.06) !important;
   border-radius: 9999px !important;
@@ -493,11 +497,11 @@ html[data-theme="dark"] .cl-header {
 .celebration-budget-card,
 .clay-stat-tile {
   background: var(--slab-bg) !important;
-  -webkit-backdrop-filter: blur(28px) saturate(190%) contrast(102%) !important;
-  backdrop-filter: blur(28px) saturate(190%) contrast(102%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(158%) !important;
+  backdrop-filter: blur(28px) saturate(158%) !important;
   border: 1px solid rgba(255, 255, 255, 0.32) !important;
   box-shadow:
-    inset 0 1.5px 0 0 rgba(255, 255, 255, 0.88),
+    inset 0 1.5px 0 0 rgba(255, 255, 255, 0.62),
     inset 0 -1px 1.5px 0 rgba(0, 40, 100, 0.03),
     0 20px 48px -12px rgba(0, 30, 80, 0.08),
     0 4px 12px -2px rgba(0, 30, 80, 0.03) !important;
@@ -524,11 +528,11 @@ html[data-theme="dark"] .glass-slab {
 .hero-popover,
 .cl-dropdown {
   background: rgba(240, 246, 255, 0.35) !important;
-  -webkit-backdrop-filter: blur(32px) saturate(180%) contrast(104%) !important;
-  backdrop-filter: blur(32px) saturate(180%) contrast(104%) !important;
+  -webkit-backdrop-filter: blur(32px) saturate(158%) !important;
+  backdrop-filter: blur(32px) saturate(158%) !important;
   border: 1px solid rgba(255, 255, 255, 0.38) !important;
   box-shadow:
-    inset 0 1.25px 0 0 rgba(255, 255, 255, 0.85),
+    inset 0 1.25px 0 0 rgba(255, 255, 255, 0.62),
     inset 0 -1px 2px 0 rgba(0, 0, 0, 0.04),
     0 24px 60px -14px rgba(0, 30, 80, 0.10),
     0 8px 24px -4px rgba(0, 30, 80, 0.04) !important;
@@ -555,7 +559,7 @@ html[data-theme="dark"] .hero-popover {
   position: relative !important;
   border: 1px solid rgba(255, 255, 255, 0.35) !important;
   box-shadow:
-    inset 0 1.75px 0 0 rgba(255, 255, 255, 0.95),
+    inset 0 1.75px 0 0 rgba(255, 255, 255, 0.62),
     inset 0 -1.5px 1.5px 0 rgba(0, 40, 100, 0.04),
     0 24px 60px -14px rgba(0, 30, 80, 0.09),
     0 4px 16px -2px rgba(0, 30, 80, 0.03) !important;
@@ -577,11 +581,11 @@ html[data-theme="dark"] .liquid-material-reflective-edge {
 .liquid-material-illuminated,
 .ai-glass-showcase {
   background: var(--slab-bg) !important;
-  -webkit-backdrop-filter: blur(32px) saturate(200%) brightness(103%) !important;
-  backdrop-filter: blur(32px) saturate(200%) brightness(103%) !important;
+  -webkit-backdrop-filter: blur(32px) saturate(158%) !important;
+  backdrop-filter: blur(32px) saturate(158%) !important;
   border: 1.25px solid rgba(0, 102, 238, 0.25) !important;
   box-shadow:
-    inset 0 1.5px 2px 0 rgba(255, 255, 255, 0.95),
+    inset 0 1.5px 2px 0 rgba(255, 255, 255, 0.62),
     inset 0 0 24px 0 rgba(0, 102, 238, 0.10),
     0 24px 64px -14px rgba(0, 102, 238, 0.16),
     0 8px 24px -4px rgba(0, 102, 238, 0.08) !important;
@@ -616,11 +620,11 @@ html[data-theme="dark"] .ai-glass-showcase {
 .trust-panel,
 .home-contact-card {
   background: var(--dock-bg) !important;
-  -webkit-backdrop-filter: blur(36px) saturate(200%) brightness(104%) !important;
-  backdrop-filter: blur(36px) saturate(200%) brightness(104%) !important;
+  -webkit-backdrop-filter: blur(36px) saturate(158%) !important;
+  backdrop-filter: blur(36px) saturate(158%) !important;
   border: 1px solid rgba(255, 255, 255, 0.34) !important;
   box-shadow:
-    inset 0 1.75px 0 0 rgba(255, 255, 255, 0.92),
+    inset 0 1.75px 0 0 rgba(255, 255, 255, 0.62),
     inset 0 -1.5px 2px 0 rgba(0, 0, 0, 0.04),
     0 28px 70px -16px rgba(0, 30, 80, 0.10),
     0 8px 24px -4px rgba(0, 30, 80, 0.04) !important;
@@ -1387,7 +1391,7 @@ html[data-theme="dark"] .cl-drawer__foot {
   align-items: center !important;
   gap: 0.4rem !important;
   box-shadow:
-    inset 0 1.25px 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 1.25px 1px 0 rgba(255, 255, 255, 0.62),
     0 20px 48px -12px rgba(15, 23, 42, 0.10) !important;
 }
 
@@ -1529,8 +1533,8 @@ html[data-theme="dark"] .hero-field-interactive.is-active {
   position: fixed !important;
   inset: 0 !important;
   background: rgba(7, 11, 18, 0.55) !important;
-  -webkit-backdrop-filter: blur(12px) saturate(180%) !important;
-  backdrop-filter: blur(12px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(158%) !important;
+  backdrop-filter: blur(12px) saturate(158%) !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -1603,8 +1607,8 @@ html[data-theme="dark"] .button:not(.btn-primary):hover {
   max-width: 1040px !important;
   margin: 0 auto 1.5rem !important;
   background: var(--dock-bg) !important;
-  -webkit-backdrop-filter: blur(36px) saturate(200%) brightness(104%) !important;
-  backdrop-filter: blur(36px) saturate(200%) brightness(104%) !important;
+  -webkit-backdrop-filter: blur(36px) saturate(158%) !important;
+  backdrop-filter: blur(36px) saturate(158%) !important;
   border: 1px solid rgba(255, 255, 255, 0.38) !important;
   border-radius: 9999px !important;
   padding: 0.55rem 0.75rem !important;
@@ -1612,7 +1616,7 @@ html[data-theme="dark"] .button:not(.btn-primary):hover {
   align-items: center !important;
   gap: 0.5rem !important;
   box-shadow:
-    inset 0 1.75px 0 0 rgba(255, 255, 255, 0.92),
+    inset 0 1.75px 0 0 rgba(255, 255, 255, 0.62),
     inset 0 -1.5px 2px 0 rgba(0, 50, 150, 0.04),
     0 28px 70px -16px rgba(0, 30, 80, 0.10),
     0 8px 24px -4px rgba(0, 30, 80, 0.04) !important;
@@ -1737,7 +1741,7 @@ html[data-theme="dark"] .hero-headline-liquid-shimmer {
 .hero-glass-puck:hover {
   transform: translateY(-1.5px) scale(1.02) !important;
   box-shadow:
-    inset 0 1.5px 2px 0 rgba(255, 255, 255, 0.85),
+    inset 0 1.5px 2px 0 rgba(255, 255, 255, 0.62),
     inset 0 -1.5px 2px 0 rgba(0, 30, 90, 0.45),
     0 16px 36px -6px rgba(0, 102, 238, 0.55),
     0 4px 10px 0 rgba(0, 102, 238, 0.25) !important;
@@ -1785,8 +1789,8 @@ html[data-theme="dark"] .hero-headline-liquid-shimmer {
   max-width: 960px !important;
   margin: 2.25rem auto 0 !important;
   background: var(--lens-bg, rgba(255, 255, 255, 0.16)) !important;
-  -webkit-backdrop-filter: blur(24px) saturate(190%) !important;
-  backdrop-filter: blur(24px) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(158%) !important;
+  backdrop-filter: blur(24px) saturate(158%) !important;
   border: 1px solid rgba(255, 255, 255, 0.35) !important;
   border-radius: 9999px !important;
   padding: 0.75rem 1.75rem !important;
@@ -1795,7 +1799,7 @@ html[data-theme="dark"] .hero-headline-liquid-shimmer {
   gap: 1.5rem !important;
   align-items: center !important;
   box-shadow:
-    inset 0 1.25px 0 0 rgba(255, 255, 255, 0.88),
+    inset 0 1.25px 0 0 rgba(255, 255, 255, 0.62),
     0 16px 36px -10px rgba(0, 30, 80, 0.06) !important;
 }
 
@@ -1883,11 +1887,11 @@ html[data-theme="dark"] .hero-ribbon-icon-bubble {
   text-decoration: none !important;
   color: var(--app-text-primary) !important;
   background: linear-gradient(145deg, rgba(255, 255, 255, 0.30) 0%, rgba(255, 255, 255, 0.10) 100%) !important;
-  -webkit-backdrop-filter: blur(28px) saturate(200%) brightness(103%) !important;
-  backdrop-filter: blur(28px) saturate(200%) brightness(103%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(158%) !important;
+  backdrop-filter: blur(28px) saturate(158%) !important;
   border: 1px solid rgba(255, 255, 255, 0.42) !important;
   box-shadow:
-    inset 0 1.75px 0 0 rgba(255, 255, 255, 0.95),
+    inset 0 1.75px 0 0 rgba(255, 255, 255, 0.62),
     inset 0 -1.5px 2px 0 rgba(0, 20, 60, 0.03),
     inset 0 0 22px 0 rgba(0, 102, 238, 0.05),
     0 20px 48px -12px rgba(0, 30, 80, 0.10),
@@ -2309,7 +2313,7 @@ html[data-theme="dark"] .hero-editorial-shimmer {
   overflow: hidden !important;
   border: 1px solid rgba(255, 255, 255, 0.38) !important;
   box-shadow:
-    inset 0 1.5px 0 0 rgba(255, 255, 255, 0.90),
+    inset 0 1.5px 0 0 rgba(255, 255, 255, 0.62),
     0 32px 80px -20px rgba(0, 30, 80, 0.12),
     0 12px 28px -4px rgba(0, 50, 120, 0.04) !important;
 }
@@ -2392,11 +2396,11 @@ html[data-theme="dark"] .hero-photo-viewport {
 .hero-glass-instrument {
   position: relative !important;
   background: var(--dock-bg) !important;
-  -webkit-backdrop-filter: blur(34px) saturate(200%) brightness(104%) !important;
-  backdrop-filter: blur(34px) saturate(200%) brightness(104%) !important;
+  -webkit-backdrop-filter: blur(34px) saturate(158%) !important;
+  backdrop-filter: blur(34px) saturate(158%) !important;
   border: 1px solid rgba(255, 255, 255, 0.38) !important;
   box-shadow:
-    inset 0 1.75px 0 0 rgba(255, 255, 255, 0.92),
+    inset 0 1.75px 0 0 rgba(255, 255, 255, 0.62),
     inset 0 -1.5px 2px 0 rgba(0, 50, 120, 0.04),
     0 28px 70px -16px rgba(0, 30, 80, 0.10),
     0 8px 24px -4px rgba(0, 30, 80, 0.04) !important;
@@ -2479,8 +2483,8 @@ html[data-theme="dark"] .hero-glass-instrument {
    â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 .utask-greeting-card {
   background: var(--slab-bg) !important;
-  -webkit-backdrop-filter: blur(28px) saturate(190%) brightness(102%) !important;
-  backdrop-filter: blur(28px) saturate(190%) brightness(102%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(158%) !important;
+  backdrop-filter: blur(28px) saturate(158%) !important;
   border: 1px solid rgba(255, 255, 255, 0.35) !important;
   border-radius: 28px !important;
   padding: 2.25rem !important;
@@ -2489,7 +2493,7 @@ html[data-theme="dark"] .hero-glass-instrument {
   align-items: center !important;
   justify-content: space-between !important;
   box-shadow:
-    inset 0 1.5px 0 0 rgba(255, 255, 255, 0.90),
+    inset 0 1.5px 0 0 rgba(255, 255, 255, 0.62),
     inset 0 -1.5px 2px 0 rgba(0, 0, 0, 0.04),
     0 24px 50px -14px rgba(0, 30, 80, 0.08) !important;
 }
@@ -2512,8 +2516,8 @@ html[data-theme="dark"] .utask-greeting-card {
 
 .utask-stat-pill-card {
   background: var(--lens-bg) !important;
-  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
-  backdrop-filter: blur(20px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(158%) !important;
+  backdrop-filter: blur(20px) saturate(158%) !important;
   border: 1px solid rgba(255, 255, 255, 0.35) !important;
   border-radius: 22px !important;
   padding: 1.25rem 1.5rem !important;
@@ -2521,7 +2525,7 @@ html[data-theme="dark"] .utask-greeting-card {
   align-items: center !important;
   gap: 1.1rem !important;
   box-shadow:
-    inset 0 1.25px 0 0 rgba(255, 255, 255, 0.85),
+    inset 0 1.25px 0 0 rgba(255, 255, 255, 0.62),
     0 10px 24px -6px rgba(0, 30, 80, 0.05) !important;
 }
 
@@ -2576,14 +2580,14 @@ html[data-theme="dark"] .utask-stat-pill-card {
 .utask-meetings-card,
 .utask-profile-card {
   background: var(--slab-bg) !important;
-  -webkit-backdrop-filter: blur(28px) saturate(190%) !important;
-  backdrop-filter: blur(28px) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(158%) !important;
+  backdrop-filter: blur(28px) saturate(158%) !important;
   border: 1px solid rgba(255, 255, 255, 0.32) !important;
   border-radius: 26px !important;
   padding: 1.75rem !important;
   margin-bottom: 1.5rem !important;
   box-shadow:
-    inset 0 1.5px 0 0 rgba(255, 255, 255, 0.88),
+    inset 0 1.5px 0 0 rgba(255, 255, 255, 0.62),
     inset 0 -1px 1.5px 0 rgba(0, 40, 100, 0.03),
     0 20px 48px -12px rgba(0, 30, 80, 0.08) !important;
 }
@@ -2823,12 +2827,12 @@ html[data-theme="dark"] .mkt-trust-item {
   min-width: 260px;
   max-width: 320px;
   background: var(--dock-bg, rgba(255, 255, 255, 0.22)) !important;
-  -webkit-backdrop-filter: blur(32px) saturate(200%) brightness(103%) !important;
-  backdrop-filter: blur(32px) saturate(200%) brightness(103%) !important;
+  -webkit-backdrop-filter: blur(32px) saturate(158%) !important;
+  backdrop-filter: blur(32px) saturate(158%) !important;
   border: 1px solid rgba(255, 255, 255, 0.38) !important;
   border-radius: 20px;
   box-shadow:
-    inset 0 1.5px 0 0 rgba(255, 255, 255, 0.90),
+    inset 0 1.5px 0 0 rgba(255, 255, 255, 0.62),
     inset 0 -1px 1px 0 rgba(0, 0, 0, 0.04),
     0 20px 48px -8px rgba(0, 30, 80, 0.12) !important;
   overflow: hidden;
@@ -2989,12 +2993,12 @@ html[data-theme="dark"] .ai-checklist-badge-pill svg {
    â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 .ai-bubble {
   background: var(--lens-bg, rgba(255, 255, 255, 0.18)) !important;
-  -webkit-backdrop-filter: var(--lens-blur, blur(24px) saturate(190%)) !important;
-  backdrop-filter: var(--lens-blur, blur(24px) saturate(190%)) !important;
+  -webkit-backdrop-filter: var(--lens-blur, blur(24px) saturate(158%)) !important;
+  backdrop-filter: var(--lens-blur, blur(24px) saturate(158%)) !important;
   border: 1px solid rgba(255, 255, 255, 0.36) !important;
   border-radius: 22px 22px 22px 6px !important;
   box-shadow:
-    inset 0 1.25px 0 0 rgba(255, 255, 255, 0.85),
+    inset 0 1.25px 0 0 rgba(255, 255, 255, 0.62),
     inset 0 -1px 1px 0 rgba(0, 0, 0, 0.03),
     0 8px 24px -6px rgba(0, 30, 80, 0.06) !important;
   color: var(--app-text-primary, #0F172A) !important;
@@ -3210,8 +3214,8 @@ html[data-theme="dark"] .liquid-light-ribbon.ribbon-lower {
 .celebration-budget-card,
 .ai-glass-showcase,
 .trust-panel {
-  -webkit-backdrop-filter: blur(26px) saturate(195%) brightness(104%) !important;
-  backdrop-filter: blur(24px) saturate(195%) brightness(104%) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(158%) !important;
+  backdrop-filter: blur(24px) saturate(158%) !important;
 }
 
 html[data-theme="dark"] .glass-slab,
@@ -3220,19 +3224,19 @@ html[data-theme="dark"] .dash-vendor-card,
 html[data-theme="dark"] .celebration-budget-card,
 html[data-theme="dark"] .ai-glass-showcase,
 html[data-theme="dark"] .trust-panel {
-  -webkit-backdrop-filter: blur(30px) saturate(195%) brightness(106%) !important;
-  backdrop-filter: blur(28px) saturate(195%) brightness(106%) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(158%) !important;
+  backdrop-filter: blur(28px) saturate(158%) !important;
 }
 
 .hero-glass-instrument,
 .cl-header {
-  -webkit-backdrop-filter: blur(34px) saturate(210%) brightness(105%) !important;
-  backdrop-filter: blur(30px) saturate(210%) brightness(105%) !important;
+  -webkit-backdrop-filter: blur(34px) saturate(158%) !important;
+  backdrop-filter: blur(30px) saturate(158%) !important;
 }
 
 .hero-popover {
-  -webkit-backdrop-filter: blur(42px) saturate(215%) brightness(105%) !important;
-  backdrop-filter: blur(38px) saturate(215%) brightness(105%) !important;
+  -webkit-backdrop-filter: blur(42px) saturate(158%) !important;
+  backdrop-filter: blur(38px) saturate(158%) !important;
 }
 
 /* â”€â”€ 15.3 Defect 1 Fix: Clean Optical Hero Search Input (No Nested Gray Pill) â”€â”€ */
@@ -3328,7 +3332,7 @@ button.hero-cal-nav-btn,
   background: rgba(255, 255, 255, 0.78) !important;
   border: 1px solid rgba(0, 102, 238, 0.22) !important;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 1px 0 rgba(255, 255, 255, 0.62),
     0 2px 6px rgba(0, 30, 80, 0.08) !important;
   color: var(--app-text-primary) !important;
 }
@@ -3442,8 +3446,8 @@ html[data-theme="dark"] .pcard-featured,
 html[data-theme="dark"] .pcard-verified,
 html[data-theme="dark"] .btn-favorite-heart {
   background: rgba(10, 16, 28, 0.64) !important;
-  -webkit-backdrop-filter: blur(16px) saturate(190%) !important;
-  backdrop-filter: blur(16px) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(158%) !important;
+  backdrop-filter: blur(16px) saturate(158%) !important;
   border: 1px solid rgba(255, 255, 255, 0.36) !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.45),
@@ -3487,8 +3491,8 @@ html[data-theme="dark"] .btn-favorite-heart {
   inset: 0 !important;
   border-radius: inherit !important;
   background: var(--dock-bg) !important;
-  -webkit-backdrop-filter: blur(34px) saturate(210%) brightness(105%) !important;
-  backdrop-filter: blur(30px) saturate(210%) brightness(105%) !important;
+  -webkit-backdrop-filter: blur(34px) saturate(158%) !important;
+  backdrop-filter: blur(30px) saturate(158%) !important;
   z-index: 0 !important;
   pointer-events: none !important;
 }
@@ -3500,19 +3504,19 @@ html[data-theme="dark"] .btn-favorite-heart {
 
 .hero-popover {
   background: rgba(244, 249, 255, 0.72) !important;
-  -webkit-backdrop-filter: blur(42px) saturate(215%) brightness(104%) !important;
-  backdrop-filter: blur(38px) saturate(215%) brightness(104%) !important;
+  -webkit-backdrop-filter: blur(42px) saturate(158%) !important;
+  backdrop-filter: blur(38px) saturate(158%) !important;
   border: 1px solid rgba(255, 255, 255, 0.78) !important;
   box-shadow:
-    inset 0 1.5px 0 0 rgba(255, 255, 255, 0.95),
+    inset 0 1.5px 0 0 rgba(255, 255, 255, 0.62),
     0 32px 72px -12px rgba(0, 30, 80, 0.24),
     0 12px 28px -6px rgba(0, 20, 60, 0.12) !important;
 }
 
 html[data-theme="dark"] .hero-popover {
   background: rgba(8, 15, 30, 0.76) !important;
-  -webkit-backdrop-filter: blur(44px) saturate(215%) brightness(106%) !important;
-  backdrop-filter: blur(40px) saturate(215%) brightness(106%) !important;
+  -webkit-backdrop-filter: blur(44px) saturate(158%) !important;
+  backdrop-filter: blur(40px) saturate(158%) !important;
   border: 1px solid rgba(255, 255, 255, 0.22) !important;
   box-shadow:
     inset 0 1.5px 0 0 rgba(255, 255, 255, 0.28),
@@ -3528,8 +3532,8 @@ html[data-theme="dark"] .hero-popover {
 /* â”€â”€ 16.1 High-Transmission Refracting Popover Glass (True iOS 26 / visionOS Optics) â”€â”€ */
 .hero-popover {
   background: rgba(244, 250, 255, 0.44) !important;
-  -webkit-backdrop-filter: blur(42px) saturate(215%) brightness(105%) !important;
-  backdrop-filter: blur(28px) saturate(200%) brightness(1.04) !important;
+  -webkit-backdrop-filter: blur(42px) saturate(158%) !important;
+  backdrop-filter: blur(28px) saturate(158%) !important;
   border: 1px solid rgba(255, 255, 255, 0.82) !important;
   box-shadow:
     inset 0 1.75px 0 0 rgba(255, 255, 255, 0.98),
@@ -3540,8 +3544,8 @@ html[data-theme="dark"] .hero-popover {
 
 html[data-theme="dark"] .hero-popover {
   background: rgba(8, 15, 30, 0.52) !important;
-  -webkit-backdrop-filter: blur(44px) saturate(215%) brightness(106%) !important;
-  backdrop-filter: blur(28px) saturate(200%) brightness(1.04) !important;
+  -webkit-backdrop-filter: blur(44px) saturate(158%) !important;
+  backdrop-filter: blur(28px) saturate(158%) !important;
   border: 1px solid rgba(255, 255, 255, 0.26) !important;
   box-shadow:
     inset 0 1.5px 0 0 rgba(255, 255, 255, 0.35),
@@ -3557,10 +3561,10 @@ html[data-theme="dark"] .hero-popover {
 .celebration-budget-card,
 .ai-glass-showcase,
 .trust-panel {
-  -webkit-backdrop-filter: blur(28px) saturate(195%) brightness(104%) !important;
-  backdrop-filter: blur(28px) saturate(200%) brightness(1.04) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(158%) !important;
+  backdrop-filter: blur(28px) saturate(158%) !important;
   box-shadow:
-    inset 0 1.75px 0 0 rgba(255, 255, 255, 0.95),
+    inset 0 1.75px 0 0 rgba(255, 255, 255, 0.62),
     inset 0 -1.5px 2px 0 rgba(0, 113, 227, 0.12),
     0 24px 56px -14px rgba(0, 30, 80, 0.10),
     0 6px 18px -4px rgba(0, 30, 80, 0.05) !important;
@@ -3572,8 +3576,8 @@ html[data-theme="dark"] .dash-vendor-card,
 html[data-theme="dark"] .celebration-budget-card,
 html[data-theme="dark"] .ai-glass-showcase,
 html[data-theme="dark"] .trust-panel {
-  -webkit-backdrop-filter: blur(30px) saturate(195%) brightness(106%) !important;
-  backdrop-filter: blur(28px) saturate(200%) brightness(1.04) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(158%) !important;
+  backdrop-filter: blur(28px) saturate(158%) !important;
   box-shadow:
     inset 0 1.5px 0 0 rgba(255, 255, 255, 0.32),
     inset 0 -1.5px 2px 0 rgba(56, 189, 248, 0.16),
@@ -3583,8 +3587,8 @@ html[data-theme="dark"] .trust-panel {
 
 .hero-glass-instrument::before,
 .cl-header {
-  -webkit-backdrop-filter: blur(34px) saturate(210%) brightness(105%) !important;
-  backdrop-filter: blur(28px) saturate(200%) brightness(1.04) !important;
+  -webkit-backdrop-filter: blur(34px) saturate(158%) !important;
+  backdrop-filter: blur(28px) saturate(158%) !important;
 }
 
 /* â”€â”€ 16.3 Universal Pointer-Responsive Specular Glint Across All Glass Cards â”€â”€ */
@@ -3603,7 +3607,7 @@ html[data-theme="dark"] .trust-panel {
     rgba(255, 255, 255, 0.32) 0%,
     rgba(56, 189, 248, 0.08) 38%,
     transparent 70%
-  ) !important;
+ ) !important;
   opacity: 0.75 !important;
   transition: opacity 0.25s ease !important;
   z-index: 1 !important;
@@ -3619,7 +3623,7 @@ html[data-theme="dark"] .trust-panel::after {
     rgba(255, 255, 255, 0.14) 0%,
     rgba(56, 189, 248, 0.10) 38%,
     transparent 70%
-  ) !important;
+ ) !important;
 }
 
 
@@ -3636,8 +3640,8 @@ input.hero-input {
 
 .budget-slider-drawer {
   background: rgba(255, 255, 255, 0.72) !important;
-  -webkit-backdrop-filter: blur(20px) saturate(190%) !important;
-  backdrop-filter: blur(20px) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(158%) !important;
+  backdrop-filter: blur(20px) saturate(158%) !important;
   border: 1px solid rgba(255, 255, 255, 0.92) !important;
   box-shadow:
     inset 0 1.5px 0 0 #FFFFFF,
@@ -3778,11 +3782,11 @@ html[data-theme="dark"] .budget-slider-drawer {
 .checklist-card,
 .ledger-card {
   background: var(--slab-bg) !important;
-  -webkit-backdrop-filter: blur(28px) saturate(195%) brightness(104%) !important;
-  backdrop-filter: blur(28px) saturate(200%) brightness(1.04) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(158%) !important;
+  backdrop-filter: blur(28px) saturate(158%) !important;
   border: 1px solid rgba(255, 255, 255, 0.45) !important;
   box-shadow:
-    inset 0 1.75px 0 0 rgba(255, 255, 255, 0.95),
+    inset 0 1.75px 0 0 rgba(255, 255, 255, 0.62),
     inset 0 -1.5px 2px 0 rgba(0, 113, 227, 0.12),
     0 24px 56px -14px rgba(0, 30, 80, 0.10),
     0 6px 18px -4px rgba(0, 30, 80, 0.05) !important;
@@ -3810,8 +3814,8 @@ html[data-theme="dark"] .clay-phone-card,
 html[data-theme="dark"] .checklist-card,
 html[data-theme="dark"] .ledger-card {
   background: linear-gradient(165deg, rgba(16, 25, 44, 0.56) 0%, rgba(10, 16, 30, 0.44) 100%) !important;
-  -webkit-backdrop-filter: blur(30px) saturate(195%) brightness(106%) !important;
-  backdrop-filter: blur(28px) saturate(200%) brightness(1.04) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(158%) !important;
+  backdrop-filter: blur(28px) saturate(158%) !important;
   border: 1px solid rgba(255, 255, 255, 0.16) !important;
   box-shadow:
     inset 0 1.5px 0 0 rgba(255, 255, 255, 0.30),
@@ -3846,7 +3850,7 @@ html[data-theme="dark"] .ledger-card {
     rgba(255, 255, 255, 0.28) 0%,
     rgba(56, 189, 248, 0.07) 38%,
     transparent 70%
-  ) !important;
+ ) !important;
   opacity: 0.72 !important;
   transition: opacity 0.25s ease !important;
   z-index: 1 !important;
@@ -3871,7 +3875,7 @@ html[data-theme="dark"] .modal-card::after {
     rgba(255, 255, 255, 0.12) 0%,
     rgba(56, 189, 248, 0.09) 38%,
     transparent 70%
-  ) !important;
+ ) !important;
 }
 
 /* â”€â”€ 17.5 AI Planner Decoupled Backdrop Root & Refracting Bubbles â”€â”€ */
@@ -3882,7 +3886,7 @@ html[data-theme="dark"] .modal-card::after {
   backdrop-filter: none !important;
   border: 1px solid rgba(255, 255, 255, 0.45) !important;
   box-shadow:
-    inset 0 1.75px 0 0 rgba(255, 255, 255, 0.95),
+    inset 0 1.75px 0 0 rgba(255, 255, 255, 0.62),
     inset 0 -1.5px 2px 0 rgba(0, 113, 227, 0.12),
     0 24px 56px -14px rgba(0, 30, 80, 0.10) !important;
 }
@@ -3893,8 +3897,8 @@ html[data-theme="dark"] .modal-card::after {
   inset: 0 !important;
   border-radius: inherit !important;
   background: var(--slab-bg) !important;
-  -webkit-backdrop-filter: blur(28px) saturate(195%) brightness(104%) !important;
-  backdrop-filter: blur(28px) saturate(200%) brightness(1.04) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(158%) !important;
+  backdrop-filter: blur(28px) saturate(158%) !important;
   z-index: 0 !important;
   pointer-events: none !important;
 }
@@ -3918,11 +3922,11 @@ html[data-theme="dark"] .ai-chat-card::before {
 
 .ai-bubble:not(.ai-bubble--user) {
   background: rgba(255, 255, 255, 0.55) !important;
-  -webkit-backdrop-filter: blur(22px) saturate(195%) !important;
-  backdrop-filter: blur(28px) saturate(200%) brightness(1.04) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(158%) !important;
+  backdrop-filter: blur(28px) saturate(158%) !important;
   border: 1px solid rgba(255, 255, 255, 0.78) !important;
   box-shadow:
-    inset 0 1.25px 0 0 rgba(255, 255, 255, 0.95),
+    inset 0 1.25px 0 0 rgba(255, 255, 255, 0.62),
     0 8px 24px -6px rgba(0, 30, 80, 0.08) !important;
 }
 
@@ -3937,12 +3941,12 @@ html[data-theme="dark"] .ai-bubble:not(.ai-bubble--user) {
 /* â”€â”€ 17.6 Wedding Profile & Marketplace Quick-Filter Pills (.vreg-pill-btn & .mkt-cat-btn) â”€â”€ */
 .vreg-pill-btn {
   background: rgba(255, 255, 255, 0.62) !important;
-  -webkit-backdrop-filter: blur(14px) saturate(185%) !important;
-  backdrop-filter: blur(14px) saturate(185%) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(158%) !important;
+  backdrop-filter: blur(14px) saturate(158%) !important;
   border: 1px solid rgba(0, 113, 227, 0.20) !important;
   color: #0F172A !important;
   box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.92),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.62),
     0 2px 8px -2px rgba(0, 30, 80, 0.06) !important;
   border-radius: 9999px !important;
   padding: 0.35rem 0.85rem !important;
@@ -3985,12 +3989,12 @@ html[data-theme="dark"] .vreg-pill-btn.is-active {
 
 .mkt-cat-btn {
   background: rgba(255, 255, 255, 0.52) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(190%) !important;
-  backdrop-filter: blur(28px) saturate(200%) brightness(1.04) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(158%) !important;
+  backdrop-filter: blur(28px) saturate(158%) !important;
   border: 1px solid rgba(255, 255, 255, 0.65) !important;
   color: #0F172A !important;
   box-shadow:
-    inset 0 1.25px 0 0 rgba(255, 255, 255, 0.92),
+    inset 0 1.25px 0 0 rgba(255, 255, 255, 0.62),
     0 6px 18px -4px rgba(0, 30, 80, 0.06) !important;
 }
 
@@ -4040,8 +4044,8 @@ html[data-theme="dark"] .wprof-couple-avatars {
 
 .clay-phone-card {
   background: rgba(244, 250, 255, 0.46) !important;
-  -webkit-backdrop-filter: blur(36px) saturate(210%) brightness(104%) !important;
-  backdrop-filter: blur(28px) saturate(200%) brightness(1.04) !important;
+  -webkit-backdrop-filter: blur(36px) saturate(158%) !important;
+  backdrop-filter: blur(28px) saturate(158%) !important;
   border: 1px solid rgba(255, 255, 255, 0.78) !important;
   border-radius: 38px !important;
   box-shadow:
@@ -4053,8 +4057,8 @@ html[data-theme="dark"] .wprof-couple-avatars {
 
 html[data-theme="dark"] .clay-phone-card {
   background: rgba(10, 18, 34, 0.56) !important;
-  -webkit-backdrop-filter: blur(38px) saturate(210%) brightness(106%) !important;
-  backdrop-filter: blur(28px) saturate(200%) brightness(1.04) !important;
+  -webkit-backdrop-filter: blur(38px) saturate(158%) !important;
+  backdrop-filter: blur(28px) saturate(158%) !important;
   border: 1px solid rgba(255, 255, 255, 0.24) !important;
   box-shadow:
     inset 0 1.75px 0 0 rgba(255, 255, 255, 0.35),
@@ -4065,8 +4069,8 @@ html[data-theme="dark"] .clay-phone-card {
 
 .clay-auth-back-link {
   background: rgba(255, 255, 255, 0.58) !important;
-  -webkit-backdrop-filter: blur(20px) saturate(195%) !important;
-  backdrop-filter: blur(28px) saturate(200%) brightness(1.04) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(158%) !important;
+  backdrop-filter: blur(28px) saturate(158%) !important;
   border: 1px solid rgba(255, 255, 255, 0.82) !important;
   color: #0F172A !important;
   box-shadow:
@@ -4094,8 +4098,8 @@ html[data-theme="dark"] .clay-auth-back-link {
 .modal-card.clay-card,
 .modal-card.glass-frosted-optical {
   background: rgba(246, 251, 255, 0.68) !important;
-  -webkit-backdrop-filter: blur(40px) saturate(215%) brightness(104%) !important;
-  backdrop-filter: blur(28px) saturate(200%) brightness(1.04) !important;
+  -webkit-backdrop-filter: blur(40px) saturate(158%) !important;
+  backdrop-filter: blur(28px) saturate(158%) !important;
   border: 1px solid rgba(255, 255, 255, 0.85) !important;
   border-radius: 32px !important;
   box-shadow:
@@ -4109,8 +4113,8 @@ html[data-theme="dark"] .modal-card,
 html[data-theme="dark"] .modal-card.clay-card,
 html[data-theme="dark"] .modal-card.glass-frosted-optical {
   background: rgba(10, 18, 34, 0.72) !important;
-  -webkit-backdrop-filter: blur(42px) saturate(215%) brightness(106%) !important;
-  backdrop-filter: blur(28px) saturate(200%) brightness(1.04) !important;
+  -webkit-backdrop-filter: blur(42px) saturate(158%) !important;
+  backdrop-filter: blur(28px) saturate(158%) !important;
   border: 1px solid rgba(255, 255, 255, 0.24) !important;
   box-shadow:
     inset 0 1.5px 0 0 rgba(255, 255, 255, 0.35),
@@ -4124,11 +4128,11 @@ html[data-theme="dark"] .modal-card.glass-frosted-optical {
 .footer-wrapper,
 .minimal-footer {
   background: rgba(240, 247, 255, 0.56) !important;
-  -webkit-backdrop-filter: blur(32px) saturate(195%) !important;
-  backdrop-filter: blur(28px) saturate(200%) brightness(1.04) !important;
+  -webkit-backdrop-filter: blur(32px) saturate(158%) !important;
+  backdrop-filter: blur(28px) saturate(158%) !important;
   border-top: 1px solid rgba(255, 255, 255, 0.78) !important;
   box-shadow:
-    inset 0 1.5px 0 0 rgba(255, 255, 255, 0.92),
+    inset 0 1.5px 0 0 rgba(255, 255, 255, 0.62),
     0 -12px 36px -10px rgba(0, 30, 80, 0.06) !important;
   color: var(--app-text-primary) !important;
 }
@@ -4136,8 +4140,8 @@ html[data-theme="dark"] .modal-card.glass-frosted-optical {
 html[data-theme="dark"] .footer-wrapper,
 html[data-theme="dark"] .minimal-footer {
   background: rgba(6, 11, 22, 0.76) !important;
-  -webkit-backdrop-filter: blur(34px) saturate(200%) !important;
-  backdrop-filter: blur(28px) saturate(200%) brightness(1.04) !important;
+  -webkit-backdrop-filter: blur(34px) saturate(158%) !important;
+  backdrop-filter: blur(28px) saturate(158%) !important;
   border-top: 1px solid rgba(255, 255, 255, 0.16) !important;
   box-shadow:
     inset 0 1.25px 0 0 rgba(255, 255, 255, 0.22),
@@ -4149,8 +4153,8 @@ html[data-theme="dark"] .minimal-footer {
 .footer-phone-btn,
 .footer-schedule-card {
   background: rgba(255, 255, 255, 0.65) !important;
-  -webkit-backdrop-filter: blur(16px) saturate(185%) !important;
-  backdrop-filter: blur(16px) saturate(185%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(158%) !important;
+  backdrop-filter: blur(16px) saturate(158%) !important;
   border: 1px solid rgba(255, 255, 255, 0.85) !important;
   box-shadow:
     inset 0 1px 0 0 #FFFFFF,
@@ -4226,11 +4230,11 @@ html[data-theme="dark"] .vd-hero {
 
 .vd-subcard {
   background: rgba(255, 255, 255, 0.48) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(185%) !important;
-  backdrop-filter: blur(18px) saturate(185%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(158%) !important;
+  backdrop-filter: blur(18px) saturate(158%) !important;
   border: 1px solid rgba(255, 255, 255, 0.78) !important;
   box-shadow:
-    inset 0 1.25px 0 0 rgba(255, 255, 255, 0.92),
+    inset 0 1.25px 0 0 rgba(255, 255, 255, 0.62),
     0 8px 24px -6px rgba(0, 30, 80, 0.06) !important;
 }
 
@@ -4258,8 +4262,8 @@ html[data-theme="dark"] .vd-amenity-pill {
 
 .vd-package-card {
   background: rgba(255, 255, 255, 0.54) !important;
-  -webkit-backdrop-filter: blur(20px) saturate(190%) !important;
-  backdrop-filter: blur(20px) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(158%) !important;
+  backdrop-filter: blur(20px) saturate(158%) !important;
   border: 1.5px solid rgba(255, 255, 255, 0.80) !important;
   box-shadow:
     inset 0 1.25px 0 0 #FFFFFF,
@@ -4301,8 +4305,8 @@ html[data-theme="dark"] .vd-package-card.is-selected {
 
 .avail-calendar {
   background: rgba(246, 251, 255, 0.54) !important;
-  -webkit-backdrop-filter: blur(32px) saturate(200%) brightness(104%) !important;
-  backdrop-filter: blur(28px) saturate(200%) brightness(1.04) !important;
+  -webkit-backdrop-filter: blur(32px) saturate(158%) !important;
+  backdrop-filter: blur(28px) saturate(158%) !important;
   border: 1px solid rgba(255, 255, 255, 0.80) !important;
   border-radius: 26px !important;
   box-shadow:
@@ -4313,8 +4317,8 @@ html[data-theme="dark"] .vd-package-card.is-selected {
 
 html[data-theme="dark"] .avail-calendar {
   background: rgba(11, 18, 34, 0.62) !important;
-  -webkit-backdrop-filter: blur(34px) saturate(205%) brightness(106%) !important;
-  backdrop-filter: blur(28px) saturate(200%) brightness(1.04) !important;
+  -webkit-backdrop-filter: blur(34px) saturate(158%) !important;
+  backdrop-filter: blur(28px) saturate(158%) !important;
   border: 1px solid rgba(255, 255, 255, 0.20) !important;
   box-shadow:
     inset 0 1.5px 0 0 rgba(255, 255, 255, 0.30),
@@ -4392,7 +4396,7 @@ html:not([data-theme="dark"]) .caustic-sapphire {
     rgba(0, 102, 238, 0.24) 0%,
     rgba(56, 189, 248, 0.14) 44%,
     transparent 72%
-  ) !important;
+ ) !important;
   filter: blur(42px) !important;
 }
 
@@ -4402,7 +4406,7 @@ html:not([data-theme="dark"]) .caustic-cyan {
     rgba(6, 182, 212, 0.22) 0%,
     rgba(56, 189, 248, 0.12) 46%,
     transparent 70%
-  ) !important;
+ ) !important;
   filter: blur(40px) !important;
 }
 
@@ -4412,7 +4416,7 @@ html:not([data-theme="dark"]) .caustic-pearl {
     rgba(255, 255, 255, 0.96) 0%,
     rgba(235, 246, 255, 0.55) 52%,
     transparent 76%
-  ) !important;
+ ) !important;
   filter: blur(34px) !important;
 }
 
@@ -4425,7 +4429,7 @@ html:not([data-theme="dark"]) .liquid-light-ribbon.ribbon-hero-prism {
     rgba(0, 102, 238, 0.20) 68%,
     rgba(255, 255, 255, 0.78) 86%,
     rgba(255, 255, 255, 0) 100%
-  ) !important;
+ ) !important;
   filter: blur(28px) !important;
   animation: lightRibbonCausticFlow 18s ease-in-out infinite alternate !important;
 }
@@ -4439,7 +4443,7 @@ html:not([data-theme="dark"]) .liquid-light-ribbon.ribbon-upper {
     rgba(0, 102, 238, 0.24) 66%,
     rgba(56, 189, 248, 0.18) 84%,
     rgba(56, 189, 248, 0) 100%
-  ) !important;
+ ) !important;
   filter: blur(30px) !important;
   animation: lightRibbonCausticFlow 22s ease-in-out infinite alternate-reverse !important;
 }
@@ -4452,7 +4456,7 @@ html:not([data-theme="dark"]) .liquid-light-ribbon.ribbon-lower {
     rgba(255, 255, 255, 0.88) 52%,
     rgba(6, 182, 212, 0.20) 76%,
     rgba(0, 113, 227, 0) 100%
-  ) !important;
+ ) !important;
   filter: blur(34px) !important;
 }
 
@@ -4482,9 +4486,9 @@ html:not([data-theme="dark"]) .cl-header {
     rgba(255, 255, 255, 0.62) 0%,
     rgba(245, 251, 255, 0.32) 48%,
     rgba(230, 244, 255, 0.44) 100%
-  ) !important;
-  -webkit-backdrop-filter: blur(20px) saturate(205%) brightness(103%) !important;
-  backdrop-filter: blur(18px) saturate(205%) brightness(103%) !important;
+ ) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(158%) !important;
+  backdrop-filter: blur(18px) saturate(158%) !important;
   border-top: 1px solid rgba(255, 255, 255, 0.96) !important;
   border-left: 1px solid rgba(255, 255, 255, 0.82) !important;
   border-right: 1px solid rgba(255, 255, 255, 0.82) !important;
@@ -4503,7 +4507,7 @@ html:not([data-theme="dark"]) .cl-links {
     180deg,
     rgba(15, 35, 75, 0.038) 0%,
     rgba(255, 255, 255, 0.28) 100%
-  ) !important;
+ ) !important;
   border: 1px solid rgba(255, 255, 255, 0.66) !important;
   box-shadow:
     inset 0 1px 2px 0 rgba(15, 32, 68, 0.045),
@@ -4518,7 +4522,7 @@ html:not([data-theme="dark"]) .motion-liquid-indicator {
     rgba(255, 255, 255, 0.94) 0%,
     rgba(240, 248, 255, 0.80) 54%,
     rgba(226, 241, 255, 0.88) 100%
-  ) !important;
+ ) !important;
   border-top: 1px solid #FFFFFF !important;
   border-left: 1px solid rgba(255, 255, 255, 0.92) !important;
   border-right: 1px solid rgba(255, 255, 255, 0.92) !important;
@@ -4562,7 +4566,7 @@ html:not([data-theme="dark"]) .cl-drawer__nav .cl-link.is-active {
     180deg,
     rgba(255, 255, 255, 0.92) 0%,
     rgba(235, 246, 255, 0.82) 100%
-  ) !important;
+ ) !important;
   border: 1px solid rgba(0, 102, 238, 0.20) !important;
   color: #0047B3 !important;
   box-shadow:
@@ -4577,7 +4581,7 @@ html:not([data-theme="dark"]) .cl-actions .motion-lang-toggle {
     180deg,
     rgba(15, 35, 75, 0.04) 0%,
     rgba(255, 255, 255, 0.34) 100%
-  ) !important;
+ ) !important;
   border: 1px solid rgba(255, 255, 255, 0.76) !important;
   box-shadow:
     0 0 0 0.5px rgba(15, 35, 75, 0.05),
@@ -4589,7 +4593,7 @@ html:not([data-theme="dark"]) .cl-actions .motion-lang-slider {
     180deg,
     rgba(255, 255, 255, 0.96) 0%,
     rgba(236, 246, 255, 0.86) 100%
-  ) !important;
+ ) !important;
   border: 1px solid rgba(255, 255, 255, 0.98) !important;
   box-shadow:
     0 0 0 0.5px rgba(0, 102, 238, 0.16),
@@ -4609,7 +4613,7 @@ html:not([data-theme="dark"]) .cl-icon-btn {
     180deg,
     rgba(255, 255, 255, 0.64) 0%,
     rgba(240, 248, 255, 0.42) 100%
-  ) !important;
+ ) !important;
   border-top: 1px solid rgba(255, 255, 255, 0.95) !important;
   border-left: 1px solid rgba(255, 255, 255, 0.82) !important;
   border-right: 1px solid rgba(255, 255, 255, 0.82) !important;
@@ -4648,9 +4652,9 @@ html:not([data-theme="dark"]) .hero-glass-instrument::before {
     rgba(255, 255, 255, 0.54) 0%,
     rgba(244, 250, 255, 0.28) 46%,
     rgba(225, 242, 255, 0.40) 100%
-  ) !important;
-  -webkit-backdrop-filter: blur(22px) saturate(205%) brightness(103%) !important;
-  backdrop-filter: blur(20px) saturate(205%) brightness(103%) !important;
+ ) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(158%) !important;
+  backdrop-filter: blur(20px) saturate(158%) !important;
 }
 
 html:not([data-theme="dark"]) .hero-glass-instrument::after {
@@ -4661,14 +4665,14 @@ html:not([data-theme="dark"]) .hero-glass-instrument::after {
       rgba(255, 255, 255, 0.50) 0%,
       rgba(186, 230, 253, 0.15) 38%,
       transparent 68%
-    ),
+ ),
     linear-gradient(
       125deg,
       rgba(255, 255, 255, 0.36) 0%,
       transparent 30%,
       transparent 70%,
       rgba(56, 189, 248, 0.12) 100%
-    ) !important;
+ ) !important;
   opacity: 0.88 !important;
 }
 
@@ -4678,14 +4682,14 @@ html:not([data-theme="dark"]) .hero-glass-instrument > .hero-glass-sector:first-
     180deg,
     rgba(238, 246, 255, 0.44) 0%,
     rgba(255, 255, 255, 0.66) 100%
-  ) !important;
+ ) !important;
   border-top: 1px solid rgba(15, 38, 82, 0.06) !important;
   border-left: 1px solid rgba(255, 255, 255, 0.72) !important;
   border-right: 1px solid rgba(255, 255, 255, 0.72) !important;
   border-bottom: 1px solid rgba(255, 255, 255, 0.94) !important;
   box-shadow:
     inset 0 1.5px 3px 0 rgba(12, 36, 78, 0.045),
-    0 1px 0 0 rgba(255, 255, 255, 0.85) !important;
+    0 1px 0 0 rgba(255, 255, 255, 0.62) !important;
   padding: 0.62rem 1.05rem !important;
 }
 
@@ -4694,7 +4698,7 @@ html:not([data-theme="dark"]) .hero-glass-instrument > .hero-glass-sector:first-
     180deg,
     rgba(244, 250, 255, 0.62) 0%,
     rgba(255, 255, 255, 0.82) 100%
-  ) !important;
+ ) !important;
   border-color: rgba(0, 102, 238, 0.20) !important;
 }
 
@@ -4715,13 +4719,13 @@ html:not([data-theme="dark"]) #hero-date-trigger {
     180deg,
     rgba(255, 255, 255, 0.36) 0%,
     rgba(242, 249, 255, 0.16) 100%
-  ) !important;
+ ) !important;
   border-top: 1px solid rgba(255, 255, 255, 0.78) !important;
   border-left: 1px solid rgba(255, 255, 255, 0.45) !important;
   border-right: 1px solid rgba(255, 255, 255, 0.45) !important;
   border-bottom: 1px solid rgba(180, 214, 255, 0.42) !important;
   box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.86),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.62),
     0 1px 3px 0 rgba(12, 36, 82, 0.025) !important;
   padding: 0.56rem 0.92rem !important;
 }
@@ -4736,7 +4740,7 @@ html:not([data-theme="dark"]) #hero-date-trigger.is-active {
     180deg,
     rgba(255, 255, 255, 0.90) 0%,
     rgba(238, 247, 255, 0.76) 100%
-  ) !important;
+ ) !important;
   border-top: 1px solid #FFFFFF !important;
   border-left: 1px solid rgba(255, 255, 255, 0.94) !important;
   border-right: 1px solid rgba(255, 255, 255, 0.94) !important;
@@ -4760,7 +4764,7 @@ html:not([data-theme="dark"]) .hero-glass-divider {
     rgba(0, 92, 214, 0.15) 50%,
     rgba(15, 40, 85, 0.09) 78%,
     transparent 100%
-  ) !important;
+ ) !important;
   box-shadow: 1px 0 0 0 rgba(255, 255, 255, 0.90) !important;
   margin: 0 0.06rem !important;
 }
@@ -4772,9 +4776,9 @@ html:not([data-theme="dark"]) .hero-popover {
     rgba(255, 255, 255, 0.74) 0%,
     rgba(242, 249, 255, 0.56) 52%,
     rgba(230, 243, 255, 0.66) 100%
-  ) !important;
-  -webkit-backdrop-filter: blur(36px) saturate(210%) brightness(104%) !important;
-  backdrop-filter: blur(32px) saturate(210%) brightness(104%) !important;
+ ) !important;
+  -webkit-backdrop-filter: blur(36px) saturate(158%) !important;
+  backdrop-filter: blur(32px) saturate(158%) !important;
   border-top: 1px solid #FFFFFF !important;
   border-left: 1px solid rgba(255, 255, 255, 0.88) !important;
   border-right: 1px solid rgba(255, 255, 255, 0.88) !important;
@@ -4858,9 +4862,9 @@ html:not([data-theme="dark"]) .hero-cta-secondary {
     rgba(255, 255, 255, 0.66) 0%,
     rgba(242, 250, 255, 0.36) 50%,
     rgba(224, 242, 255, 0.50) 100%
-  ) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(205%) brightness(103%) !important;
-  backdrop-filter: blur(16px) saturate(205%) brightness(103%) !important;
+ ) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(158%) !important;
+  backdrop-filter: blur(16px) saturate(158%) !important;
   border-top: 1px solid rgba(255, 255, 255, 0.98) !important;
   border-left: 1px solid rgba(255, 255, 255, 0.86) !important;
   border-right: 1px solid rgba(255, 255, 255, 0.86) !important;
@@ -4881,7 +4885,7 @@ html:not([data-theme="dark"]) .hero-cta-secondary:hover {
     rgba(255, 255, 255, 0.82) 0%,
     rgba(244, 250, 255, 0.54) 50%,
     rgba(230, 245, 255, 0.68) 100%
-  ) !important;
+ ) !important;
   border-top-color: #FFFFFF !important;
   border-bottom-color: rgba(0, 102, 238, 0.34) !important;
   transform: translateY(-1.5px) !important;
@@ -4900,9 +4904,9 @@ html:not([data-theme="dark"]) .hero-trust-minimal {
     rgba(255, 255, 255, 0.58) 0%,
     rgba(244, 250, 255, 0.30) 52%,
     rgba(228, 243, 255, 0.42) 100%
-  ) !important;
-  -webkit-backdrop-filter: blur(16px) saturate(200%) brightness(103%) !important;
-  backdrop-filter: blur(14px) saturate(200%) brightness(103%) !important;
+ ) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(158%) !important;
+  backdrop-filter: blur(14px) saturate(158%) !important;
   border-top: 1px solid rgba(255, 255, 255, 0.94) !important;
   border-left: 1px solid rgba(255, 255, 255, 0.78) !important;
   border-right: 1px solid rgba(255, 255, 255, 0.78) !important;
@@ -4947,7 +4951,7 @@ html:not([data-theme="dark"]) .home-contact-box {
     rgba(255, 255, 255, 0.56) 0%,
     rgba(244, 250, 255, 0.30) 48%,
     rgba(228, 243, 255, 0.42) 100%
-  ) !important;
+ ) !important;
   border-top: 1px solid rgba(255, 255, 255, 0.96) !important;
   border-left: 1px solid rgba(255, 255, 255, 0.80) !important;
   border-right: 1px solid rgba(255, 255, 255, 0.80) !important;
@@ -4968,9 +4972,9 @@ html:not([data-theme="dark"]) .lg-floating-ai-assistant {
     rgba(255, 255, 255, 0.72) 0%,
     rgba(242, 250, 255, 0.46) 52%,
     rgba(226, 242, 255, 0.58) 100%
-  ) !important;
-  -webkit-backdrop-filter: blur(22px) saturate(205%) brightness(103%) !important;
-  backdrop-filter: blur(20px) saturate(205%) brightness(103%) !important;
+ ) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(158%) !important;
+  backdrop-filter: blur(20px) saturate(158%) !important;
   border-top: 1px solid #FFFFFF !important;
   border-left: 1px solid rgba(255, 255, 255, 0.88) !important;
   border-right: 1px solid rgba(255, 255, 255, 0.88) !important;
@@ -4990,7 +4994,7 @@ html:not([data-theme="dark"]) .lg-floating-ai-assistant:hover {
     rgba(255, 255, 255, 0.86) 0%,
     rgba(242, 250, 255, 0.62) 52%,
     rgba(228, 244, 255, 0.74) 100%
-  ) !important;
+ ) !important;
   transform: translateY(-2px) scale(1.015) !important;
   box-shadow:
     0 0 0 0.5px rgba(0, 102, 238, 0.18),
@@ -5012,9 +5016,9 @@ html:not([data-theme="dark"]) .budget-float {
     rgba(255, 255, 255, 0.70) 0%,
     rgba(242, 250, 255, 0.44) 52%,
     rgba(226, 242, 255, 0.56) 100%
-  ) !important;
-  -webkit-backdrop-filter: blur(22px) saturate(205%) brightness(103%) !important;
-  backdrop-filter: blur(20px) saturate(205%) brightness(103%) !important;
+ ) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(158%) !important;
+  backdrop-filter: blur(20px) saturate(158%) !important;
   border-top: 1px solid #FFFFFF !important;
   border-left: 1px solid rgba(255, 255, 255, 0.86) !important;
   border-right: 1px solid rgba(255, 255, 255, 0.86) !important;
@@ -5108,8 +5112,8 @@ html[data-theme="dark"] .cl-user__verify-badge {
   margin-bottom: 1.25rem;
   border-radius: 18px;
   background: rgba(255, 241, 242, 0.85);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(158%);
+  -webkit-backdrop-filter: blur(20px) saturate(158%);
   border: 1px solid rgba(244, 63, 94, 0.25);
   box-shadow: 0 8px 24px -6px rgba(244, 63, 94, 0.15), inset 0 1px 1px rgba(255, 255, 255, 0.6);
   flex-wrap: wrap;

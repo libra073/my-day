@@ -78,7 +78,7 @@ function MyBookingsPage() {
           </div>
         </div>
       </div>
-    );
+ );
   }
 
   const activeBookings = (bookings || []).map(b => {
@@ -98,7 +98,7 @@ function MyBookingsPage() {
 
   const glassCard = {
     background: 'var(--app-card-bg, rgba(255, 255, 255, 0.72))',
-    backdropFilter: 'var(--liquid-glass-blur, blur(28px) saturate(190%))',
+    backdropFilter: 'var(--liquid-glass-blur, blur(28px) saturate(158%))',
     borderRadius: '26px',
     border: '1px solid var(--app-border, rgba(255, 255, 255, 0.82))',
     boxShadow: 'var(--clay-shadow)',
@@ -140,7 +140,7 @@ function MyBookingsPage() {
           <p style={{ color: 'var(--app-text-secondary, #475569)', marginBottom: '1.5rem', maxWidth: '500px', margin: '0 auto 1.5rem', lineHeight: 1.6 }}>{t('no_bookings_desc')}</p>
           <Link to="/marketplace" className="btn-primary" style={{ padding: '0.75rem 1.75rem' }}>{t('nav_browse')}</Link>
         </div>
-      ) : (
+ ) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
           {activeBookings.map(b => (
             <div key={b.id} style={{
@@ -216,19 +216,19 @@ function MyBookingsPage() {
                     }}>
                       {isSw ? 'Maelekezo ya Malipo' : 'Payment Instructions'} (TSh {b.due.toLocaleString()})
                     </button>
-                  )}
+ )}
                 </div>
               </div>
             </div>
-          ))}
+ ))}
         </div>
-      )}
+ )}
 
       {activePayment && (
         <PaymentModal bookingId={activePayment.bookingId} amount={activePayment.amount} isFullPayment={activePayment.isFullPayment} onClose={() => setActivePayment(null)} onSuccess={() => setActivePayment(null)} />
-      )}
+ )}
     </div>
-  );
+ );
 }
 
 export default MyBookingsPage;

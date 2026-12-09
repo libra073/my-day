@@ -82,7 +82,7 @@ export default function LiquidGlassFilterDefs() {
           <feColorMatrix
             in="diffused"
             type="saturate"
-            values="1.95"
+            values="1.25"
             result="saturatedGlass"
           />
         </filter>
@@ -139,7 +139,7 @@ export default function LiquidGlassFilterDefs() {
           <feColorMatrix
             in="diffusedCrystal"
             type="saturate"
-            values="2.05"
+            values="1.30"
             result="saturatedCrystal"
           />
         </filter>
@@ -197,7 +197,7 @@ export default function LiquidGlassFilterDefs() {
           <feColorMatrix
             in="diffusedPopover"
             type="saturate"
-            values="2.15"
+            values="1.35"
             result="saturatedPopover"
           />
         </filter>

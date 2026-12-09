@@ -80,10 +80,10 @@
   --radius-pill: 9999px;
 
   /* ── Glass Specular Elevations & Caustics ── */
-  --shadow-specular: inset 0 1.25px 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1.5px 2px 0 rgba(0, 0, 0, 0.03);
+  --shadow-specular: inset 0 1.25px 1px 0 rgba(255, 255, 255, 0.62), inset 0 -1.5px 2px 0 rgba(0, 0, 0, 0.03);
   --shadow-xs: inset 0 1px 1px rgba(255, 255, 255, 0.9), 0 2px 8px rgba(15, 23, 42, 0.04);
-  --shadow-sm: inset 0 1.25px 1.5px rgba(255, 255, 255, 0.95), 0 4px 14px -2px rgba(15, 23, 42, 0.05);
-  --shadow-md: inset 0 1.25px 1.5px rgba(255, 255, 255, 0.95), inset 0 -1.5px 2px rgba(0, 0, 0, 0.03), 0 20px 48px -12px rgba(15, 23, 42, 0.08);
+  --shadow-sm: inset 0 1.25px 1.5px rgba(255, 255, 255, 0.62), 0 4px 14px -2px rgba(15, 23, 42, 0.05);
+  --shadow-md: inset 0 1.25px 1.5px rgba(255, 255, 255, 0.62), inset 0 -1.5px 2px rgba(0, 0, 0, 0.03), 0 20px 48px -12px rgba(15, 23, 42, 0.08);
   --shadow-lg: inset 0 1.5px 2px rgba(255, 255, 255, 1), inset 0 -2px 3px rgba(0, 0, 0, 0.04), 0 32px 70px -16px rgba(15, 23, 42, 0.12);
   --shadow-glow: 0 10px 28px -4px rgba(10, 132, 255, 0.45), 0 4px 12px rgba(10, 132, 255, 0.20);
   --shadow-glow-secondary: 0 10px 28px -4px rgba(0, 199, 190, 0.40), 0 4px 12px rgba(0, 199, 190, 0.20);
@@ -216,8 +216,8 @@ a:hover {
   background: var(--slab-bg, rgba(255, 255, 255, 0.44)) !important;
   border: 1px solid var(--glass-border-subtle, rgba(0, 102, 238, 0.18)) !important;
   border-radius: 36px !important;
-  backdrop-filter: blur(28px) saturate(180%) !important;
-  -webkit-backdrop-filter: blur(28px) saturate(180%) !important;
+  backdrop-filter: blur(28px) saturate(158%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(158%) !important;
   box-shadow: var(--glass-specular-soft, 0 20px 50px -15px rgba(0, 50, 120, 0.10)) !important;
   padding: 2.25rem 2.5rem 2.75rem;
   margin: 0 auto 3rem;
@@ -302,7 +302,7 @@ a:hover {
   background: rgba(255, 255, 255, 0.45);
   border: 1.5px solid rgba(255, 255, 255, 0.9);
   box-shadow:
-    inset 0 1px 2px rgba(255, 255, 255, 0.95),
+    inset 0 1px 2px rgba(255, 255, 255, 0.62),
     inset 0 -1px 2px rgba(0, 0, 0, 0.1),
     0 2px 6px rgba(15, 23, 42, 0.08);
   display: flex;
@@ -396,7 +396,7 @@ a:hover {
   font-size: 0.88rem;
   color: #0f172a;
   box-shadow:
-    inset 0 1.5px 2px rgba(255, 255, 255, 0.95),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.62),
     inset 0 -1px 2px rgba(0, 0, 0, 0.05),
     0 4px 16px rgba(15, 23, 42, 0.06);
   cursor: pointer;
@@ -413,7 +413,7 @@ a:hover {
   border: 1.5px solid rgba(255, 255, 255, 0.9);
   border-radius: 26px;
   box-shadow:
-    inset 0 1.5px 2px 0 rgba(255, 255, 255, 0.95),
+    inset 0 1.5px 2px 0 rgba(255, 255, 255, 0.62),
     inset 0 -1.5px 2.5px 0 rgba(255, 255, 255, 0.2),
     0 16px 36px -8px rgba(15, 23, 42, 0.12),
     0 0 24px -2px rgba(6, 182, 212, 0.4);
@@ -429,12 +429,12 @@ a:hover {
 .liquid-glass-slab {
   position: relative;
   background: var(--lens-bg, rgba(255, 255, 255, 0.18)) !important;
-  backdrop-filter: blur(28px) saturate(190%) brightness(102%) !important;
-  -webkit-backdrop-filter: blur(28px) saturate(190%) brightness(102%) !important;
+  backdrop-filter: blur(28px) saturate(158%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(158%) !important;
   border: 1px solid rgba(255, 255, 255, 0.32) !important;
   border-radius: 26px !important;
   box-shadow:
-    inset 0 1.5px 0 0 rgba(255, 255, 255, 0.85),
+    inset 0 1.5px 0 0 rgba(255, 255, 255, 0.62),
     inset 0 -1px 1px 0 rgba(0, 0, 0, 0.04),
     0 20px 48px -12px rgba(15, 23, 42, 0.08),
     0 4px 14px -2px rgba(15, 23, 42, 0.03) !important;
@@ -455,7 +455,7 @@ a:hover {
     rgba(255, 255, 255, 0.16) 0%,
     rgba(255, 255, 255, 0.03) 45%,
     transparent 70%
-  );
+ );
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.3s ease;
@@ -487,7 +487,7 @@ html[data-theme="dark"] .liquid-glass-slab::after {
     rgba(56, 189, 248, 0.18) 0%,
     rgba(0, 102, 238, 0.05) 50%,
     transparent 70%
-  );
+ );
 }
 
 .glass-card:hover,
@@ -716,7 +716,7 @@ button.btn-secondary:active,
   align-items: center !important;
   gap: 3px !important;
   box-shadow:
-    inset 0 1.5px 2px rgba(255, 255, 255, 0.95),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.62),
     0 4px 14px rgba(15, 23, 42, 0.04) !important;
 }
 
@@ -1104,7 +1104,7 @@ textarea::placeholder {
   font-size: 0.82rem !important;
   font-weight: 750 !important;
   box-shadow:
-    inset 0 1.5px 2px rgba(255, 255, 255, 0.85),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.62),
     inset 0 -1.5px 2px rgba(0, 0, 0, 0.18),
     0 8px 20px -3px rgba(0, 102, 238, 0.45),
     0 2px 6px rgba(0, 102, 238, 0.2) !important;
@@ -1116,7 +1116,7 @@ textarea::placeholder {
 .nav-login:hover {
   transform: translateY(-2px);
   box-shadow:
-    inset 0 2px 2px rgba(255, 255, 255, 0.95),
+    inset 0 2px 2px rgba(255, 255, 255, 0.62),
     0 12px 28px -3px rgba(0, 102, 238, 0.6) !important;
 }
 
@@ -1251,7 +1251,7 @@ textarea::placeholder {
   border: 1px solid rgba(255, 255, 255, 0.6) !important;
   border-radius: var(--radius-pill) !important;
   box-shadow:
-    inset 0 2px 2px rgba(255, 255, 255, 0.85),
+    inset 0 2px 2px rgba(255, 255, 255, 0.62),
     inset 0 -2px 3px rgba(0, 0, 0, 0.2),
     0 10px 24px -4px rgba(0, 102, 238, 0.55),
     0 3px 8px rgba(0, 102, 238, 0.25) !important;
@@ -1260,7 +1260,7 @@ textarea::placeholder {
 .hero-search-btn:hover {
   transform: translateY(-2px);
   box-shadow:
-    inset 0 2px 2px rgba(255, 255, 255, 0.95),
+    inset 0 2px 2px rgba(255, 255, 255, 0.62),
     0 16px 36px -4px rgba(0, 102, 238, 0.65),
     0 6px 14px rgba(0, 102, 238, 0.3) !important;
 }
@@ -1295,7 +1295,7 @@ textarea::placeholder {
   font-size: 0.82rem !important;
   font-weight: 650 !important;
   box-shadow:
-    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.95),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.62),
     inset 0 -1px 1px rgba(0, 0, 0, 0.02),
     0 4px 12px rgba(50, 40, 30, 0.05) !important;
   cursor: pointer;
@@ -1358,7 +1358,7 @@ textarea::placeholder {
   padding: 0.72rem clamp(1rem, 2.5vw, 1.4rem) !important;
   color: #FFFFFF !important;
   box-shadow:
-    inset 0 2px 2px rgba(255, 255, 255, 0.85),
+    inset 0 2px 2px rgba(255, 255, 255, 0.62),
     inset 0 -2px 3px rgba(0, 0, 0, 0.2),
     0 12px 32px -4px rgba(0, 102, 238, 0.55),
     0 4px 12px rgba(0, 102, 238, 0.3) !important;
@@ -1375,7 +1375,7 @@ textarea::placeholder {
 .btn-floating-ai:hover {
   transform: translateY(-2px) scale(1.02);
   box-shadow:
-    inset 0 2px 2px rgba(255, 255, 255, 0.95),
+    inset 0 2px 2px rgba(255, 255, 255, 0.62),
     inset 0 -2px 3px rgba(0, 0, 0, 0.2),
     0 18px 42px -4px rgba(0, 102, 238, 0.65),
     0 6px 16px rgba(0, 102, 238, 0.35) !important;
@@ -1398,12 +1398,12 @@ textarea::placeholder {
   top: calc(100% + 12px);
   z-index: 1000;
   background: rgba(240, 246, 255, 0.55);
-  -webkit-backdrop-filter: blur(36px) saturate(190%) contrast(104%);
-  backdrop-filter: blur(36px) saturate(190%) contrast(104%);
+  -webkit-backdrop-filter: blur(36px) saturate(158%);
+  backdrop-filter: blur(36px) saturate(158%);
   border: 1px solid rgba(255, 255, 255, 0.65);
   border-radius: var(--radius-xl);
   box-shadow:
-    inset 0 1.5px 0 0 rgba(255, 255, 255, 0.95),
+    inset 0 1.5px 0 0 rgba(255, 255, 255, 0.62),
     inset 0 0 20px 0 rgba(0, 102, 238, 0.05),
     0 28px 70px -16px rgba(0, 30, 80, 0.16),
     0 8px 24px -4px rgba(0, 30, 80, 0.08);
@@ -1413,8 +1413,8 @@ textarea::placeholder {
 
 html[data-theme="dark"] .hero-popover {
   background: rgba(12, 18, 32, 0.65) !important;
-  -webkit-backdrop-filter: blur(40px) saturate(200%) contrast(106%) !important;
-  backdrop-filter: blur(40px) saturate(200%) contrast(106%) !important;
+  -webkit-backdrop-filter: blur(40px) saturate(158%) !important;
+  backdrop-filter: blur(40px) saturate(158%) !important;
   border-color: rgba(255, 255, 255, 0.16) !important;
   box-shadow:
     inset 0 1.25px 0 0 rgba(255, 255, 255, 0.28),
@@ -1476,13 +1476,13 @@ html[data-theme="dark"] .hero-popover-badge {
   padding: 0.65rem 0.85rem;
   border-radius: var(--radius-sm);
   background: rgba(255, 255, 255, 0.42);
-  -webkit-backdrop-filter: blur(12px) saturate(180%);
-  backdrop-filter: blur(12px) saturate(180%);
+  -webkit-backdrop-filter: blur(12px) saturate(158%);
+  backdrop-filter: blur(12px) saturate(158%);
   border: 1px solid rgba(255, 255, 255, 0.70);
   cursor: pointer;
   transition: var(--transition-fast);
   text-align: left;
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.85), 0 2px 8px rgba(0, 30, 80, 0.03);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.62), 0 2px 8px rgba(0, 30, 80, 0.03);
 }
 
 .hero-cat-item:hover,
@@ -1542,7 +1542,7 @@ html[data-theme="dark"] .hero-region-item.is-selected {
   color: var(--app-text-secondary, #475569);
   cursor: pointer;
   transition: var(--transition-fast);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.90), 0 2px 6px rgba(0, 30, 80, 0.04);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.62), 0 2px 6px rgba(0, 30, 80, 0.04);
 }
 .hero-quick-chip:hover {
   background: rgba(255, 255, 255, 0.85);
@@ -1580,7 +1580,7 @@ html[data-theme="dark"] .hero-quick-chip:hover {
   border: 1px solid rgba(255, 255, 255, 0.85);
   color: var(--app-text-primary, #0f172a);
   cursor: pointer;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 2px 6px rgba(0, 0, 0, 0.04);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.62), 0 2px 6px rgba(0, 0, 0, 0.04);
   transition: var(--transition-fast);
 }
 .hero-cal-nav-btn:hover {
@@ -1677,8 +1677,8 @@ html[data-theme="dark"] .hero-cal-nav-btn:hover {
   background: var(--slab-bg, rgba(255, 255, 255, 0.44)) !important;
   border: 1px solid var(--glass-border-subtle, rgba(0, 102, 238, 0.18)) !important;
   border-radius: 32px !important;
-  backdrop-filter: blur(28px) saturate(180%) !important;
-  -webkit-backdrop-filter: blur(28px) saturate(180%) !important;
+  backdrop-filter: blur(28px) saturate(158%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(158%) !important;
   box-shadow: var(--glass-specular-soft, 0 20px 48px -12px rgba(0, 50, 120, 0.08)) !important;
   overflow: hidden;
   transition: var(--transition-smooth);
@@ -1815,14 +1815,14 @@ html[data-theme="dark"] .hero-cal-nav-btn:hover {
 .countdown-tile {
   flex: 1;
   background: rgba(255, 255, 255, 0.35) !important;
-  -webkit-backdrop-filter: blur(20px) saturate(180%) contrast(102%) !important;
-  backdrop-filter: blur(20px) saturate(180%) contrast(102%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(158%) !important;
+  backdrop-filter: blur(20px) saturate(158%) !important;
   border: 1px solid rgba(255, 255, 255, 0.65) !important;
   border-radius: 18px;
   padding: 0.75rem 0.35rem;
   text-align: center;
   box-shadow:
-    inset 0 1.5px 0 0 rgba(255, 255, 255, 0.95),
+    inset 0 1.5px 0 0 rgba(255, 255, 255, 0.62),
     inset 0 0 12px 0 rgba(0, 102, 238, 0.04),
     0 6px 16px -4px rgba(0, 30, 80, 0.06);
   min-width: 0;
@@ -1968,11 +1968,11 @@ html[data-theme="dark"] .countdown-tile-number.is-secs {
   padding: 0.55rem 0.85rem;
   border-radius: 14px;
   background: rgba(255, 255, 255, 0.32) !important;
-  -webkit-backdrop-filter: blur(16px) saturate(170%) !important;
-  backdrop-filter: blur(16px) saturate(170%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(158%) !important;
+  backdrop-filter: blur(16px) saturate(158%) !important;
   border: 1px solid rgba(255, 255, 255, 0.60) !important;
   box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.90),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.62),
     0 2px 8px rgba(0, 30, 80, 0.04) !important;
 }
 
@@ -2031,7 +2031,7 @@ html[data-theme="dark"] .budget-stat-pill {
   padding: 0.85rem 1.75rem !important;
   border: 1px solid rgba(255, 255, 255, 0.6) !important;
   box-shadow:
-    inset 0 2px 2px 0 rgba(255, 255, 255, 0.88),
+    inset 0 2px 2px 0 rgba(255, 255, 255, 0.62),
     inset 0 -2px 3px 0 rgba(0, 0, 0, 0.2),
     0 12px 28px -4px rgba(0, 102, 238, 0.50),
     0 4px 10px rgba(0, 102, 238, 0.20) !important;
@@ -2044,7 +2044,7 @@ html[data-theme="dark"] .budget-stat-pill {
 .budget-cta-btn:hover {
   transform: translateY(-2px);
   box-shadow:
-    inset 0 2px 2.5px 0 rgba(255, 255, 255, 0.95),
+    inset 0 2px 2.5px 0 rgba(255, 255, 255, 0.62),
     inset 0 -2px 3px 0 rgba(0, 0, 0, 0.2),
     0 16px 36px -4px rgba(0, 102, 238, 0.65),
     0 6px 14px rgba(0, 102, 238, 0.3) !important;
@@ -2278,7 +2278,7 @@ html[data-theme="dark"] .budget-stat-pill {
   position: relative;
   overflow: hidden;
   box-shadow:
-    inset 0 1.5px 2px 0 rgba(255, 255, 255, 0.95),
+    inset 0 1.5px 2px 0 rgba(255, 255, 255, 0.62),
     inset 0 -1.5px 3px 0 rgba(255, 255, 255, 0.25),
     0 24px 60px -12px rgba(0, 102, 238, 0.15) !important;
 }
@@ -2391,8 +2391,8 @@ html[data-theme="dark"] .budget-stat-pill {
   background: var(--slab-bg, rgba(255, 255, 255, 0.44)) !important;
   border-radius: var(--radius-xl) !important;
   border: 1px solid var(--glass-border-subtle, rgba(0, 102, 238, 0.18)) !important;
-  backdrop-filter: blur(28px) saturate(180%) !important;
-  -webkit-backdrop-filter: blur(28px) saturate(180%) !important;
+  backdrop-filter: blur(28px) saturate(158%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(158%) !important;
   box-shadow: var(--glass-specular-soft) !important;
   padding: 2.5rem !important;
   margin-bottom: 2.25rem;
@@ -2429,8 +2429,8 @@ html[data-theme="dark"] .budget-stat-pill {
   background: var(--slab-bg, rgba(255, 255, 255, 0.44)) !important;
   border: 1px solid var(--glass-border-subtle, rgba(0, 102, 238, 0.18)) !important;
   border-radius: var(--radius-lg);
-  backdrop-filter: blur(24px) saturate(170%) !important;
-  -webkit-backdrop-filter: blur(24px) saturate(170%) !important;
+  backdrop-filter: blur(24px) saturate(158%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(158%) !important;
   box-shadow: var(--glass-specular-soft) !important;
 }
 
@@ -2473,8 +2473,8 @@ html[data-theme="dark"] .budget-stat-pill {
   background: var(--slab-bg, rgba(255, 255, 255, 0.52)) !important;
   border: 1px solid var(--glass-border-subtle, rgba(0, 102, 238, 0.22)) !important;
   border-radius: 36px !important;
-  backdrop-filter: blur(32px) saturate(180%) !important;
-  -webkit-backdrop-filter: blur(32px) saturate(180%) !important;
+  backdrop-filter: blur(32px) saturate(158%) !important;
+  -webkit-backdrop-filter: blur(32px) saturate(158%) !important;
   box-shadow:
     inset 0 2px 2px rgba(255, 255, 255, 0.8),
     0 40px 100px -20px rgba(0, 40, 100, 0.25),
@@ -2496,7 +2496,7 @@ html[data-theme="dark"] .budget-stat-pill {
   border-top: 1.5px solid rgba(255, 255, 255, 0.75);
   position: relative;
   overflow: hidden;
-  box-shadow: inset 0 2px 2px rgba(255, 255, 255, 0.95);
+  box-shadow: inset 0 2px 2px rgba(255, 255, 255, 0.62);
 }
 
 .footer-top-glow {
@@ -2650,6 +2650,18 @@ html[data-theme="dark"] .budget-stat-pill {
   }
 }
 
+/* Keyboard-focus baseline: zero-specificity so custom glass rings always win. */
+:where(button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 2px solid rgba(0, 102, 238, 0.75);
+  outline-offset: 2px;
+}
+html[data-theme="dark"] :where(button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline-color: rgba(120, 180, 255, 0.85);
+}
+button:disabled, [role="button"][aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
 /* ═════════════════════════════════════════════════════════════════
    HOME CONTACT SECTION (Liquid Studio Headquarters & Concierge)
    ═════════════════════════════════════════════════════════════════ */
@@ -2661,14 +2673,14 @@ html[data-theme="dark"] .budget-stat-pill {
   border: 1px solid rgba(255, 255, 255, 0.32) !important;
   border-radius: var(--radius-xl) !important;
   box-shadow:
-    inset 0 1.5px 0 0 rgba(255, 255, 255, 0.88),
+    inset 0 1.5px 0 0 rgba(255, 255, 255, 0.62),
     inset 0 -1px 1.5px 0 rgba(0, 40, 100, 0.03),
     0 24px 60px -16px rgba(0, 30, 80, 0.10) !important;
   padding: clamp(2rem, 5vw, 3.5rem) !important;
   position: relative;
   overflow: hidden;
-  backdrop-filter: blur(28px) saturate(190%) !important;
-  -webkit-backdrop-filter: blur(28px) saturate(190%) !important;
+  backdrop-filter: blur(28px) saturate(158%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(158%) !important;
 }
 .home-contact-glow {
   position: absolute;
@@ -2731,21 +2743,21 @@ html[data-theme="dark"] .budget-stat-pill {
   border-radius: 26px !important;
   padding: 1.75rem 1.5rem !important;
   box-shadow:
-    inset 0 1.5px 0 0 rgba(255, 255, 255, 0.90),
+    inset 0 1.5px 0 0 rgba(255, 255, 255, 0.62),
     inset 0 -1.5px 2px rgba(0, 0, 0, 0.04),
     0 16px 36px -8px rgba(0, 30, 80, 0.08) !important;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   transition: var(--transition-smooth);
-  backdrop-filter: blur(32px) saturate(200%) !important;
-  -webkit-backdrop-filter: blur(32px) saturate(200%) !important;
+  backdrop-filter: blur(32px) saturate(158%) !important;
+  -webkit-backdrop-filter: blur(32px) saturate(158%) !important;
 }
 .home-contact-card:hover {
   transform: translateY(-4px);
   border-color: rgba(0, 102, 238, 0.30) !important;
   box-shadow:
-    inset 0 1.75px 0 0 rgba(255, 255, 255, 0.95),
+    inset 0 1.75px 0 0 rgba(255, 255, 255, 0.62),
     0 24px 50px -10px rgba(0, 102, 238, 0.16) !important;
 }
 .home-contact-icon-bubble {
@@ -2806,7 +2818,7 @@ html[data-theme="dark"] .budget-stat-pill {
   color: #FFFFFF !important;
   border: 1px solid rgba(255, 255, 255, 0.6) !important;
   box-shadow:
-    inset 0 2px 2px 0 rgba(255, 255, 255, 0.88),
+    inset 0 2px 2px 0 rgba(255, 255, 255, 0.62),
     inset 0 -2px 3px 0 rgba(0, 0, 0, 0.2),
     0 10px 24px -4px rgba(0, 102, 238, 0.5),
     0 3px 8px rgba(0, 102, 238, 0.25) !important;
@@ -2814,7 +2826,7 @@ html[data-theme="dark"] .budget-stat-pill {
 .home-contact-btn-amber:hover {
   transform: translateY(-2px);
   box-shadow:
-    inset 0 2px 2.5px 0 rgba(255, 255, 255, 0.95),
+    inset 0 2px 2.5px 0 rgba(255, 255, 255, 0.62),
     0 14px 30px -4px rgba(0, 102, 238, 0.65) !important;
 }
 .home-contact-btn-whatsapp {
@@ -2822,7 +2834,7 @@ html[data-theme="dark"] .budget-stat-pill {
   color: #FFFFFF !important;
   border: 1px solid rgba(255, 255, 255, 0.6) !important;
   box-shadow:
-    inset 0 2px 2px 0 rgba(255, 255, 255, 0.88),
+    inset 0 2px 2px 0 rgba(255, 255, 255, 0.62),
     inset 0 -2px 3px 0 rgba(0, 0, 0, 0.2),
     0 10px 24px -4px rgba(16, 185, 129, 0.45),
     0 3px 8px rgba(16, 185, 129, 0.25) !important;
@@ -2830,7 +2842,7 @@ html[data-theme="dark"] .budget-stat-pill {
 .home-contact-btn-whatsapp:hover {
   transform: translateY(-2px);
   box-shadow:
-    inset 0 2px 2.5px 0 rgba(255, 255, 255, 0.95),
+    inset 0 2px 2.5px 0 rgba(255, 255, 255, 0.62),
     0 14px 30px -4px rgba(16, 185, 129, 0.6) !important;
 }
 .home-contact-btn-outline {

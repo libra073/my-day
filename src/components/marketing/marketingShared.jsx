@@ -31,7 +31,7 @@ export function StatusBadge({ status, language }) {
     <span className="mktg-badge" style={{ color: meta.tone, borderColor: `${meta.tone}55`, background: `${meta.tone}14` }}>
       {pick(meta, language)}
     </span>
-  );
+ );
 }
 
 export const glassCard = {
@@ -39,8 +39,8 @@ export const glassCard = {
   borderRadius: '26px',
   border: 'var(--slab-border, 1px solid rgba(255, 255, 255, 0.35))',
   boxShadow: 'var(--slab-shadow)',
-  backdropFilter: 'blur(24px) saturate(190%)',
-  WebkitBackdropFilter: 'blur(28px) saturate(195%)',
+  backdropFilter: 'blur(24px) saturate(158%)',
+  WebkitBackdropFilter: 'blur(28px) saturate(158%)',
 };
 
 export function ServiceCard({ service, language, actionLabel, onAction }) {
@@ -58,7 +58,7 @@ export function ServiceCard({ service, language, actionLabel, onAction }) {
       <ul className="mktg-deliverables">
         {(service.deliverables || []).slice(0, 5).map((d, i) => (
           <li key={i}>{pick(d, language)}</li>
-        ))}
+ ))}
       </ul>
       <div style={{ marginTop: 'auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.6rem', flexWrap: 'wrap' }}>
         <span style={{ fontSize: '0.8rem', fontWeight: 800, color: 'var(--color-primary, #0071E3)' }}>{price}</span>
@@ -66,10 +66,10 @@ export function ServiceCard({ service, language, actionLabel, onAction }) {
           <button type="button" className="mktg-btn" onClick={() => onAction(service)}>
             {actionLabel}
           </button>
-        )}
+ )}
       </div>
     </article>
-  );
+ );
 }
 
 export function ErrorNote({ error, language, onRetry }) {
@@ -81,9 +81,9 @@ export function ErrorNote({ error, language, onRetry }) {
         <button type="button" onClick={onRetry}>
           {language === 'sw' ? 'Jaribu tena' : 'Retry'}
         </button>
-      )}
+ )}
     </div>
-  );
+ );
 }
 
 export function LoadingNote({ language }) {
@@ -91,5 +91,5 @@ export function LoadingNote({ language }) {
     <div className="mktg-loading" aria-busy="true">
       {language === 'sw' ? 'Inapakia…' : 'Loading…'}
     </div>
-  );
+ );
 }

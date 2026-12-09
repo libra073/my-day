@@ -51,8 +51,8 @@ function ProviderDashboardPage() {
     borderRadius: '26px',
     border: 'var(--slab-border, 1px solid rgba(255, 255, 255, 0.35))',
     boxShadow: 'var(--slab-shadow)',
-    backdropFilter: 'blur(24px) saturate(190%)',
-    WebkitBackdropFilter: 'blur(28px) saturate(195%)'
+    backdropFilter: 'blur(24px) saturate(158%)',
+    WebkitBackdropFilter: 'blur(28px) saturate(158%)'
   };
 
   return (
@@ -136,7 +136,7 @@ function ProviderDashboardPage() {
             <div style={{ fontSize: '1.6rem', fontWeight: 900, color: card.color, letterSpacing: '-0.02em', marginBottom: '0.25rem' }}>{card.value}</div>
             <div style={{ fontSize: '0.78rem', color: 'var(--app-text-muted)' }}>{card.sub}</div>
           </div>
-        ))}
+ ))}
       </div>
 
       {/* Optical Capsule Tab Switcher */}
@@ -210,9 +210,9 @@ function ProviderDashboardPage() {
 
       {activeTab === 'schedule' ? (
         <VendorScheduleSettings vendorId={provider.id} />
-      ) : activeTab === 'marketing' ? (
+ ) : activeTab === 'marketing' ? (
         <VendorMarketingPanel />
-      ) : (
+ ) : (
         <div className="provider-dashboard-grid">
           {/* Left Column: Bookings & Package Builder */}
           <div style={{ minWidth: 0 }}>
@@ -226,7 +226,7 @@ function ProviderDashboardPage() {
                 <p style={{ color: 'var(--color-text-muted)', fontSize: '0.9rem', padding: '1rem 0' }}>
                   {isSw ? 'Bado hakuna nafasi zilizoombwa. Wanandoa wakishaweka nafasi kwa huduma yako kwenye soko, maombi yataonekana hapa.' : 'No active bookings yet. Once couples book your service on the marketplace, requests will appear here.'}
                 </p>
-              ) : (
+ ) : (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                   {providerBookings.map(b => (
                     <div key={b.id} style={{
@@ -271,7 +271,7 @@ function ProviderDashboardPage() {
                             }}>
                             Accept Booking
                           </button>
-                        )}
+ )}
                         <button onClick={() => handleToggleBookingStatus(b.id, 'cancelled')}
                           className="btn-danger"
                           style={{
@@ -284,9 +284,9 @@ function ProviderDashboardPage() {
                         </button>
                       </div>
                     </div>
-                  ))}
+ ))}
                 </div>
-              )}
+ )}
             </div>
 
             {/* Package Builder */}
@@ -335,7 +335,7 @@ function ProviderDashboardPage() {
                     {isSw ? 'Hifadhi Kifurushi' : 'Save Package'}
                   </button>
                 </form>
-              )}
+ )}
 
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem' }}>
                 {(provider.packages || []).map(p => (
@@ -348,7 +348,7 @@ function ProviderDashboardPage() {
                     <div style={{ color: 'var(--color-primary-hover)', fontWeight: 800, fontSize: '1.1rem', margin: '0.25rem 0' }}>TSh {p.price.toLocaleString()}</div>
                     <p style={{ fontSize: '0.8rem', color: 'var(--color-text-muted)' }}>{p.description}</p>
                   </div>
-                ))}
+ ))}
               </div>
             </div>
           </div>
@@ -368,9 +368,9 @@ function ProviderDashboardPage() {
             />
           </div>
         </div>
-      )}
+ )}
     </div>
-  );
+ );
 }
 
 export default ProviderDashboardPage;

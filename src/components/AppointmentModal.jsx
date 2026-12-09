@@ -123,8 +123,8 @@ export default function AppointmentModal({ provider, onClose, onSuccess }) {
     }} onClick={onClose}>
       <div className="modal-card glass-frosted-optical" style={{
         background: 'var(--slab-bg)',
-        backdropFilter: 'var(--slab-blur, blur(28px) saturate(190%))',
-        WebkitBackdropFilter: 'var(--slab-blur, blur(28px) saturate(190%))',
+        backdropFilter: 'var(--slab-blur, blur(28px) saturate(158%))',
+        WebkitBackdropFilter: 'var(--slab-blur, blur(28px) saturate(158%))',
         borderRadius: '32px',
         maxWidth: '560px',
         width: '100%',
@@ -210,7 +210,7 @@ export default function AppointmentModal({ provider, onClose, onSuccess }) {
                 <div style={{ color: '#d97706', marginTop: '0.5rem', fontSize: '0.82rem', fontWeight: 700 }}>
                   ⚠️ {language === 'sw' ? 'Ubaguzi Maalum wa Saa za Kazi Umekubaliwa' : 'Explicit Out-of-Hours Exception Granted'}
                 </div>
-              )}
+ )}
             </div>
 
             <button
@@ -226,7 +226,7 @@ export default function AppointmentModal({ provider, onClose, onSuccess }) {
               {language === 'sw' ? 'Sawa, Funga' : 'Done'}
             </button>
           </div>
-        ) : (
+ ) : (
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem' }}>
               <span style={{
@@ -276,11 +276,11 @@ export default function AppointmentModal({ provider, onClose, onSuccess }) {
                     {language === 'sw' ? 'Ratiba Maalum:' : 'Custom Schedule:'} {language === 'sw' ? 'Jumatatu–Ijumaa' : 'Mon–Fri'}: {vendorSchedule.weeklyHours[1]?.open} – {vendorSchedule.weeklyHours[1]?.close} EAT
                     {vendorSchedule.weeklyHours[6] && ` • ${language === 'sw' ? 'Jumamosi' : 'Sat'}: ${vendorSchedule.weeklyHours[6].open} – ${vendorSchedule.weeklyHours[6].close}`}
                   </span>
-                ) : (
+ ) : (
                   <span>
                     {language === 'sw' ? 'Jumatatu – Ijumaa: 8:00 Asubuhi – 11:00 Jioni EAT' : 'Mon – Fri: 8:00 AM – 5:00 PM EAT'} • {language === 'sw' ? 'Jumamosi & Jumapili: Imefungwa' : 'Sat & Sun: Closed'}
                   </span>
-                )}
+ )}
               </div>
             </div>
 
@@ -300,7 +300,7 @@ export default function AppointmentModal({ provider, onClose, onSuccess }) {
                 <AlertCircle size={18} style={{ flexShrink: 0 }} />
                 <span>{error}</span>
               </div>
-            )}
+ )}
 
             <form onSubmit={handleSubmit}>
               <div style={{ marginBottom: '1rem' }}>
@@ -451,7 +451,7 @@ export default function AppointmentModal({ provider, onClose, onSuccess }) {
                       }}
                     />
                   </div>
-                )}
+ )}
               </div>
 
               <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'flex-end' }}>
@@ -486,9 +486,9 @@ export default function AppointmentModal({ provider, onClose, onSuccess }) {
               </div>
             </form>
           </div>
-        )}
+ )}
       </div>
     </div>,
     document.body
-  );
+ );
 }

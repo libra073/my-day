@@ -37,15 +37,15 @@
     0 26px 46px -26px rgba(12, 34, 68, 0.55),
     0 8px 16px -12px rgba(12, 34, 68, 0.32);
 
-  --lg-blur-sm: blur(12px) saturate(200%) brightness(0.96) contrast(1.03);
-  --lg-blur-md: blur(16px) saturate(210%) brightness(0.95) contrast(1.03);
-  --lg-blur-lg: blur(24px) saturate(220%) brightness(0.95) contrast(1.03);
+  --lg-blur-sm: blur(12px) saturate(158%) brightness(0.97);
+  --lg-blur-md: blur(16px) saturate(158%) brightness(0.97);
+  --lg-blur-lg: blur(24px) saturate(158%) brightness(0.97);
 
   --lg-sheen: linear-gradient(180deg, var(--lg-tint-top) 0%, rgba(255, 255, 255, 0.02) 22%, rgba(255, 255, 255, 0.00) 62%, var(--lg-tint-bottom) 100%);
 
   --lg-ring-w: 3px;
   --lg-ring-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 50%, rgba(255, 255, 255, 0.06) 100%);
-  --lg-ring-filter: blur(1px) brightness(1.10) saturate(2.2);
+  --lg-ring-filter: blur(1px) saturate(1.35);
 
   
   --lg-wallpaper:
@@ -67,9 +67,9 @@ html[data-theme="dark"],
   --lg-sapphire: #3B8DFF;
   --lg-sapphire-deep: #1A6FE0;
 
-  --lg-fill-1: rgba(14, 22, 38, 0.34);
-  --lg-fill-2: rgba(18, 28, 46, 0.42);
-  --lg-fill-3: rgba(26, 38, 60, 0.52);
+  --lg-fill-1: rgba(14, 22, 38, 0.42);
+  --lg-fill-2: rgba(18, 28, 46, 0.48);
+  --lg-fill-3: rgba(26, 38, 60, 0.56);
 
   --lg-tint-top: rgba(255, 255, 255, 0.11);
   --lg-tint-bottom: rgba(255, 255, 255, 0.015);
@@ -174,7 +174,7 @@ html[data-theme="light"] #root .lg-atmosphere__photo {
   width: 128%;
   height: 128%;
   object-fit: cover;
-  filter: blur(64px) saturate(1.35) brightness(1.18) contrast(0.92);
+  filter: blur(64px) saturate(1.12) contrast(0.98);
   opacity: 0.22;
   transform: scale(1.02);
 }
@@ -186,7 +186,7 @@ html[data-theme="dark"] #root .lg-atmosphere__photo {
   width: 128%;
   height: 128%;
   object-fit: cover;
-  filter: blur(76px) saturate(1.25) brightness(0.55) contrast(1.05);
+  filter: blur(76px) saturate(1.25) brightness(0.55);
   opacity: 0.42;
 }
 
@@ -342,8 +342,8 @@ html[data-theme="dark"] #root .hero-lens {
   border-radius: inherit !important;
   border: var(--lg-ring-w) solid transparent !important;
   background: linear-gradient(180deg, rgba(190, 214, 255, 0.16) 0%, rgba(255, 255, 255, 0.01) 46%, rgba(160, 200, 255, 0.10) 100%) !important;
-  -webkit-backdrop-filter: blur(1px) brightness(1.18) saturate(1.6) !important;
-  backdrop-filter: blur(1px) brightness(1.18) saturate(1.6) !important;
+  -webkit-backdrop-filter: blur(1px) saturate(1.35) !important;
+  backdrop-filter: blur(1px) saturate(1.35) !important;
   -webkit-mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0) !important;
   -webkit-mask-composite: xor !important;
   mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0) !important;
@@ -368,8 +368,8 @@ html[data-theme="light"] #root .cl-header {
   background-color: rgba(255, 255, 255, 0.02) !important;
   background-image:
     linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.02) 26%, rgba(255, 255, 255, 0) 62%, rgba(255, 255, 255, 0.04) 100%) !important;
-  -webkit-backdrop-filter: blur(16px) saturate(185%) brightness(0.96) contrast(1.06) !important;
-  backdrop-filter: blur(16px) saturate(185%) brightness(0.96) contrast(1.06) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(158%) brightness(0.97) !important;
+  backdrop-filter: blur(16px) saturate(158%) brightness(0.97) !important;
   box-shadow:
     inset 0 1.2px 0 0 rgba(255, 255, 255, 1),
     inset 0 -1.2px 0 0 rgba(255, 255, 255, 0.50),
@@ -439,7 +439,7 @@ html[data-theme="light"] #root .motion-liquid-indicator {
   border: 0 !important;
   border-radius: 999px !important;
   box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.95),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.62),
     inset 0 0 0 1px rgba(255, 255, 255, 0.45),
     0 0 0 0.5px rgba(10, 40, 90, 0.14),
     0 4px 10px -8px rgba(10, 40, 90, 0.35) !important;
@@ -462,11 +462,11 @@ html[data-theme="light"] #root .cl-user {
   background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.04) 100%) !important;
   border: 0 !important;
   box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.85),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.62),
     inset 0 0 0 1px rgba(255, 255, 255, 0.28),
     0 0 0 0.5px rgba(10, 30, 62, 0.08) !important;
-  -webkit-backdrop-filter: blur(12px) saturate(180%) !important;
-  backdrop-filter: blur(12px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(158%) !important;
+  backdrop-filter: blur(12px) saturate(158%) !important;
 }
 
 html[data-theme="dark"] #root .cl-lang,
@@ -515,7 +515,7 @@ html[data-theme="light"] #root .btn-primary.glass-puck {
 html[data-theme="light"] #root .cl-login:hover,
 html[data-theme="light"] #root .hero-search-btn:hover,
 html[data-theme="light"] #root .btn-primary.glass-puck:hover {
-  filter: brightness(1.06) saturate(1.05);
+  filter: saturate(1.05);
   transform: translateY(-1px);
   box-shadow:
     inset 0 1.5px 0 0 rgba(255, 255, 255, 0.65),
@@ -621,8 +621,8 @@ html[data-theme="light"] #root .hero-glass-instrument::before {
   background-color: rgba(255, 255, 255, 0.03) !important;
   background-image:
     linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.02) 30%, rgba(255, 255, 255, 0) 72%, rgba(255, 255, 255, 0.04) 100%) !important;
-  -webkit-backdrop-filter: blur(15px) saturate(215%) brightness(0.94) contrast(1.06) !important;
-  backdrop-filter: blur(15px) saturate(215%) brightness(0.94) contrast(1.06) !important;
+  -webkit-backdrop-filter: blur(15px) saturate(158%) brightness(0.97) !important;
+  backdrop-filter: blur(15px) saturate(158%) brightness(0.97) !important;
   box-shadow:
     inset 0 1.2px 0 0 rgba(255, 255, 255, 1),
     inset 0 -1.2px 0 0 rgba(255, 255, 255, 0.55),
@@ -654,7 +654,7 @@ html[data-theme="light"] #root .hero-glass-instrument::after {
     rgba(255, 255, 255, 0.22) 32%,
     rgba(0, 102, 238, 0.06) 62%,
     rgba(0, 0, 0, 0) 100%
-  ) !important;
+ ) !important;
   border-radius: inherit !important;
   z-index: 1 !important;
   mix-blend-mode: screen;
@@ -736,8 +736,8 @@ html[data-theme="light"] #root .hero-popover,
 html[data-theme="light"] #root .hero-popover.glass-smoked {
   background-color: rgba(252, 254, 255, 0.62) !important;
   background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.10) 100%) !important;
-  -webkit-backdrop-filter: blur(34px) saturate(190%) brightness(1.04) !important;
-  backdrop-filter: blur(34px) saturate(190%) brightness(1.04) !important;
+  -webkit-backdrop-filter: blur(34px) saturate(158%) !important;
+  backdrop-filter: blur(34px) saturate(158%) !important;
   border: 0 !important;
   box-shadow:
     inset 0 1px 0 0 #FFFFFF,
@@ -762,8 +762,8 @@ html[data-theme="dark"] #root .hero-popover.glass-smoked {
 html[data-theme="light"] #root .lg-floating-ai-assistant {
   background-color: rgba(255, 255, 255, 0.26) !important;
   background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.10) 100%) !important;
-  -webkit-backdrop-filter: blur(24px) saturate(190%) brightness(1.05) !important;
-  backdrop-filter: blur(24px) saturate(190%) brightness(1.05) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(158%) !important;
+  backdrop-filter: blur(24px) saturate(158%) !important;
   border: 0 !important;
   box-shadow:
     inset 0 1.5px 0 0 rgba(255, 255, 255, 1),
@@ -807,8 +807,8 @@ html[data-theme="light"] #root .lg-ai-lens-orb {
 
 html[data-theme="light"] #root .hero-photo-pill {
   background-color: rgba(8, 14, 26, 0.42) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
-  backdrop-filter: blur(18px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(158%) !important;
+  backdrop-filter: blur(18px) saturate(158%) !important;
   border: 0 !important;
   box-shadow:
     inset 0 1px 0 0 rgba(255, 255, 255, 0.35),
@@ -846,7 +846,7 @@ html[data-theme="dark"] #root .cl-lang {
   background-image: none !important;
   border: 0 !important;
   box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.70),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.30),
     inset 0 0 0 1px rgba(255, 255, 255, 0.28),
     0 0 0 0.5px rgba(12, 34, 68, 0.12) !important;
 }
@@ -960,8 +960,8 @@ html[data-theme="dark"] #root .ai-prompt-chip {
 }
 
 html[data-theme="dark"] #root .cl-header {
-  -webkit-backdrop-filter: blur(18px) saturate(190%) brightness(0.92) contrast(1.06) !important;
-  backdrop-filter: blur(18px) saturate(190%) brightness(0.92) contrast(1.06) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(158%) brightness(0.97) !important;
+  backdrop-filter: blur(18px) saturate(158%) brightness(0.97) !important;
   box-shadow:
     inset 0 1.2px 0 0 rgba(255, 255, 255, 0.20),
     inset 0 -1.2px 0 0 rgba(255, 255, 255, 0.05),
@@ -999,8 +999,8 @@ html[data-theme="light"] #root .glass-dock {
       rgba(255, 255, 255, 0.14) 38%,
       rgba(255, 255, 255, 0) 70%),
     linear-gradient(180deg, rgba(255, 255, 255, 0.30) 0%, rgba(255, 255, 255, 0.04) 26%, rgba(255, 255, 255, 0) 62%, rgba(255, 255, 255, 0.08) 100%) !important;
-  -webkit-backdrop-filter: blur(30px) saturate(175%) brightness(1.02) !important;
-  backdrop-filter: blur(30px) saturate(175%) brightness(1.02) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(158%) !important;
+  backdrop-filter: blur(30px) saturate(158%) !important;
   border: 0 !important;
   box-shadow:
     inset 0 1px 0 0 rgba(255, 255, 255, 1),
@@ -1036,8 +1036,8 @@ html[data-theme="dark"] #root .glass-dock {
       rgba(160, 200, 255, 0.05) 38%,
       rgba(160, 200, 255, 0) 70%),
     linear-gradient(180deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.015) 30%, rgba(255, 255, 255, 0.03) 100%) !important;
-  -webkit-backdrop-filter: blur(30px) saturate(160%) brightness(0.95) !important;
-  backdrop-filter: blur(30px) saturate(160%) brightness(0.95) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(160%) brightness(0.97) !important;
+  backdrop-filter: blur(30px) saturate(160%) brightness(0.97) !important;
   box-shadow:
     inset 0 1px 0 0 rgba(255, 255, 255, 0.16),
     inset 0 -1px 0 0 rgba(255, 255, 255, 0.04),
@@ -1075,7 +1075,7 @@ html[data-theme="dark"] #root .glass-recessed {
     linear-gradient(180deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.02) 40%, rgba(255, 255, 255, 0.06) 100%) !important;
   border: 0 !important;
   box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.85),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.22),
     inset 0 0 0 1px rgba(255, 255, 255, 0.40),
     0 0 0 0.5px rgba(12, 34, 68, 0.10),
     0 8px 18px -12px rgba(12, 34, 68, 0.35) !important;
@@ -1089,8 +1089,8 @@ html[data-theme="light"] #root .mkt-trust-bar,
 html[data-theme="light"] #root .btn-liquid-white,
 html[data-theme="light"] #root .glass-recessed {
   background-color: rgba(255, 255, 255, 0.14) !important;
-  -webkit-backdrop-filter: blur(12px) saturate(190%) brightness(0.99) !important;
-  backdrop-filter: blur(12px) saturate(190%) brightness(0.99) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(158%) brightness(0.97) !important;
+  backdrop-filter: blur(12px) saturate(158%) brightness(0.97) !important;
 }
 
 html[data-theme="dark"] #root .mkt-cat-btn,
@@ -1100,8 +1100,8 @@ html[data-theme="dark"] #root .mkt-trust-bar,
 html[data-theme="dark"] #root .btn-liquid-white,
 html[data-theme="dark"] #root .glass-recessed {
   background-color: rgba(255, 255, 255, 0.06) !important;
-  -webkit-backdrop-filter: blur(12px) saturate(160%) brightness(0.95) !important;
-  backdrop-filter: blur(12px) saturate(160%) brightness(0.95) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(160%) brightness(0.97) !important;
+  backdrop-filter: blur(12px) saturate(160%) brightness(0.97) !important;
   box-shadow:
     inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
     inset 0 0 0 1px rgba(255, 255, 255, 0.08),

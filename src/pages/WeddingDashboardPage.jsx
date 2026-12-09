@@ -115,7 +115,7 @@ export default function WeddingDashboardPage() {
           </div>
         </div>
       </div>
-    );
+ );
   }
 
   // 2. Logged-in users without a wedding: clear invitation to create wedding
@@ -155,7 +155,7 @@ export default function WeddingDashboardPage() {
           </div>
         </div>
       </div>
-    );
+ );
   }
 
   const totalBookedAmount = (bookings || []).reduce((sum, b) => sum + (b.price || 0), 0);
@@ -205,7 +205,7 @@ export default function WeddingDashboardPage() {
             <span>{isSw ? 'Thibitisha Sasa' : 'Verify Now'}</span>
           </button>
         </div>
-      )}
+ )}
 
       {/* ── Cute Top Greeting Banner (Matching uTask Reference) ─── */}
       <section className="utask-greeting-card" aria-label={isSw ? 'Salamu' : 'Greeting'}>
@@ -232,8 +232,8 @@ export default function WeddingDashboardPage() {
         {countdown && (
           <div className="utask-countdown-box" style={{
             background: 'var(--lens-bg)',
-            backdropFilter: 'blur(24px) saturate(190%)',
-            WebkitBackdropFilter: 'blur(22px) saturate(195%)',
+            backdropFilter: 'blur(24px) saturate(158%)',
+            WebkitBackdropFilter: 'blur(22px) saturate(158%)',
             border: 'var(--lens-border)',
             borderRadius: '24px',
             padding: '1.25rem 1.75rem',
@@ -250,7 +250,7 @@ export default function WeddingDashboardPage() {
               {isSw ? 'Siku Zimebaki' : 'Days Until Celebration'}
             </div>
           </div>
-        )}
+ )}
       </section>
 
       {/* ── 4 Quick Stats Pills Row (Exact uTask Metrics Row) ───── */}
@@ -418,7 +418,7 @@ export default function WeddingDashboardPage() {
                   </div>
                   <span className="utask-bar-label">{item.day}</span>
                 </div>
-              ))}
+ ))}
             </div>
           </div>
 
@@ -449,7 +449,7 @@ export default function WeddingDashboardPage() {
                 </div>
                 <ChevronRight size={18} color="#94a3b8" />
               </div>
-            ))}
+ ))}
           </div>
 
           {/* Liquid Glass Planning Status Card */}
@@ -547,12 +547,12 @@ export default function WeddingDashboardPage() {
             <div className="utask-calendar-grid">
               {(isSw ? ['Jpi', 'Jtt', 'Jnn', 'Tnn', 'Alh', 'Ijm', 'Jms'] : ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']).map(d => (
                 <div key={d} className="utask-cal-day-header">{d}</div>
-              ))}
+ ))}
               {[26, 27, 28, 29, 30, 31, 1, 2, 3, 4, 5, 6, 7, 8].map((day, idx) => (
                 <div key={idx} className={`utask-cal-day-cell ${day === 2 ? 'is-active' : ''}`}>
                   {day}
                 </div>
-              ))}
+ ))}
             </div>
 
             {/* Hourly Schedule Pills */}
@@ -622,9 +622,9 @@ export default function WeddingDashboardPage() {
 
                 {cat.isBooked ? (
                   <span className="badge-neon-rose" style={{ background: 'rgba(5, 150, 105, 0.12)', color: '#059669', border: '1px solid rgba(5, 150, 105, 0.25)', padding: '0.2rem 0.6rem', borderRadius: '999px', fontSize: '0.72rem', fontWeight: 800 }}>BOOKED</span>
-                ) : (
+ ) : (
                   <span className="badge-cerulean" style={{ background: 'rgba(0, 102, 238, 0.1)', color: 'var(--color-primary)', border: '1px solid rgba(0, 102, 238, 0.2)', padding: '0.2rem 0.6rem', borderRadius: '999px', fontSize: '0.72rem', fontWeight: 800 }}>PENDING</span>
-                )}
+ )}
               </div>
 
               {cat.isBooked && (
@@ -646,9 +646,9 @@ export default function WeddingDashboardPage() {
                     <span style={{ color: '#059669', fontWeight: 700 }}>TSh {(cat.booking.paidAmount || 0).toLocaleString()}</span>
                   </div>
                 </div>
-              )}
+ )}
             </div>
-          ))}
+ ))}
         </div>
       </div>
 
@@ -667,7 +667,7 @@ export default function WeddingDashboardPage() {
           onClose={() => setActivePaymentModal(null)}
           onSuccess={() => setActivePaymentModal(null)}
         />
-      )}
+ )}
     </div>
-  );
+ );
 }

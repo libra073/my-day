@@ -24,11 +24,11 @@ html[data-theme="light"],
   --lg-fill-3: rgba(255, 255, 255, 0.62);
   --lg-tint-top: rgba(255, 255, 255, 0.65);
   --lg-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.08) 26%, rgba(255, 255, 255, 0) 62%, rgba(255, 255, 255, 0.16) 100%);
-  --lg-blur-sm: blur(14px) saturate(170%);
-  --lg-blur-md: blur(20px) saturate(180%);
-  --lg-blur-lg: blur(30px) saturate(190%);
+  --lg-blur-sm: blur(14px) saturate(158%);
+  --lg-blur-md: blur(20px) saturate(158%);
+  --lg-blur-lg: blur(30px) saturate(158%);
   --lg-bevel:
-    inset 0 1px 1px rgba(255, 255, 255, 0.92),
+    inset 0 1px 1px rgba(255, 255, 255, 0.62),
     inset 0 -1px 1px rgba(192, 172, 255, 0.28),
     0 18px 40px -18px rgba(124, 92, 252, 0.35);
   --lg-drop: 0 22px 48px -22px rgba(124, 92, 252, 0.38);
@@ -36,7 +36,7 @@ html[data-theme="light"],
 
   --lens-bg: rgba(255, 255, 255, 0.42);
   --lens-border: 1px solid rgba(255, 255, 255, 0.72);
-  --lens-highlight: inset 0 1px 1px rgba(255, 255, 255, 0.95);
+  --lens-highlight: inset 0 1px 1px rgba(255, 255, 255, 0.62);
   --slab-bg: rgba(255, 255, 255, 0.4);
 
   --app-bg-main: #F6E9F4;
@@ -203,8 +203,8 @@ html[data-theme] #root .pcard,
 html[data-theme] #root .utask-card,
 html[data-theme] #root .panel-card {
   background: rgba(255, 255, 255, 0.42) !important;
-  -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
-  backdrop-filter: blur(24px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(158%) !important;
+  backdrop-filter: blur(24px) saturate(158%) !important;
   border: 1px solid rgba(255, 255, 255, 0.66) !important;
   border-radius: 26px !important;
   box-shadow:
@@ -230,11 +230,11 @@ html[data-theme="dark"] #root .pcard {
 /* --------------------------------------------------------------- top chrome */
 html[data-theme] #root .cl-header {
   background: rgba(255, 255, 255, 0.46) !important;
-  -webkit-backdrop-filter: blur(26px) saturate(180%) !important;
-  backdrop-filter: blur(26px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(158%) !important;
+  backdrop-filter: blur(26px) saturate(158%) !important;
   border: 1px solid rgba(255, 255, 255, 0.7) !important;
   border-radius: 26px !important;
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.95), 0 20px 44px -24px rgba(124, 92, 252, 0.45) !important;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.62), 0 20px 44px -24px rgba(124, 92, 252, 0.45) !important;
 }
 html[data-theme="dark"] #root .cl-header {
   background: rgba(44, 28, 76, 0.5) !important;
@@ -335,15 +335,15 @@ html[data-theme] #root .gcb__input,
 html[data-theme] #root .gdp__button {
   background: rgba(255, 255, 255, 0.72) !important;
   border: 1px solid rgba(255, 255, 255, 0.9) !important;
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.95), 0 10px 22px -18px rgba(124, 92, 252, 0.4) !important;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.62), 0 10px 22px -18px rgba(124, 92, 252, 0.4) !important;
 }
 html[data-theme] #root .ax-card {
   background: rgba(255, 255, 255, 0.52) !important;
-  -webkit-backdrop-filter: blur(30px) saturate(180%) !important;
-  backdrop-filter: blur(30px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(158%) !important;
+  backdrop-filter: blur(30px) saturate(158%) !important;
   border: 1px solid rgba(255, 255, 255, 0.75) !important;
   border-radius: 30px !important;
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.95), 0 30px 60px -30px rgba(124, 92, 252, 0.5) !important;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.62), 0 30px 60px -30px rgba(124, 92, 252, 0.5) !important;
 }
 
 /* --------------------------------------------------------------- charts glow */
@@ -410,11 +410,11 @@ html[data-theme] #root .hero-cta-primary.glass-puck::after {
 /* hero search bar: translucent frosted, not a white slab */
 html[data-theme] #root .hero-glass-instrument {
   background: rgba(255, 255, 255, 0.34) !important;
-  -webkit-backdrop-filter: blur(26px) saturate(180%) !important;
-  backdrop-filter: blur(26px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(158%) !important;
+  backdrop-filter: blur(26px) saturate(158%) !important;
   border: 1px solid rgba(255, 255, 255, 0.62) !important;
   box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.85),
+    inset 0 1px 1px rgba(255, 255, 255, 0.62),
     0 26px 50px -28px rgba(124, 92, 252, 0.5) !important;
 }
 html[data-theme] #root .hero-glass-instrument input {
@@ -666,7 +666,7 @@ html[data-theme] #root .home-contact-banner .btn-liquid-white {
   color: #6B49F5 !important;
   border: 1px solid rgba(255, 255, 255, 0.85) !important;
   box-shadow:
-    inset 0 1.5px 0.5px rgba(255, 255, 255, 0.95),
+    inset 0 1.5px 0.5px rgba(255, 255, 255, 0.62),
     0 16px 30px -16px rgba(60, 20, 120, 0.5) !important;
 }
 html[data-theme] #root .home-contact-banner .btn-liquid-white:hover {
@@ -691,8 +691,8 @@ html[data-theme] #root .ft__aura {
 }
 html[data-theme] #root .ft__inner {
   background: rgba(255, 255, 255, 0.42) !important;
-  -webkit-backdrop-filter: blur(28px) saturate(180%) !important;
-  backdrop-filter: blur(28px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(158%) !important;
+  backdrop-filter: blur(28px) saturate(158%) !important;
   border: 1px solid rgba(255, 255, 255, 0.7) !important;
   border-radius: 30px !important;
   padding: 2.25rem 2.25rem 1.5rem !important;
@@ -750,7 +750,7 @@ html[data-theme] #root .ft__card {
   border: 1px solid rgba(255, 255, 255, 0.78) !important;
   border-radius: 20px !important;
   box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.95),
+    inset 0 1px 1px rgba(255, 255, 255, 0.62),
     0 16px 32px -24px rgba(124, 92, 252, 0.5) !important;
 }
 html[data-theme] #root .ft__address,
@@ -884,7 +884,7 @@ html[data-theme] #root .home-contact-banner .btn-liquid-white {
   html[data-theme] #root .ft__inner {
     background: rgba(255, 255, 255, 0.56) !important;
     box-shadow:
-      inset 0 1px 1px rgba(255, 255, 255, 0.95),
+      inset 0 1px 1px rgba(255, 255, 255, 0.62),
       0 24px 48px -28px rgba(124, 92, 252, 0.45) !important;
   }
   html[data-theme="dark"] #root .ft__inner {
@@ -1105,8 +1105,8 @@ html[data-theme] {
 /* wedding profile form card becomes glass, not a white slab */
 html[data-theme] #root .wprof-card {
   background: rgba(255, 255, 255, 0.5) !important;
-  -webkit-backdrop-filter: blur(26px) saturate(180%) !important;
-  backdrop-filter: blur(26px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(158%) !important;
+  backdrop-filter: blur(26px) saturate(158%) !important;
   border: 1px solid rgba(255, 255, 255, 0.72) !important;
   border-radius: 26px !important;
   overflow: hidden;
@@ -1131,13 +1131,13 @@ html[data-theme] #root .modal-card,
 html[data-theme] #root .modal-card.clay-card,
 html[data-theme] #root .ax-modal-shell {
   background: rgba(255, 255, 255, 0.58) !important;
-  -webkit-backdrop-filter: blur(30px) saturate(180%) !important;
-  backdrop-filter: blur(30px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(158%) !important;
+  backdrop-filter: blur(30px) saturate(158%) !important;
   border: 1px solid rgba(255, 255, 255, 0.78) !important;
   border-radius: 30px !important;
   color: #241848 !important;
   box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.95),
+    inset 0 1px 1px rgba(255, 255, 255, 0.62),
     0 44px 90px -44px rgba(60, 20, 120, 0.6) !important;
 }
 html[data-theme="dark"] #root .modal-card,
@@ -1206,13 +1206,13 @@ html[data-theme] .modal-card,
 html[data-theme] .modal-card.clay-card,
 html[data-theme] .ax-modal-shell {
   background: rgba(255, 255, 255, 0.6) !important;
-  -webkit-backdrop-filter: blur(30px) saturate(180%) !important;
-  backdrop-filter: blur(30px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(158%) !important;
+  backdrop-filter: blur(30px) saturate(158%) !important;
   border: 1px solid rgba(255, 255, 255, 0.8) !important;
   border-radius: 30px !important;
   color: #241848 !important;
   box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.95),
+    inset 0 1px 1px rgba(255, 255, 255, 0.62),
     0 44px 90px -44px rgba(60, 20, 120, 0.6) !important;
 }
 html[data-theme="dark"] .modal-card,
@@ -1296,8 +1296,8 @@ html[data-theme] .btn-primary.btn-sweep::after {
 html[data-theme] .cl-drawer,
 html[data-theme] .ax-modal-shell {
   background: rgba(255, 255, 255, 0.62) !important;
-  -webkit-backdrop-filter: blur(30px) saturate(180%) !important;
-  backdrop-filter: blur(30px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(158%) !important;
+  backdrop-filter: blur(30px) saturate(158%) !important;
   border-color: rgba(255, 255, 255, 0.8) !important;
   color: #241848 !important;
 }
@@ -1387,7 +1387,7 @@ html[data-theme] .ax-modal-shell .ax-link {
 html[data-theme] .ax-modal-shell .ax-input {
   background: rgba(255, 255, 255, 0.78) !important;
   border: 1px solid rgba(255, 255, 255, 0.92) !important;
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.95), 0 10px 22px -18px rgba(124, 92, 252, 0.4) !important;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.62), 0 10px 22px -18px rgba(124, 92, 252, 0.4) !important;
 }
 html[data-theme] .ax-modal-shell input:focus-visible,
 html[data-theme] .ax-modal-shell button:focus-visible,
@@ -1444,7 +1444,7 @@ html[data-theme] #root .ax-role {
   background: rgba(255, 255, 255, 0.5) !important;
   border: 1px solid rgba(255, 255, 255, 0.78) !important;
   box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.92),
+    inset 0 1px 1px rgba(255, 255, 255, 0.62),
     0 12px 26px -20px rgba(124, 92, 252, 0.5) !important;
 }
 html[data-theme] #root .ax-role__btn {
@@ -1485,4 +1485,86 @@ html[data-theme] #root .ai-pill:hover .ai-pill__orb {
 }
 html[data-theme] #root .ai-pill .ai-orb__glyph {
   filter: drop-shadow(0 1px 2px rgba(50, 20, 90, 0.45)) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   DARK RECONCILIATION — every theme-agnostic light-forcing rule above
+   gets an obsidian-violet counterpart. Same specificity, later in the
+   sheet, so dark wins the cascade; light mode is untouched.
+   ══════════════════════════════════════════════════════════════════ */
+html[data-theme="dark"] #root .glass-lens,
+html[data-theme="dark"] #root .glass-clear-crystal,
+html[data-theme="dark"] #root .hero-glass-instrument,
+html[data-theme="dark"] #root .hero-editorial-badge,
+html[data-theme="dark"] #root .hero-cta-secondary,
+html[data-theme="dark"] #root .utask-greeting-card,
+html[data-theme="dark"] #root .utask-stat-pill-card,
+html[data-theme="dark"] #root .mkt-filter-card,
+html[data-theme="dark"] #root .vp-benefit,
+html[data-theme="dark"] #root .pcard,
+html[data-theme="dark"] #root .utask-card,
+html[data-theme="dark"] #root .panel-card {
+  background: rgba(48, 32, 84, 0.44) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(158%) !important;
+  backdrop-filter: blur(24px) saturate(158%) !important;
+  border: 1px solid rgba(190, 165, 255, 0.24) !important;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.14),
+    0 24px 48px -26px rgba(0, 0, 0, 0.6) !important;
+}
+
+html[data-theme="dark"] #root .cl-theme-pill {
+  background: rgba(40, 28, 68, 0.55) !important;
+  border-color: rgba(190, 165, 255, 0.25) !important;
+  color: #d9ccff !important;
+}
+
+html[data-theme="dark"] #root .btn-liquid-white,
+html[data-theme="dark"] #root .vp-btn--ghost {
+  background: rgba(48, 32, 84, 0.5) !important;
+  border: 1px solid rgba(190, 165, 255, 0.28) !important;
+  color: #eae6ff !important;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.16),
+    0 12px 24px -16px rgba(0, 0, 0, 0.65) !important;
+}
+
+html[data-theme="dark"] #root .ax-input,
+html[data-theme="dark"] #root .mkt-search-wrap,
+html[data-theme="dark"] #root .hero-glass-instrument input,
+html[data-theme="dark"] #root .gsel__button,
+html[data-theme="dark"] #root .gcb__input,
+html[data-theme="dark"] #root .gdp__button {
+  background: rgba(34, 24, 62, 0.66) !important;
+  border: 1px solid rgba(190, 165, 255, 0.28) !important;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.12),
+    0 10px 22px -18px rgba(0, 0, 0, 0.6) !important;
+}
+
+html[data-theme="dark"] #root .ax-card {
+  background: rgba(30, 20, 54, 0.72) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(158%) !important;
+  backdrop-filter: blur(30px) saturate(158%) !important;
+  border: 1px solid rgba(190, 165, 255, 0.22) !important;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.12),
+    0 30px 60px -30px rgba(0, 0, 0, 0.75) !important;
+}
+
+html[data-theme="dark"] #root .ax-input input,
+html[data-theme="dark"] #root .ax-input select,
+html[data-theme="dark"] #root .mkt-search-wrap input,
+html[data-theme="dark"] #root .hero-glass-instrument input,
+html[data-theme="dark"] #root .gsel__button,
+html[data-theme="dark"] #root .gcb__input,
+html[data-theme="dark"] #root .gdp__button {
+  color: #eae6ff !important;
+}
+
+html[data-theme="dark"] #root .ax-input input::placeholder,
+html[data-theme="dark"] #root .mkt-search-wrap input::placeholder,
+html[data-theme="dark"] #root .hero-glass-instrument input::placeholder,
+html[data-theme="dark"] #root .gcb__input::placeholder {
+  color: #a79bc8 !important;
 }

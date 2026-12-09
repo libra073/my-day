@@ -20,8 +20,8 @@ function AdminDashboardPage() {
     borderRadius: '26px',
     border: 'var(--slab-border, 1px solid rgba(255, 255, 255, 0.35))',
     boxShadow: 'var(--slab-shadow)',
-    backdropFilter: 'blur(24px) saturate(190%)',
-    WebkitBackdropFilter: 'blur(28px) saturate(195%)'
+    backdropFilter: 'blur(24px) saturate(158%)',
+    WebkitBackdropFilter: 'blur(28px) saturate(158%)'
   };
 
   return (
@@ -137,7 +137,7 @@ function AdminDashboardPage() {
             <div style={{ fontSize: '1.6rem', fontWeight: 900, color: card.color, letterSpacing: '-0.02em', marginBottom: '0.25rem' }}>{card.value}</div>
             <div style={{ fontSize: '0.78rem', color: 'var(--app-text-muted)' }}>{card.sub}</div>
           </div>
-        ))}
+ ))}
       </div>
 
       {/* Optical Capsule Tab Switcher */}
@@ -165,7 +165,7 @@ function AdminDashboardPage() {
                 ? (language === 'sw' ? `Daftari Kuu la Uhifadhi (${bookings.length})` : `Master Booking Ledger (${bookings.length})`)
                 : (language === 'sw' ? 'Masoko ya Wauzaji' : 'Vendor Marketing')}
           </button>
-        ))}
+ ))}
       </div>
 
       {/* Tab 3: Vendor Marketing Management */}
@@ -221,12 +221,12 @@ function AdminDashboardPage() {
                   }}>
                     {language === 'sw' ? 'Idhinisha & Thibitisha Mtoa Huduma' : 'Approve & Verify Vendor'}
                   </button>
-                )}
+ )}
               </div>
-            ))}
+ ))}
           </div>
         </div>
-      )}
+ )}
 
       {/* Tab 2: Master Ledger */}
       {activeTab === 'ledger' && (
@@ -238,7 +238,7 @@ function AdminDashboardPage() {
             <p style={{ color: 'var(--color-text-muted)', padding: '1rem 0' }}>
               {language === 'sw' ? 'Hakuna miamala iliyorekodiwa kwenye jukwaa bado.' : 'No transactions recorded on platform yet.'}
             </p>
-          ) : (
+ ) : (
             <div style={{ width: '100%', maxWidth: '100%', overflowX: 'auto', WebkitOverflowScrolling: 'touch' }}>
               <table style={{ width: '100%', minWidth: '600px', borderCollapse: 'collapse', fontSize: '0.85rem', textAlign: 'left' }}>
                 <thead>
@@ -246,9 +246,9 @@ function AdminDashboardPage() {
                     {(language === 'sw'
                       ? ['Namba ya Uhifadhi', 'Kategoria', 'Tarehe ya Sherehe', 'Jumla ya Gharama', 'Kianzio (30%)', 'Ada ya Jukwaa (5%)', 'Hali']
                       : ['Booking ID', 'Category', 'Event Date', 'Gross Value', 'Deposit (30%)', 'Platform Fee (5%)', 'Status']
-                    ).map(h => (
+ ).map(h => (
                       <th key={h} style={{ padding: '0.75rem', color: 'var(--color-text-muted)', fontWeight: 700 }}>{h}</th>
-                    ))}
+ ))}
                   </tr>
                 </thead>
                 <tbody>
@@ -270,15 +270,15 @@ function AdminDashboardPage() {
                         </span>
                       </td>
                     </tr>
-                  ))}
+ ))}
                 </tbody>
               </table>
             </div>
-          )}
+ )}
         </div>
-      )}
+ )}
     </div>
-  );
+ );
 }
 
 export default AdminDashboardPage;

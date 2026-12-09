@@ -43,8 +43,8 @@
 /* ------------------------------------------------------------ glass material */
 .md-hero .md-glass {
   background: linear-gradient(128deg, var(--md-glass-hi) 0%, var(--md-glass-mid) 46%, var(--md-glass-lo) 100%);
-  -webkit-backdrop-filter: blur(22px) saturate(1.65);
-  backdrop-filter: blur(22px) saturate(1.65);
+  -webkit-backdrop-filter: blur(22px) saturate(1.35);
+  backdrop-filter: blur(22px) saturate(1.35);
   border: 1px solid var(--md-glass-border);
   box-shadow:
     0 24px 54px -22px var(--md-shadow),
@@ -155,7 +155,7 @@
   border: 1px solid transparent;
   box-shadow: 0 14px 30px -10px rgba(150, 90, 220, 0.6);
 }
-.md-button--primary:hover { box-shadow: 0 20px 40px -12px rgba(150, 90, 220, 0.7); filter: brightness(1.05); }
+.md-button--primary:hover { box-shadow: 0 20px 40px -12px rgba(150, 90, 220, 0.7); }
 
 /* -------------------------------------------------------------- search instrument */
 .md-search {
@@ -199,7 +199,7 @@
   box-shadow: 0 12px 26px -10px rgba(150, 90, 220, 0.6);
   transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.3, 1), filter 0.28s;
 }
-.md-search__submit:hover { transform: translateY(-2px); filter: brightness(1.06); }
+.md-search__submit:hover { transform: translateY(-2px); }
 
 /* blend the pickers into the instrument */
 .md-search .gsel, .md-search .gdp { width: 100%; }
@@ -246,7 +246,7 @@
   font-size: 12.5px; font-weight: 800; color: var(--md-ink);
   background: linear-gradient(128deg, var(--md-glass-hi), var(--md-glass-lo));
   border: 1px solid var(--md-glass-border);
-  -webkit-backdrop-filter: blur(14px) saturate(1.5); backdrop-filter: blur(14px) saturate(1.5);
+  -webkit-backdrop-filter: blur(14px) saturate(1.35); backdrop-filter: blur(14px) saturate(1.35);
   box-shadow: 0 16px 34px -16px var(--md-shadow);
 }
 
