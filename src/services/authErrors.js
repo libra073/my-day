@@ -1,24 +1,26 @@
 /**
  * Turns Supabase auth errors into copy a couple can actually act on.
  * Supabase messages are stable enough to match on, but we keep the fallback.
+ *
+ * GoTrue 5xx payloads carry `msg` (not `message`), so supabase-js ends up with
+ * the literal message "{}". Read every field the API uses before falling back.
  */
-export function friendlyAuthError(error, isSw = false) {
-  const raw = (error?.message || '').toLowerCase();
-  const status = Number(error?.status) || 0;
-
-  // Supabase returns a 500 when it cannot deliver the confirmation email, and
-  // auth-js collapses the Response object into the string "{}" (see
-  // auth-js/lib/fetch.js _getErrorMessage), so the real reason is lost client-side.
-  // Never surface that raw — give a clear, actionable message instead.
-  const messageLooksUseless = !raw || raw === '{}' || raw.startsWith('{') || raw === 'error';
-  if (status >= 500 || messageLooksUseless) {
-    return {
-      text: isSw
-        ? 'Samahani, hitilafu upande wa seva. Akaunti yako haijundwa — jaribu tena baadaye. Kitakifanyika, tutakuambia.'
-        : "Sorry — a server problem on our side stopped your account from being created. Nothing was saved. Please try again in a moment.",
-      kind: 'generic',
-    };
+function readMessage(error) {
+  const candidates = [error?.message, error?.msg, error?.error_description];
+  for (const value of candidates) {
+    if (typeof value !== 'string') continue;
+    const text = value.trim();
+    if (!text || text === '{}' || text.toLowerCase() === '[object object]') continue;
+    return text;
   }
+  return '';
+}
+
+export function friendlyAuthError(error, isSw = false) {
+  const text = readMessage(error);
+  const raw = text.toLowerCase();
+  const code = String(error?.code || error?.error_code || '').toLowerCase();
+  const serverFailed = Number(error?.status) >= 500 || code === 'unexpected_failure';
 
   if (raw.includes('email not confirmed')) {
     return {
@@ -50,9 +52,19 @@ export function friendlyAuthError(error, isSw = false) {
     };
   }
 
+  // GoTrue could not hand the confirmation email to its mail provider. The
+  // account is not created, and no amount of retrying the form fixes SMTP.
+  if (raw.includes('error sending confirmation email') || raw.includes('error sending email')) {
+    return {
+      text: isSw
+        ? 'Akaunti yako haikuundwa kwa sababu barua pepe ya uthibitisho haikutumwa. Huduma ya barua pepe ya tovuti inahitaji kuwekwa (SMTP). Jaribu tena baadaye au wasiliana na msaada.'
+        : "Your account wasn't created because the confirmation email could not be sent. The site's email service (SMTP) needs to be configured — please try again later or contact support.",
+      kind: 'mailer',
+    };
+  }
+
   // Supabase refuses to *send mail* when the project mailer quota is exhausted.
   // That is an admin/SMTP problem, not "you clicked too many times".
-  const code = (error?.code || error?.error_code || '').toLowerCase();
   if (
     raw.includes('email rate limit') ||
     raw.includes('email sending') ||
@@ -84,8 +96,19 @@ export function friendlyAuthError(error, isSw = false) {
     };
   }
 
+  // An empty / unreadable 5xx body (the "{}" case) is a server-side failure,
+  // never something the person typing can fix.
+  if (serverFailed || !text) {
+    return {
+      text: isSw
+        ? 'Akaunti yako haikuundwa: huduma ya usajili imepata hitilafu ya seva (mara nyingi huduma ya barua pepe ya uthibitisho). Tafadhali jaribu tena baada ya dakika chache, au wasiliana na msaada.'
+        : "Your account wasn't created: our sign-up service hit a server error (usually the confirmation-email service). Please try again in a few minutes, or contact support.",
+      kind: 'generic',
+    };
+  }
+
   return {
-    text: error?.message || (isSw ? 'Hitilafu imetokea. Jaribu tena.' : 'Something went wrong. Please try again.'),
+    text: text || (isSw ? 'Hitilafu imetokea. Jaribu tena.' : 'Something went wrong. Please try again.'),
     kind: 'generic',
   };
 }
