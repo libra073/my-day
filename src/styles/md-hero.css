@@ -162,6 +162,9 @@
   display: flex; align-items: stretch; gap: 0; flex-wrap: wrap;
   width: min(1060px, 100%);
   border-radius: 26px; padding: 12px; margin-bottom: 30px; text-align: left;
+  /* .md-glass backdrop-filter traps the pickers' z-index here, so this box
+     itself must sit above .md-photos frames (z 1-6) or open panels hide behind them */
+  position: relative; z-index: 10;
 }
 
 .md-search__query {
