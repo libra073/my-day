@@ -22,7 +22,7 @@ export function friendlyAuthError(error, isSw = false) {
   const code = String(error?.code || error?.error_code || '').toLowerCase();
   const serverFailed = Number(error?.status) >= 500 || code === 'unexpected_failure';
 
-  if (raw.includes('email not confirmed')) {
+  if (raw.includes('email not confirmed') || code === 'email_not_confirmed') {
     return {
       text: isSw
         ? 'Thibitisha barua pepe yako kwanza — tumekutumia kiungo. Angalia inbox au spam.'
@@ -31,35 +31,38 @@ export function friendlyAuthError(error, isSw = false) {
     };
   }
 
-  if (raw.includes('invalid login credentials')) {
+  if (raw.includes('invalid login credentials') || code === 'invalid_credentials') {
     return {
       text: isSw ? 'Barua pepe au nenosiri si sahihi.' : 'That email or password is incorrect.',
       kind: 'field',
     };
   }
 
-  if (raw.includes('already registered') || raw.includes('already been registered')) {
+  if (
+    raw.includes('already registered') ||
+    raw.includes('already been registered') ||
+    code === 'user_already_exists' ||
+    code === 'email_exists'
+  ) {
     return {
       text: isSw ? 'Barua pepe hii tayari ina akaunti.' : 'That email already has an account.',
       kind: 'exists',
     };
   }
 
-  if (raw.includes('password should be at least')) {
+  if (raw.includes('password should be at least') || code === 'weak_password') {
     return {
       text: isSw ? 'Nenosiri lihitaji herufi 6 au zaidi.' : 'Use at least 6 characters for your password.',
       kind: 'field',
     };
   }
 
-  // GoTrue could not hand the confirmation email to its mail provider. The
-  // account is not created, and no amount of retrying the form fixes SMTP.
-  if (raw.includes('error sending confirmation email') || raw.includes('error sending email')) {
+  if (code === 'signup_disabled' || code === 'signups_not_allowed' || raw.includes('signups not allowed')) {
     return {
       text: isSw
-        ? 'Akaunti yako haikuundwa kwa sababu barua pepe ya uthibitisho haikutumwa. Huduma ya barua pepe ya tovuti inahitaji kuwekwa (SMTP). Jaribu tena baadaye au wasiliana na msaada.'
-        : "Your account wasn't created because the confirmation email could not be sent. The site's email service (SMTP) needs to be configured — please try again later or contact support.",
-      kind: 'mailer',
+        ? 'Usajili umezuiwa kwa sasa. Wasiliana na msaada ili uunde akaunti.'
+        : 'Sign-ups are turned off right now. Contact support to create an account.',
+      kind: 'generic',
     };
   }
 
@@ -68,14 +71,25 @@ export function friendlyAuthError(error, isSw = false) {
   if (
     raw.includes('email rate limit') ||
     raw.includes('email sending') ||
-    raw.includes('smtp') ||
     code.includes('email_send_rate') ||
     code.includes('over_email_send_rate_limit')
   ) {
     return {
       text: isSw
-        ? 'Barua pepe ya kuthibitisha haijatumwa: huduma ya barua pepe ya mradi imefikia kikomo. Msimamizi anahitaji kuweka SMTP, au jaribu tena baadaye.'
-        : "We couldn't send the confirmation email: the project's email service is rate-limited. An admin needs to configure SMTP (Authentication → Emails), or you can try again later.",
+        ? 'Barua pepe haijatumwa: huduma ya barua pepe ya mradi imefikia kikomo. Msimamizi anahitaji kuweka SMTP, au jaribu tena baadaye.'
+        : "We couldn't send the email: the project's email service is rate-limited. An admin needs to configure SMTP (Authentication → Emails), or you can try again later.",
+      kind: 'mailer',
+    };
+  }
+
+  // GoTrue could not hand the mail to its provider — confirmation, recovery,
+  // magic link or email change all say "Error sending …". The step stops, and
+  // no amount of retrying the form fixes SMTP.
+  if (raw.includes('error sending') || raw.includes('smtp') || code.includes('email_send')) {
+    return {
+      text: isSw
+        ? 'Barua pepe ambayo hatua hii inahitaji haikutumwa, kwa hiyo hatua haikukamilika. Huduma ya barua pepe ya tovuti (SMTP) imeharibika — jaribu tena baadaye au wasiliana na msaada.'
+        : "We couldn't send the email this step needs, so it did not finish. The site's email service (SMTP) is broken — try again later or contact support.",
       kind: 'mailer',
     };
   }
@@ -101,8 +115,8 @@ export function friendlyAuthError(error, isSw = false) {
   if (serverFailed || !text) {
     return {
       text: isSw
-        ? 'Akaunti yako haikuundwa: huduma ya usajili imepata hitilafu ya seva (mara nyingi huduma ya barua pepe ya uthibitisho). Tafadhali jaribu tena baada ya dakika chache, au wasiliana na msaada.'
-        : "Your account wasn't created: our sign-up service hit a server error (usually the confirmation-email service). Please try again in a few minutes, or contact support.",
+        ? 'Hatua hii haikukamilika: huduma ya usajili imepata hitilafu ya seva (mara nyingi huduma ya barua pepe). Tafadhali jaribu tena baada ya dakika chache, au wasiliana na msaada.'
+        : "We could not finish that step: the sign-up service hit a server error (often the email service). Please try again in a few minutes, or contact support.",
       kind: 'generic',
     };
   }

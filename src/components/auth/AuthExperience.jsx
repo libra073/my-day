@@ -261,7 +261,7 @@ export default function AuthExperience({
       setResendCooldown(30);
     } catch (err) {
       setResending(false);
-      setError({
+      setError(supabaseAuth ? friendlyAuthError(err, isSw) : {
         text: err?.message || (isSw ? 'Imeshindikana kutuma msimbo. Jaribu tena.' : 'Could not resend verification code.'),
         kind: 'generic',
       });
@@ -321,9 +321,11 @@ export default function AuthExperience({
         try {
           await completePasswordReset(password);
         } catch (e) {
-          throw new Error(/session/i.test(e?.message || '')
+          const text = /session|expired/i.test(e?.message || '')
             ? (isSw ? 'Kiungo cha kubadilisha nenosiri kimeisha. Omba kiungo kipya.' : 'That reset link has expired. Request a fresh one.')
-            : e.message);
+            : e?.message;
+          // Keep the status/code so friendlyAuthError can still see a server failure.
+          throw Object.assign(new Error(text), { status: e?.status, code: e?.code });
         }
         setLoading(false);
         setPassword('');
@@ -917,7 +919,7 @@ export default function AuthExperience({
                   await sendVerificationEmail((email || initialEmail).trim());
                   setNotice(isSw ? 'Kiungo kipya kimetumwa.' : 'A new confirmation link has been sent.');
                 } catch (err) {
-                  setError({ text: err?.message || 'Could not resend the email.', kind: 'generic' });
+                  setError(friendlyAuthError(err, isSw));
                 }
               }}
             >
