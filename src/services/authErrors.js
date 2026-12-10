@@ -4,6 +4,21 @@
  */
 export function friendlyAuthError(error, isSw = false) {
   const raw = (error?.message || '').toLowerCase();
+  const status = Number(error?.status) || 0;
+
+  // Supabase returns a 500 when it cannot deliver the confirmation email, and
+  // auth-js collapses the Response object into the string "{}" (see
+  // auth-js/lib/fetch.js _getErrorMessage), so the real reason is lost client-side.
+  // Never surface that raw — give a clear, actionable message instead.
+  const messageLooksUseless = !raw || raw === '{}' || raw.startsWith('{') || raw === 'error';
+  if (status >= 500 || messageLooksUseless) {
+    return {
+      text: isSw
+        ? 'Samahani, hitilafu upande wa seva. Akaunti yako haijundwa — jaribu tena baadaye. Kitakifanyika, tutakuambia.'
+        : "Sorry — a server problem on our side stopped your account from being created. Nothing was saved. Please try again in a moment.",
+      kind: 'generic',
+    };
+  }
 
   if (raw.includes('email not confirmed')) {
     return {
