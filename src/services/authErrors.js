@@ -115,8 +115,8 @@ export function friendlyAuthError(error, isSw = false) {
   if (serverFailed || !text) {
     return {
       text: isSw
-        ? 'Hatua hii haikukamilika: huduma ya usajili imepata hitilafu ya seva (mara nyingi huduma ya barua pepe). Tafadhali jaribu tena baada ya dakika chache, au wasiliana na msaada.'
-        : "We could not finish that step: the sign-up service hit a server error (often the email service). Please try again in a few minutes, or contact support.",
+        ? 'Hatua hii haikukamilika: huduma yetu ya akaunti imepata hitilafu ya seva (mara nyingi huduma ya barua pepe). Tafadhali jaribu tena baada ya dakika chache, au wasiliana na msaada.'
+        : 'We could not finish that step: our account service hit a server error (often the email service). Please try again in a few minutes, or contact support.',
       kind: 'generic',
     };
   }
