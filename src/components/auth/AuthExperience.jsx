@@ -3,6 +3,7 @@ import { useAppContext } from '../../context/AppContext';
 import api from '../../services/api';
 import { isSupabaseConfigured } from '../../lib/supabaseClient';
 import { friendlyAuthError } from '../../services/authErrors';
+import { getSession } from '../../services/supabaseAuth';
 import {
   Heart, Mail, Lock, User, Eye, EyeOff, ShieldCheck, Phone,
   ArrowLeft, Store, CheckCircle2, AlertCircle, Loader2, ArrowRight,
@@ -40,7 +41,7 @@ export default function AuthExperience({
   resetTokenFromUrl = '',
   onNavigate,
 }) {
-  const { loginUser, registerUser, requestPasswordReset, completePasswordReset, language, setLanguage } = useAppContext();
+  const { loginUser, registerUser, requestPasswordReset, completePasswordReset, sendVerificationEmail, language, setLanguage } = useAppContext();
   const supabaseAuth = isSupabaseConfigured;
   const isSw = language === 'sw';
 
@@ -71,6 +72,7 @@ export default function AuthExperience({
 
   const [verificationCode, setVerificationCode] = useState('');
   const [demoVerificationCode, setDemoVerificationCode] = useState('');
+  const [pendingUserId, setPendingUserId] = useState('');
   const [resending, setResending] = useState(false);
   const [resendCooldown, setResendCooldown] = useState(0);
 
@@ -86,6 +88,58 @@ export default function AuthExperience({
     const t = setTimeout(() => firstFieldRef.current?.focus(), 120);
     return () => clearTimeout(t);
   }, [mode]);
+
+  // Supabase confirms the address when the user opens the emailed link, often
+  // in another tab or on a phone. Either way this card should close by itself.
+  // Same browser: the link writes a session, so read that. Other device: ask
+  // the server whether the address is confirmed yet.
+  useEffect(() => {
+    if (mode !== 'verify' || !supabaseAuth) return undefined;
+    const targetEmail = (email || initialEmail || '').trim().toLowerCase();
+    if (!targetEmail) return undefined;
+
+    let stopped = false;
+    const enterApp = async () => {
+      stopped = true;
+      if (password) {
+        try {
+          await loginUser({ email: targetEmail, password, role });
+          setNotice(isSw ? 'Barua pepe yako imethibitishwa. Tunakupeleka ndani…' : 'Your email is confirmed. Taking you in…');
+          finish(role === 'provider' ? '/provider' : '/dashboard');
+          return;
+        } catch {
+          // Old password, or the API is not ready: ask for a normal sign-in.
+        }
+      }
+      go('login', { email: targetEmail });
+      setNotice(isSw ? 'Barua pepe yako imethibitishwa. Ingia ili kuendelea.' : 'Your email is confirmed. Sign in to continue.');
+    };
+
+    const checkConfirmed = async () => {
+      if (stopped) return;
+      const { data } = await getSession();
+      if (data?.session?.user?.email?.toLowerCase() === targetEmail) {
+        await enterApp();
+        return;
+      }
+      if (!pendingUserId) return;
+      try {
+        const res = await api.signupStatus(pendingUserId);
+        if (res?.confirmed && !stopped) await enterApp();
+      } catch {
+        // Offline or the API route is not deployed yet: try again next tick.
+      }
+    };
+
+    checkConfirmed();
+    const timer = setInterval(checkConfirmed, 5000);
+    window.addEventListener('focus', checkConfirmed);
+    return () => {
+      stopped = true;
+      clearInterval(timer);
+      window.removeEventListener('focus', checkConfirmed);
+    };
+  }, [mode, supabaseAuth, email, initialEmail, password, role, isSw, pendingUserId]);
 
   useBodyScrollLock(Boolean(isModal), onClose);
 
@@ -182,6 +236,7 @@ export default function AuthExperience({
       setLoading(false);
       if (res?.needsEmailConfirmation) {
         setVerificationCode('');
+        setPendingUserId(res?.user?.id || '');
         setMode('verify');
         setNotice(isSw
           ? 'Tumekutumia kiungo cha kuthibitisha. Fungua barua pepe yako ili kuamilisha akaunti.'
@@ -904,10 +959,10 @@ export default function AuthExperience({
               </div>
             </div>
 
-            <p className="ax-sent__text">
+            <p className="ax-hint">
               {isSw
-                ? 'Tumekutumia kiungo cha kuthibitisha. Bonyeza kiungo hicho kuamilisha akaunti, kisha ingia.'
-                : 'We sent a confirmation link to that address. Click it to activate your account, then sign in.'}
+                ? 'Ukurasa huu utaendelea wenyewe mara tu utakapothibitisha barua pepe.'
+                : 'This page continues on its own as soon as you confirm the email.'}
             </p>
 
             <button
@@ -917,7 +972,7 @@ export default function AuthExperience({
                 setError(null);
                 try {
                   await sendVerificationEmail((email || initialEmail).trim());
-                  setNotice(isSw ? 'Kiungo kipya kimetumwa.' : 'A new confirmation link has been sent.');
+                  setNotice(isSw ? 'Kiungo kipya kimetumwa. Angalia barua pepe yako.' : 'A new confirmation link has been sent. Check your inbox.');
                 } catch (err) {
                   setError(friendlyAuthError(err, isSw));
                 }

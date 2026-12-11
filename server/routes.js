@@ -1,6 +1,6 @@
 import crypto from 'node:crypto';
 import { loadDatabase, saveDatabase, databaseReady, hashPassword } from './db.js';
-import { isSupabaseConfigured, getUserFromToken } from './supabaseAdmin.js';
+import { isSupabaseConfigured, getUserFromToken, supabaseAdmin } from './supabaseAdmin.js';
 import {
   createSessionToken,
   getUserByToken,
@@ -268,6 +268,26 @@ export function handleApiRequest(req, res, urlObj) {
         revokeSessionToken(token);
       }
       return json({ success: true });
+    }
+
+    // Public, read-only: has this sign-up confirmed the address yet? The
+    // "check your email" card polls this so it can close after a confirmation
+    // made on another device, where the browser has no session. The answer is
+    // a bare boolean: no email address, no profile, no account details.
+    if (pathname === '/api/auth/signup-status' && method === 'GET') {
+      if (!checkRateLimit(req, res, 40, 60000)) return;
+      const id = urlObj.searchParams.get('id') || '';
+      if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) {
+        return err('A user id is required', 400);
+      }
+      if (!supabaseAdmin) return json({ confirmed: false });
+      try {
+        const { data, error } = await supabaseAdmin.auth.admin.getUserById(id);
+        if (error || !data?.user) return json({ confirmed: false });
+        return json({ confirmed: Boolean(data.user.email_confirmed_at) });
+      } catch {
+        return json({ confirmed: false });
+      }
     }
 
     // -------------------------------------------------------------

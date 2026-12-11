@@ -102,6 +102,12 @@ class ApiClient {
     }
   }
 
+  // Did this sign-up confirm the address yet? Used by the "check your email"
+  // card so it can close when the link is opened on another device.
+  async signupStatus(userId) {
+    return this.request(`/api/auth/signup-status?id=${encodeURIComponent(userId)}`);
+  }
+
   async sendVerificationEmail(email) {
     return this.request('/api/auth/send-verification', {
       method: 'POST',
