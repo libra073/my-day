@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Loader2, ShieldCheck, Mail } from 'lucide-react';
 import { supabase, isSupabaseConfigured } from '../lib/supabaseClient';
+import { useAppContext } from '../context/AppContext';
 import AuthExperience from '../components/auth/AuthExperience';
 
 /**
@@ -11,6 +12,8 @@ import AuthExperience from '../components/auth/AuthExperience';
  */
 export default function AuthCallbackPage() {
   const navigate = useNavigate();
+  const { language } = useAppContext();
+  const isSw = language === 'sw';
   const [state, setState] = useState('loading'); // loading | recovery | error
 
   useEffect(() => {
@@ -70,17 +73,23 @@ export default function AuthCallbackPage() {
 
         {state === 'loading' ? (
           <>
-            <h1 className="ax-title">Confirming your link…</h1>
-            <p className="ax-sub">One moment while we verify your email with Supabase.</p>
+            <h1 className="ax-title">{isSw ? 'Tunathibitisha kiungo chako…' : 'Confirming your link…'}</h1>
+            <p className="ax-sub">
+              {isSw
+                ? 'Tafadhali subiri kidogo tunapothibitisha barua pepe yako.'
+                : 'One moment while we verify your email.'}
+            </p>
           </>
         ) : (
           <>
-            <h1 className="ax-title">This link has expired</h1>
+            <h1 className="ax-title">{isSw ? 'Kiungo hiki kimeisha muda' : 'This link has expired'}</h1>
             <p className="ax-sub">
-              Confirmation and reset links can only be used once, and they expire quickly. Request a fresh one below.
+              {isSw
+                ? 'Viungo vya kuthibitisha na vya kubadilisha nenosiri hutumika mara moja tu, na vinaisha muda haraka. Omba kiungo kipya hapa chini.'
+                : 'Confirmation and reset links can only be used once, and they expire quickly. Request a fresh one below.'}
             </p>
             <button type="button" className="ax-submit" onClick={() => navigate('/login', { replace: true })}>
-              <Mail size={16} /> Back to sign in
+              <Mail size={16} /> {isSw ? 'Rudi kwenye kuingia' : 'Back to sign in'}
             </button>
           </>
         )}
