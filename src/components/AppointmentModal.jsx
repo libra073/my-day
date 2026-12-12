@@ -119,17 +119,21 @@ export default function AppointmentModal({ provider, onClose, onSuccess }) {
       justifyContent: 'center',
       zIndex: 2000,
       padding: '1rem',
+      // The card scrolls; the page behind it must not move.
+      overflow: 'hidden',
+      overscrollBehavior: 'contain',
       animation: 'fadeIn 0.2s ease-out'
     }} onClick={onClose}>
-      <div className="modal-card glass-frosted-optical" style={{
+      <div className="modal-card glass-frosted-optical dialog-scroll" style={{
         background: 'var(--slab-bg)',
         backdropFilter: 'var(--slab-blur, blur(28px) saturate(158%))',
         WebkitBackdropFilter: 'var(--slab-blur, blur(28px) saturate(158%))',
         borderRadius: '32px',
         maxWidth: '560px',
         width: '100%',
-        maxHeight: '90dvh',
+        maxHeight: 'calc(100dvh - 2rem)',
         overflowY: 'auto',
+        overscrollBehavior: 'contain',
         WebkitOverflowScrolling: 'touch',
         boxShadow: 'var(--slab-shadow)',
         border: 'var(--slab-border, 1px solid rgba(255, 255, 255, 0.35))',

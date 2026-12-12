@@ -49,19 +49,23 @@ function PaymentModal({ bookingId, amount, isFullPayment = false, onClose, onSuc
         alignItems: 'center',
         justifyContent: 'center',
         zIndex: 1350,
-        padding: '1rem'
+        padding: '1rem',
+        // The card scrolls; the page behind it must not move.
+        overflow: 'hidden',
+        overscrollBehavior: 'contain'
       }}
     >
       <div
-        className="modal-card clay-card motion-modal-card"
+        className="modal-card clay-card motion-modal-card dialog-scroll"
         onClick={(e) => e.stopPropagation()}
         style={{
           background: 'var(--clay-cream-2, #ffffff)',
           borderRadius: '36px',
           maxWidth: '480px',
           width: '100%',
-          maxHeight: '90dvh',
+          maxHeight: 'calc(100dvh - 2rem)',
           overflowY: 'auto',
+          overscrollBehavior: 'contain',
           WebkitOverflowScrolling: 'touch',
           padding: 'clamp(1.5rem, 3.5vw, 2.25rem)',
           boxShadow: 'var(--clay-shadow-soft)',

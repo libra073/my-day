@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { X, ChevronLeft, ChevronRight, MapPin, Users, Sparkles } from 'lucide-react';
 import { useBodyScrollLock } from '../../lib/overlayLock';
+import { useAppContext } from '../../context/AppContext';
 
 /**
  * Shared lightbox for portfolio imagery. Rendered inline (fixed overlay) so it

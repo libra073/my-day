@@ -2485,6 +2485,16 @@ html[data-theme="dark"] .budget-stat-pill {
   from { opacity: 0; transform: scale(0.96) translateY(12px); }
   to { opacity: 1; transform: scale(1) translateY(0); }
 }
+/* Opt-in scroll for dialogs whose content can be taller than the screen.
+   Only cards with this class scroll inside themselves, and the size must win
+   over the mobile max-height so the last field and the submit button stay
+   reachable. Other dialogs keep their normal layout. */
+.modal-card.dialog-scroll {
+  max-height: calc(100dvh - 2rem) !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
 
 /* ═════════════════════════════════════════════════════════════════
    FOOTER (Floating Crystal Glass Footer)

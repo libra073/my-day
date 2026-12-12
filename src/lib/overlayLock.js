@@ -3,6 +3,8 @@ import { useEffect, useRef } from 'react';
 let lockCount = 0;
 let prevHtmlOverflow = '';
 let prevBodyOverflow = '';
+let prevHtmlOverscroll = '';
+let prevBodyOverscroll = '';
 
 /**
  * Coordinates body scroll locking across multiple overlapping modals, drawers,
@@ -19,8 +21,13 @@ export function useBodyScrollLock(isLocked, onEscape) {
     if (lockCount === 0) {
       prevHtmlOverflow = document.documentElement.style.overflow;
       prevBodyOverflow = document.body.style.overflow;
+      prevHtmlOverscroll = document.documentElement.style.overscrollBehavior;
+      prevBodyOverscroll = document.body.style.overscrollBehavior;
       document.documentElement.style.overflow = 'hidden';
       document.body.style.overflow = 'hidden';
+      // Phones still rubber-band the page without this, even with overflow hidden.
+      document.documentElement.style.overscrollBehavior = 'none';
+      document.body.style.overscrollBehavior = 'none';
     }
     lockCount += 1;
 
@@ -37,6 +44,8 @@ export function useBodyScrollLock(isLocked, onEscape) {
       if (lockCount === 0) {
         document.documentElement.style.overflow = prevHtmlOverflow;
         document.body.style.overflow = prevBodyOverflow;
+        document.documentElement.style.overscrollBehavior = prevHtmlOverscroll;
+        document.body.style.overscrollBehavior = prevBodyOverscroll;
       }
     };
   }, [isLocked]);

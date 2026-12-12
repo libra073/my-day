@@ -107,7 +107,7 @@ async function runTests() {
       headers: { Authorization: `Bearer ${groomToken}` },
       body: {
         title: 'Juma & Amina Grand Royal Wedding',
-        date: '2026-11-20',
+        date: new Date(Date.now() + 180 * 86400000).toISOString().slice(0, 10),
         location: 'Dar es Salaam',
         budget: 20000000,
         guests: 250

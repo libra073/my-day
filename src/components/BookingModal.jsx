@@ -6,6 +6,7 @@ import GlassDatePicker from './ui/GlassDatePicker';
 import GlassSelect from './ui/GlassSelect';
 import { getTodayDarEsSalaam, validateBookingDate } from '../services/businessSchedule';
 import { useBodyScrollLock } from '../lib/overlayLock';
+import { categoryName } from '../lib/categoryNames';
 
 function BookingModal({ provider, selectedPackage, initialDate, onClose, onSuccess }) {
   const { wedding, createBooking, isLoggedIn, openAuthPrompt, language = 'en' } = useAppContext();
@@ -144,19 +145,25 @@ function BookingModal({ provider, selectedPackage, initialDate, onClose, onSucce
         alignItems: 'center',
         justifyContent: 'center',
         zIndex: 1300,
-        padding: '1rem'
+        padding: '1rem',
+        // The card scrolls on its own; the page behind it must not move.
+        overflow: 'hidden',
+        overscrollBehavior: 'contain'
       }}
     >
       <div
-        className="modal-card clay-card motion-modal-card"
+        className="modal-card clay-card motion-modal-card dialog-scroll"
         onClick={(e) => e.stopPropagation()}
         style={{
           background: 'var(--clay-cream-2, #ffffff)',
           borderRadius: '36px',
           maxWidth: '520px',
           width: '100%',
-          maxHeight: '90dvh',
+          // Always fits inside the screen, so the whole card is reachable.
+          maxHeight: 'calc(100dvh - 2rem)',
           overflowY: 'auto',
+          overscrollBehavior: 'contain',
+          touchAction: 'pan-y',
           WebkitOverflowScrolling: 'touch',
           padding: 'clamp(1.5rem, 4vw, 2.25rem)',
           boxShadow: '0 24px 60px -12px rgba(15, 23, 42, 0.28), 0 0 40px rgba(0, 102, 238, 0.12)',
@@ -201,7 +208,7 @@ function BookingModal({ provider, selectedPackage, initialDate, onClose, onSucce
           {language === 'sw' ? `Weka Nafasi: ${provider.name}` : `Reserve ${provider.name}`}
         </h2>
         <p style={{ fontSize: '0.88rem', color: 'var(--app-text-muted, #64748b)', marginBottom: '1.35rem' }}>
-          {provider.location} • {language === 'sw' ? 'Kategoria:' : 'Category:'} <strong style={{ textTransform: 'capitalize', color: 'var(--app-text-primary, #0f172a)' }}>{provider.category}</strong>
+          {provider.location} • {language === 'sw' ? 'Kategoria:' : 'Category:'} <strong style={{ textTransform: 'capitalize', color: 'var(--app-text-primary, #0f172a)' }}>{categoryName(provider.category, language)}</strong>
         </p>
 
         <form onSubmit={handleBookingSubmit}>

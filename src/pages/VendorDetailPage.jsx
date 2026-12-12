@@ -8,6 +8,7 @@ import PaymentModal from '../components/PaymentModal';
 import AppointmentModal from '../components/AppointmentModal';
 import VendorPortfolio from '../components/VendorPortfolio';
 import { peekSharedTransition, clearSharedTransition } from '../lib/sharedTransition';
+import { categoryName } from '../lib/categoryNames';
 import api from '../services/api';
 import { getEffectiveVendorSchedule, getCurrentOfficeStatus, getTodayDarEsSalaam, isPastDateInDarEsSalaam } from '../services/businessSchedule';
 import { MapPin, Phone, CheckCircle, ShieldCheck, ArrowLeft, Clock, CalendarCheck } from 'lucide-react';
@@ -225,7 +226,7 @@ function VendorDetailPage() {
                   border: '1px solid rgba(0, 102, 238, 0.22)',
                   boxShadow: 'none'
                 }}>
-                  {provider.category}
+                  {categoryName(provider.category, language)}
                 </span>
                 <h1 style={{ fontSize: '2.1rem', color: 'var(--app-text-primary, #0F172A)', lineHeight: 1.2, marginBottom: '0.5rem', fontWeight: 900, letterSpacing: '-0.025em' }}>
                   {provider.name}
@@ -253,7 +254,7 @@ function VendorDetailPage() {
 
             <p style={{ color: 'var(--color-text-muted)', fontSize: '1rem', lineHeight: 1.6, marginBottom: '1.5rem' }}>
               {provider.description || (language === 'sw'
-                ? `${provider.name} ni miongoni mwa watoa huduma maarufu wa ${provider.category} jijini ${provider.location}, akibobea katika kuandaa sherehe za harusi zenye mafanikio.`
+                ? `${provider.name} ni miongoni mwa watoa huduma maarufu wa ${categoryName(provider.category, language)} jijini ${provider.location}, akibobea katika kuandaa sherehe za harusi zenye mafanikio.`
                 : `${provider.name} is one of the top rated ${provider.category} providers in ${provider.location}, specializing in creating memorable wedding experiences.`)}
             </p>
 
