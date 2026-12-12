@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
-import initialData from '../data/initialData';
+
 import { translations } from '../i18n/translations';
 import api from '../services/api';
 import { isSupabaseConfigured } from '../lib/supabaseClient';
@@ -156,7 +156,20 @@ export const AppProvider = ({ children }) => {
   const [notifications, setNotifications] = useState([]);
   const [unreadNotifCount, setUnreadNotifCount] = useState(0);
 
-  const [providers, setProviders] = useState(initialData.providers);
+  const [providers, setProviders] = useState([]);
+
+  // The marketplace is driven by the server catalogue (single source of truth).
+  useEffect(() => {
+    let cancelled = false;
+    api.getVendors()
+      .then((res) => {
+        if (cancelled) return;
+        const list = Array.isArray(res?.vendors) ? res.vendors : (Array.isArray(res) ? res : []);
+        if (list.length) setProviders(list);
+      })
+      .catch(() => {});
+    return () => { cancelled = true; };
+  }, []);
   const [bookings, setBookings] = useState([]);
   const [payments, setPayments] = useState([]);
   const [commissionRate, setCommissionRate] = useState(0.05);

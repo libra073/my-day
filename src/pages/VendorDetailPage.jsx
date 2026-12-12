@@ -248,6 +248,7 @@ function VendorDetailPage() {
                   {provider.pricePerPerson && `TSh ${provider.pricePerPerson.toLocaleString()}${language === 'sw' ? '/mtu' : '/person'}`}
                   {provider.pricePerEvent && `TSh ${provider.pricePerEvent.toLocaleString()}${language === 'sw' ? '/sherehe' : '/event'}`}
                   {provider.packages && provider.packages.length > 0 && `TSh ${provider.packages[0].price.toLocaleString()}`}
+                  {!provider.pricePerDay && !provider.pricePerPerson && !provider.pricePerEvent && !(provider.packages && provider.packages.length) && provider.priceRate && `TSh ${Number(provider.priceRate).toLocaleString()}`}
                 </div>
               </div>
             </div>

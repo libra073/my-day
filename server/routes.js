@@ -396,15 +396,7 @@ export function handleApiRequest(req, res, urlObj) {
     // VENDOR PARTNER REGISTRATION (public)
     // -------------------------------------------------------------
     if (pathname === '/api/vendors' && method === 'GET') {
-      const vendors = (db.vendors || []).map(v => ({
-        id: v.id,
-        name: v.name,
-        category: v.category,
-        location: v.location,
-        priceRate: v.priceRate,
-        status: v.status,
-        createdAt: v.createdAt,
-      }));
+      const vendors = (db.vendors || []).map(v => ({ ...v }));
       return json({ vendors });
     }
 

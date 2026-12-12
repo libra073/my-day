@@ -213,7 +213,7 @@ async function runTests() {
           category: 'kumbi',
           providerId: vendor2.id, // Serengeti Palace Ballroom
           packageId: 'standard',
-          date: '2026-11-20',
+          date: '2027-06-15',
           price: 1800000
         }
       });
@@ -236,7 +236,7 @@ async function runTests() {
           category: 'kumbi',
           providerId: vendor2.id,
           packageId: 'standard',
-          date: '2026-11-20',
+          date: '2027-06-15',
           price: 1800000
         }
       });

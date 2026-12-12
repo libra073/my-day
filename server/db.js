@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { isSupabaseConfigured } from './supabaseAdmin.js';
 import * as pgStore from './pgStore.js';
 import { seedMarketingServices } from './marketingSeed.js';
+import { seedVendors } from './seedVendors.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -77,6 +78,12 @@ function initPg() {
   readyPromise = (async () => {
     const loaded = await pgStore.hydrate();
     Object.assign(target, loaded);
+    // Catalogue is configuration: seed the demo vendors on first boot, the
+    // same way migration 0003 seeds marketing services in Postgres.
+    if (!Array.isArray(target.vendors) || !target.vendors.length) {
+      target.vendors = seedVendors();
+      pgStore.persist(target);
+    }
     pgStore.setSnapshot(target);
     return target;
   })();
@@ -150,6 +157,13 @@ export function loadDatabase() {
         modified = true;
       }
 
+      // Demo vendor catalogue: seed it so the marketplace is populated and
+      // bookings can resolve a provider on the server.
+      if (!Array.isArray(dbData.vendors) || !dbData.vendors.length) {
+        dbData.vendors = seedVendors();
+        modified = true;
+      }
+
       if (Array.isArray(dbData.users)) {
         for (const u of dbData.users) {
           if (u.emailVerified === undefined) {
@@ -171,6 +185,7 @@ export function loadDatabase() {
 
   dbData = getInitialDatabase();
   dbData.marketing_services = seedMarketingServices();
+  dbData.vendors = seedVendors();
   saveDatabaseSync();
   return dbData;
 }

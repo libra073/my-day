@@ -59,7 +59,7 @@ export default function MarketplacePage() {
 
   // Helper to get vendor price
   const getVendorBasePrice = (p) => {
-    return p.pricePerDay || p.pricePerEvent || (p.pricePerPerson ? p.pricePerPerson * 200 : null) || (p.packages && p.packages[0] ? p.packages[0].price : 1500000);
+    return p.pricePerDay || p.pricePerEvent || (p.pricePerPerson ? p.pricePerPerson * 200 : null) || (p.packages && p.packages[0] ? p.packages[0].price : null) || p.priceRate || 1500000;
   };
 
   // Category counts
