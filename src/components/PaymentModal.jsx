@@ -52,7 +52,8 @@ function PaymentModal({ bookingId, amount, isFullPayment = false, onClose, onSuc
         padding: '1rem',
         // The card scrolls; the page behind it must not move.
         overflow: 'hidden',
-        overscrollBehavior: 'contain'
+        overscrollBehavior: 'contain',
+        touchAction: 'none'
       }}
     >
       <div

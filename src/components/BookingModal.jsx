@@ -148,7 +148,8 @@ function BookingModal({ provider, selectedPackage, initialDate, onClose, onSucce
         padding: '1rem',
         // The card scrolls on its own; the page behind it must not move.
         overflow: 'hidden',
-        overscrollBehavior: 'contain'
+        overscrollBehavior: 'contain',
+        touchAction: 'none'
       }}
     >
       <div
