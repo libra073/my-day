@@ -2490,7 +2490,7 @@ html[data-theme="dark"] .budget-stat-pill {
    over the mobile max-height so the last field and the submit button stay
    reachable. Other dialogs keep their normal layout. */
 .modal-card.dialog-scroll {
-  max-height: calc(100dvh - 2rem) !important;
+  max-height: calc(100dvh - 2rem - env(safe-area-inset-bottom, 0px)) !important;
   overflow-y: auto !important;
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;

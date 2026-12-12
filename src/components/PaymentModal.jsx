@@ -63,11 +63,12 @@ function PaymentModal({ bookingId, amount, isFullPayment = false, onClose, onSuc
           borderRadius: '36px',
           maxWidth: '480px',
           width: '100%',
-          maxHeight: 'calc(100dvh - 2rem)',
+          maxHeight: 'calc(100dvh - 2rem - env(safe-area-inset-bottom, 0px))',
           overflowY: 'auto',
           overscrollBehavior: 'contain',
           WebkitOverflowScrolling: 'touch',
           padding: 'clamp(1.5rem, 3.5vw, 2.25rem)',
+          paddingBottom: 'calc(clamp(1.5rem, 3.5vw, 2.25rem) + env(safe-area-inset-bottom, 0px))',
           boxShadow: 'var(--clay-shadow-soft)',
           border: '1.5px solid var(--clay-line)',
           position: 'relative'
@@ -188,6 +189,7 @@ function PaymentModal({ bookingId, amount, isFullPayment = false, onClose, onSuc
           </span>
         </div>
 
+        <div style={{ position: 'sticky', bottom: 0, zIndex: 2, background: 'var(--clay-cream-2, #ffffff)', paddingTop: '0.75rem', boxShadow: '0 -8px 16px -8px rgba(15,23,42,0.08)' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', marginBottom: '1rem', fontSize: '0.8rem', color: 'var(--app-text-muted, #64748b)' }}>
           <CheckCircle2 size={15} color="#D97706" />
           <span>{isSw ? 'Hali ya nafasi: Inasubiri Dhamana' : 'Reservation status: Awaiting Deposit'}</span>
@@ -201,6 +203,7 @@ function PaymentModal({ bookingId, amount, isFullPayment = false, onClose, onSuc
         >
           {isSw ? 'Rudi kwenye Dashibodi' : 'Return to Dashboard'}
         </button>
+        </div>
       </div>
     </div>,
     document.body
