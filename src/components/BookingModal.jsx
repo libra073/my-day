@@ -161,10 +161,10 @@ function BookingModal({ provider, selectedPackage, initialDate, onClose, onSucce
           width: '100%',
           // Always fits inside the screen, so the whole card is reachable.
           maxHeight: 'calc(100dvh - 2rem - env(safe-area-inset-bottom, 0px))',
-          overflowY: 'auto',
+          display: 'flex',
+          flexDirection: 'column',
+          overflow: 'hidden',
           overscrollBehavior: 'contain',
-          touchAction: 'pan-y',
-          WebkitOverflowScrolling: 'touch',
           padding: 'clamp(1.5rem, 4vw, 2.25rem)',
           paddingBottom: 'calc(clamp(1.5rem, 4vw, 2.25rem) + env(safe-area-inset-bottom, 0px))',
           boxShadow: '0 24px 60px -12px rgba(15, 23, 42, 0.28), 0 0 40px rgba(0, 102, 238, 0.12)',
@@ -212,7 +212,8 @@ function BookingModal({ provider, selectedPackage, initialDate, onClose, onSucce
           {provider.location} • {language === 'sw' ? 'Kategoria:' : 'Category:'} <strong style={{ textTransform: 'capitalize', color: 'var(--app-text-primary, #0f172a)' }}>{categoryName(provider.category, language)}</strong>
         </p>
 
-        <form onSubmit={handleBookingSubmit}>
+        <form onSubmit={handleBookingSubmit} style={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0, overflow: 'hidden' }}>
+          <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', overscrollBehavior: 'contain', WebkitOverflowScrolling: 'touch', touchAction: 'pan-y', paddingRight: '0.25rem' }}>
           <div style={{ marginBottom: '1rem' }}>
             <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, marginBottom: '0.35rem', color: 'var(--app-text-primary, #0f172a)' }}>
               {language === 'sw' ? 'Tarehe ya Harusi / Tukio' : 'Wedding Event Date'}
@@ -301,7 +302,9 @@ function BookingModal({ provider, selectedPackage, initialDate, onClose, onSucce
             />
           </div>
 
-          <div style={{ position: 'sticky', bottom: 0, zIndex: 2, background: 'var(--clay-cream-2, #ffffff)', paddingTop: '0.75rem', marginTop: '0.5rem', boxShadow: '0 -8px 16px -8px rgba(15,23,42,0.08)' }}>
+          </div>
+
+          <div style={{ flexShrink: 0, background: 'var(--clay-cream-2, #ffffff)', paddingTop: '0.75rem', marginTop: '0.5rem', boxShadow: '0 -8px 16px -8px rgba(15,23,42,0.08)' }}>
           <div style={{
             background: 'var(--app-surface-secondary, rgba(245, 238, 255, 0.72))',
             border: '1.5px solid var(--app-border, rgba(142, 98, 248, 0.2))',
