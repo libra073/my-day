@@ -396,7 +396,14 @@ export default function AppointmentModal({ provider, onClose, onSuccess }) {
                 <textarea
                   rows="2"
                   value={notes}
-                  onChange={e => setNotes(e.target.value)}
+                  onChange={e => {
+                    const el = e.target;
+                    setNotes(el.value);
+                    el.style.height = 'auto';
+                    el.style.height = `${Math.min(el.scrollHeight, 220)}px`;
+                    el.scrollIntoView({ block: 'nearest' });
+                  }}
+                  onFocus={e => e.target.scrollIntoView({ block: 'nearest' })}
                   placeholder={language === 'sw' ? 'Mf. Tungependa kuangalia mpangilio wa viti na mfumo wa sauti...' : 'E.g. We want to inspect acoustics, generator backup, and buffet space...'}
                   className="glass-control"
                   style={{

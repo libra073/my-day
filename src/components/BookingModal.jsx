@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { useAppContext } from '../context/AppContext';
 import { X } from 'lucide-react';
@@ -26,6 +26,16 @@ function BookingModal({ provider, selectedPackage, initialDate, onClose, onSucce
 
   const [guests, setGuests] = useState(wedding?.guests || 300);
   const [notes, setNotes] = useState('');
+  const notesRef = useRef(null);
+
+  // Grow the notes box as the user types so all of the text stays visible.
+  const handleNotesChange = (e) => {
+    const el = e.target;
+    setNotes(el.value);
+    el.style.height = 'auto';
+    el.style.height = `${Math.min(el.scrollHeight, 220)}px`;
+    el.scrollIntoView({ block: 'nearest' });
+  };
   const [pkgId, setPkgId] = useState(selectedPackage ? selectedPackage.id : (provider.packages ? provider.packages[0]?.id : ''));
   const [dateError, setDateError] = useState('');
 
@@ -286,10 +296,12 @@ function BookingModal({ provider, selectedPackage, initialDate, onClose, onSucce
               {language === 'sw' ? 'Maelezo Maalum / Maagizo kwa Mtoa Huduma' : 'Special Notes / Instructions for Vendor'}
             </label>
             <textarea
+              ref={notesRef}
               rows="2"
               placeholder={language === 'sw' ? 'Mfano: Rangi inayopendekezwa, chakula maalum, muda wa kufika...' : 'E.g. Color theme preference, dietary restrictions, arrival time...'}
               value={notes}
-              onChange={e => setNotes(e.target.value)}
+              onChange={handleNotesChange}
+              onFocus={e => e.target.scrollIntoView({ block: 'nearest' })}
               style={{
                 width: '100%',
                 padding: '0.75rem 0.95rem',
@@ -298,7 +310,12 @@ function BookingModal({ provider, selectedPackage, initialDate, onClose, onSucce
                 background: 'var(--app-surface-elevated, rgba(255, 255, 255, 0.85))',
                 color: 'var(--app-text-primary, #0f172a)',
                 fontSize: '0.9rem',
-                fontFamily: 'inherit'
+                fontFamily: 'inherit',
+                resize: 'none',
+                minHeight: '4.5rem',
+                maxHeight: '220px',
+                overflowY: 'auto',
+                lineHeight: 1.5
               }}
             />
           </div>
