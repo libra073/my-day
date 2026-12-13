@@ -10,6 +10,41 @@ let prevBodyTop = '';
 let prevBodyWidth = '';
 let prevBodyLeft = '';
 let scrollY = 0;
+let viewportHandler = null;
+
+// Set a CSS variable with the real visible viewport height. Phones report a
+// different height when the URL bar shows or hides, so a fixed CSS value is
+// not reliable; older browsers also do not support dvh units at all.
+function applyViewportVar() {
+  const visual = window.visualViewport;
+  const height = (visual && visual.height) || window.innerHeight || 0;
+  if (height > 0) {
+    document.documentElement.style.setProperty('--app-vv-height', `${Math.round(height)}px`);
+  }
+}
+
+function attachViewportWatcher() {
+  if (viewportHandler) return;
+  viewportHandler = applyViewportVar;
+  applyViewportVar();
+  window.addEventListener('resize', viewportHandler);
+  window.addEventListener('orientationchange', viewportHandler);
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', viewportHandler);
+    window.visualViewport.addEventListener('scroll', viewportHandler);
+  }
+}
+
+function detachViewportWatcher() {
+  if (!viewportHandler) return;
+  window.removeEventListener('resize', viewportHandler);
+  window.removeEventListener('orientationchange', viewportHandler);
+  if (window.visualViewport) {
+    window.visualViewport.removeEventListener('resize', viewportHandler);
+    window.visualViewport.removeEventListener('scroll', viewportHandler);
+  }
+  viewportHandler = null;
+}
 
 /**
  * Coordinates body scroll locking across multiple overlapping modals, drawers,
@@ -49,6 +84,8 @@ export function useBodyScrollLock(isLocked, onEscape) {
       document.body.style.top = `-${scrollY}px`;
       document.body.style.left = '0';
       document.body.style.width = '100%';
+
+      attachViewportWatcher();
     }
     lockCount += 1;
 
@@ -71,6 +108,7 @@ export function useBodyScrollLock(isLocked, onEscape) {
         document.body.style.top = prevBodyTop;
         document.body.style.left = prevBodyLeft;
         document.body.style.width = prevBodyWidth;
+        detachViewportWatcher();
         window.scrollTo(0, scrollY);
       }
     };

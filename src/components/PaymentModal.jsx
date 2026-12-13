@@ -52,8 +52,7 @@ function PaymentModal({ bookingId, amount, isFullPayment = false, onClose, onSuc
         padding: '1rem',
         // The card scrolls; the page behind it must not move.
         overflow: 'hidden',
-        overscrollBehavior: 'contain',
-        touchAction: 'none'
+        overscrollBehavior: 'contain'
       }}
     >
       <div
@@ -64,9 +63,6 @@ function PaymentModal({ bookingId, amount, isFullPayment = false, onClose, onSuc
           borderRadius: '36px',
           maxWidth: '480px',
           width: '100%',
-          maxHeight: 'calc(100dvh - 2rem - env(safe-area-inset-bottom, 0px))',
-          display: 'flex',
-          flexDirection: 'column',
           overflow: 'hidden',
           overscrollBehavior: 'contain',
           padding: 'clamp(1.5rem, 3.5vw, 2.25rem)',
@@ -100,7 +96,7 @@ function PaymentModal({ bookingId, amount, isFullPayment = false, onClose, onSuc
           <X size={18} />
         </button>
 
-        <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', overscrollBehavior: 'contain', WebkitOverflowScrolling: 'touch', paddingRight: '0.25rem' }}>
+        <div>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.4rem' }}>
           <div style={{
             width: 36,
@@ -194,7 +190,7 @@ function PaymentModal({ bookingId, amount, isFullPayment = false, onClose, onSuc
 
         </div>
 
-        <div style={{ flexShrink: 0, background: 'var(--clay-cream-2, #ffffff)', paddingTop: '0.75rem', boxShadow: '0 -8px 16px -8px rgba(15,23,42,0.08)' }}>
+        <div style={{ background: 'var(--clay-cream-2, #ffffff)', paddingTop: '0.75rem' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', marginBottom: '1rem', fontSize: '0.8rem', color: 'var(--app-text-muted, #64748b)' }}>
           <CheckCircle2 size={15} color="#D97706" />
           <span>{isSw ? 'Hali ya nafasi: Inasubiri Dhamana' : 'Reservation status: Awaiting Deposit'}</span>
