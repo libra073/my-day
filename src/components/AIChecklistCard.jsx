@@ -94,8 +94,8 @@ export default function AIChecklistCard() {
           </p>
         </div>
 
-        {/* Progress badge */}
-        <div style={{ textAlign: 'right', flexShrink: 0 }}>
+        {/* Progress badge — one row so the count and the percentage never drift apart */}
+        <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.45rem', flexWrap: 'nowrap', flexShrink: 0, whiteSpace: 'nowrap' }}>
           <div style={{ fontSize: '1.2rem', fontWeight: 900, color: 'var(--color-primary, #0071E3)' }}>
             {completedCount} / {totalCount}
           </div>

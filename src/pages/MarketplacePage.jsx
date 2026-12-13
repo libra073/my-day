@@ -209,7 +209,7 @@ export default function MarketplacePage() {
               <Search size={18} className="mkt-search-icon" />
               <input
                 type="text"
-                placeholder={isSw ? "Tafuta jina la mtoa huduma au huduma..." : "Search by vendor name, style or service..."}
+                placeholder={isSw ? "Tafuta mtoa huduma..." : "Search vendors or services"}
                 value={searchTerm}
                 onChange={e => setSearchTerm(e.target.value)}
               />

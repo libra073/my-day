@@ -40,6 +40,21 @@ function VendorDetailPage() {
 
   const provider = localProvider || remoteProvider;
 
+  // One starting price only. A vendor can carry both a per-event rate and a
+  // package price; rendering each value in a row glued them together as
+  // "TSh 450,000/eventTSh 450,000".
+  const startingPrice = (() => {
+    if (!provider) return null;
+    const sw = language === 'sw';
+    const n = (v) => Number(v).toLocaleString();
+    if (provider.pricePerDay) return `TSh ${n(provider.pricePerDay)}${sw ? '/siku' : '/day'}`;
+    if (provider.pricePerPerson) return `TSh ${n(provider.pricePerPerson)}${sw ? '/mtu' : '/person'}`;
+    if (provider.pricePerEvent) return `TSh ${n(provider.pricePerEvent)}${sw ? '/sherehe' : '/event'}`;
+    if (provider.packages && provider.packages.length) return `TSh ${n(provider.packages[0].price)}`;
+    if (provider.priceRate) return `TSh ${n(provider.priceRate)}`;
+    return null;
+  })();
+
   // fly the card photograph into the hero (shared-element transition)
   useEffect(() => {
     const handoff = peekSharedTransition();
@@ -239,18 +254,16 @@ function VendorDetailPage() {
                 </div>
               </div>
 
-              <div style={{ textAlign: 'left' }}>
-                <div style={{ fontSize: '0.8rem', color: 'var(--color-text-muted)', fontWeight: 500 }}>
-                  {language === 'sw' ? 'Kuanzia Bei ya' : 'Starting Price'}
+              {startingPrice && (
+                <div style={{ textAlign: 'left' }}>
+                  <div style={{ fontSize: '0.8rem', color: 'var(--color-text-muted)', fontWeight: 500 }}>
+                    {language === 'sw' ? 'Kuanzia Bei ya' : 'Starting Price'}
+                  </div>
+                  <div style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--color-primary, #0071E3)' }}>
+                    {startingPrice}
+                  </div>
                 </div>
-                <div style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--color-primary, #0071E3)' }}>
-                  {provider.pricePerDay && `TSh ${provider.pricePerDay.toLocaleString()}${language === 'sw' ? '/siku' : '/day'}`}
-                  {provider.pricePerPerson && `TSh ${provider.pricePerPerson.toLocaleString()}${language === 'sw' ? '/mtu' : '/person'}`}
-                  {provider.pricePerEvent && `TSh ${provider.pricePerEvent.toLocaleString()}${language === 'sw' ? '/sherehe' : '/event'}`}
-                  {provider.packages && provider.packages.length > 0 && `TSh ${provider.packages[0].price.toLocaleString()}`}
-                  {!provider.pricePerDay && !provider.pricePerPerson && !provider.pricePerEvent && !(provider.packages && provider.packages.length) && provider.priceRate && `TSh ${Number(provider.priceRate).toLocaleString()}`}
-                </div>
-              </div>
+              )}
             </div>
 
             <p style={{ color: 'var(--color-text-muted)', fontSize: '1rem', lineHeight: 1.6, marginBottom: '1.5rem' }}>

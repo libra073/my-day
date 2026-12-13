@@ -470,8 +470,12 @@ html[data-theme] #root .utask-bar-fill {
   background-image: linear-gradient(180deg, #B9A2FF 0%, #7C5CFC 52%, #F472B6 100%) !important;
 }
 
-/* progress-style fills elsewhere */
-html[data-theme] #root [class*="progress"] > span,
+/* progress-style fills elsewhere.
+   Only real bar fills: a bare [class*="progress"] > span also caught label text
+   (e.g. .vp-panel__progress-head > span), which painted a pink box behind the word. */
+html[data-theme] #root [class*="progress-bar"] > span,
+html[data-theme] #root [class*="progress__bar"] > span,
+html[data-theme] #root .vp-panel__bar > span,
 html[data-theme] #root [class*="progress-fill"],
 html[data-theme] #root [class*="progress__fill"] {
   background-image: linear-gradient(90deg, #8B6BFF 0%, #7C5CFC 50%, #F472B6 100%) !important;

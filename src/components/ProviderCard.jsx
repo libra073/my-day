@@ -33,7 +33,10 @@ export default function ProviderCard({ provider }) {
     priceDisplay = `TSh 500,000`;
   }
 
-  const defaultImage = 'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=600&q=80';
+  // Vendors without a photo used to borrow one stock image. If that remote
+  // image was slow or failed, six cards in a row showed an empty grey box.
+  // A local monogram placeholder always renders.
+  const [hasImage, setHasImage] = useState(Boolean(image));
 
   return (
     <div className="dash-vendor-card provider-card-wrapper glass-slab glass-card interactive-glass" style={{
@@ -55,21 +58,40 @@ export default function ProviderCard({ provider }) {
         overflow: 'hidden',
         background: 'linear-gradient(135deg, rgba(0, 102, 238, 0.08) 0%, rgba(15, 23, 42, 0.12) 100%)'
       }}>
-        <img 
-          src={image || defaultImage} 
-          alt={name}
-          loading="lazy"
-          decoding="async"
-          style={{
-            width: '100%',
-            height: '100%',
-            objectFit: 'cover',
-            transition: 'transform 0.5s ease',
-          }}
-          className="card-img-zoom"
-          onMouseEnter={(e) => e.currentTarget.style.transform = 'scale(1.08)'}
-          onMouseLeave={(e) => e.currentTarget.style.transform = 'scale(1)'}
-        />
+        {hasImage ? (
+          <img 
+            src={image} 
+            alt={name}
+            loading="lazy"
+            decoding="async"
+            style={{
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+              transition: 'transform 0.5s ease',
+            }}
+            className="card-img-zoom"
+            onError={() => setHasImage(false)}
+            onMouseEnter={(e) => e.currentTarget.style.transform = 'scale(1.08)'}
+            onMouseLeave={(e) => e.currentTarget.style.transform = 'scale(1)'}
+          />
+        ) : (
+          <div
+            aria-hidden="true"
+            style={{
+              position: 'absolute',
+              inset: 0,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              background: 'linear-gradient(135deg, rgba(139, 107, 255, 0.30) 0%, rgba(124, 92, 252, 0.22) 48%, rgba(244, 114, 182, 0.30) 100%)',
+            }}
+          >
+            <span style={{ fontSize: '2.5rem', fontWeight: 900, color: 'rgba(255, 255, 255, 0.82)', lineHeight: 1 }}>
+              {(name || '?').trim().charAt(0).toUpperCase()}
+            </span>
+          </div>
+        )}
 
         {/* Top Glass Specular Meniscus */}
         <div className="card-specular-meniscus" style={{
