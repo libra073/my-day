@@ -287,7 +287,7 @@ export default function SharedDecisionsCard() {
             <button
               type="button"
               onClick={() => setShowNewDecisionModal(false)}
-              style={{ background: 'transparent', border: '1px solid var(--color-border)', padding: '0.4rem 0.85rem', borderRadius: 'var(--radius)', fontSize: '0.8rem', cursor: 'pointer' }}
+              style={{ background: 'transparent', color: 'var(--color-text)', border: '1px solid var(--color-border)', padding: '0.4rem 0.85rem', borderRadius: 'var(--radius)', fontSize: '0.8rem', cursor: 'pointer' }}
             >
               {isSwahili ? 'Ghairi' : 'Cancel'}
             </button>
@@ -356,7 +356,7 @@ export default function SharedDecisionsCard() {
             <button
               type="button"
               onClick={() => setShowNewNoteModal(false)}
-              style={{ background: 'transparent', border: '1px solid var(--color-border)', padding: '0.4rem 0.85rem', borderRadius: 'var(--radius)', fontSize: '0.8rem', cursor: 'pointer' }}
+              style={{ background: 'transparent', color: 'var(--color-text)', border: '1px solid var(--color-border)', padding: '0.4rem 0.85rem', borderRadius: 'var(--radius)', fontSize: '0.8rem', cursor: 'pointer' }}
             >
               {isSwahili ? 'Ghairi' : 'Cancel'}
             </button>

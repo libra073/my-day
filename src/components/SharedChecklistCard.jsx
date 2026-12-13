@@ -261,7 +261,7 @@ export default function SharedChecklistCard() {
             <button
               type="button"
               onClick={() => setShowCreateModal(false)}
-              style={{ background: 'transparent', border: '1px solid var(--color-border)', padding: '0.45rem 1rem', borderRadius: 'var(--radius)', fontSize: '0.8rem', cursor: 'pointer' }}
+              style={{ background: 'transparent', color: 'var(--color-text)', border: '1px solid var(--color-border)', padding: '0.45rem 1rem', borderRadius: 'var(--radius)', fontSize: '0.8rem', cursor: 'pointer' }}
             >
               {language === 'sw' ? 'Ghairi' : 'Cancel'}
             </button>
@@ -375,6 +375,7 @@ export default function SharedChecklistCard() {
                       onClick={() => setActiveTaskDetailId(isExpanded ? null : task.id)}
                       style={{
                         background: 'var(--color-surface-soft)',
+                        color: 'var(--color-text)',
                         border: '1px solid var(--color-border)',
                         padding: '0.3rem 0.6rem',
                         borderRadius: 'var(--radius-sm)',

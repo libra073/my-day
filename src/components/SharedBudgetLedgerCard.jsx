@@ -113,6 +113,24 @@ export default function SharedBudgetLedgerCard() {
     }
   };
 
+  const renderStatusPill = (exp) => (
+    <span style={{
+      display: 'inline-block',
+      padding: '0.15rem 0.5rem',
+      borderRadius: 'var(--radius-pill)',
+      fontSize: '0.7rem',
+      fontWeight: 800,
+      background: exp.status === 'paid_in_full' ? 'var(--color-success-bg, rgba(16, 185, 129, 0.14))' : exp.status === 'deposit_paid' ? 'var(--color-warning-bg, rgba(245, 158, 11, 0.14))' : 'var(--app-surface-secondary, #F3F4F6)',
+      color: exp.status === 'paid_in_full' ? 'var(--color-success, #166534)' : exp.status === 'deposit_paid' ? 'var(--color-warning, #92400E)' : 'var(--color-text-muted, #4B5563)'
+    }}>
+      {exp.status === 'paid_in_full'
+        ? (language === 'sw' ? 'IMELIPWA KAMILI' : 'PAID IN FULL')
+        : exp.status === 'deposit_paid'
+        ? (language === 'sw' ? 'KIANZIO KIMELIPWA' : 'DEPOSIT PAID')
+        : (language === 'sw' ? 'IMEPANGWA' : 'PLANNED')}
+    </span>
+  );
+
   return (
     <div style={{
       background: 'var(--app-card-bg, rgba(255, 255, 255, 0.72))',
@@ -276,7 +294,7 @@ export default function SharedBudgetLedgerCard() {
             </div>
           </div>
           <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.5rem' }}>
-            <button type="button" onClick={() => setShowAddCatModal(false)} style={{ background: 'transparent', border: '1px solid var(--color-border)', padding: '0.4rem 0.85rem', borderRadius: 'var(--radius)', fontSize: '0.8rem', cursor: 'pointer' }}>
+            <button type="button" onClick={() => setShowAddCatModal(false)} style={{ background: 'transparent', color: 'var(--color-text)', border: '1px solid var(--color-border)', padding: '0.4rem 0.85rem', borderRadius: 'var(--radius)', fontSize: '0.8rem', cursor: 'pointer' }}>
               {language === 'sw' ? 'Ghairi' : 'Cancel'}
             </button>
             <button type="submit" style={{ background: 'var(--color-primary)', color: '#FFFFFF', border: 'none', padding: '0.4rem 1.25rem', borderRadius: 'var(--radius)', fontSize: '0.8rem', fontWeight: 700, cursor: 'pointer' }}>
@@ -364,7 +382,7 @@ export default function SharedBudgetLedgerCard() {
             </div>
           </div>
           <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.5rem' }}>
-            <button type="button" onClick={() => setShowAddExpModal(false)} style={{ background: 'transparent', border: '1px solid var(--color-border)', padding: '0.4rem 0.85rem', borderRadius: 'var(--radius)', fontSize: '0.8rem', cursor: 'pointer' }}>
+            <button type="button" onClick={() => setShowAddExpModal(false)} style={{ background: 'transparent', color: 'var(--color-text)', border: '1px solid var(--color-border)', padding: '0.4rem 0.85rem', borderRadius: 'var(--radius)', fontSize: '0.8rem', cursor: 'pointer' }}>
               {language === 'sw' ? 'Ghairi' : 'Cancel'}
             </button>
             <button type="submit" style={{ background: 'var(--color-primary)', color: '#FFFFFF', border: 'none', padding: '0.4rem 1.25rem', borderRadius: 'var(--radius)', fontSize: '0.8rem', fontWeight: 700, cursor: 'pointer' }}>
@@ -432,8 +450,8 @@ export default function SharedBudgetLedgerCard() {
         <h3 style={{ fontSize: '1rem', fontWeight: 800, color: 'var(--color-text)', marginBottom: '0.75rem' }}>
           {language === 'sw' ? `Daftari la Gharama Zilizorekodiwa (${expenses.length})` : `Recorded Expense Ledger (${expenses.length})`}
         </h3>
-        <div style={{ width: '100%', maxWidth: '100%', overflowX: 'auto', WebkitOverflowScrolling: 'touch' }}>
-          <table style={{ width: '100%', minWidth: '480px', borderCollapse: 'collapse', fontSize: '0.85rem', textAlign: 'left' }}>
+        <div className="ledger-table-wrap" style={{ width: '100%', maxWidth: '100%', overflowX: 'auto', WebkitOverflowScrolling: 'touch' }}>
+          <table className="ledger-table" style={{ width: '100%', minWidth: '480px', borderCollapse: 'collapse', fontSize: '0.85rem', textAlign: 'left' }}>
             <thead>
               <tr style={{ borderBottom: '2px solid var(--color-border)', color: 'var(--color-text-muted)' }}>
                 <th style={{ padding: '0.6rem 0.5rem', fontWeight: 700 }}>
@@ -448,7 +466,7 @@ export default function SharedBudgetLedgerCard() {
                 <th style={{ padding: '0.6rem 0.5rem', fontWeight: 700 }}>
                   {language === 'sw' ? 'Hali' : 'Status'}
                 </th>
-                <th style={{ padding: '0.6rem 0.5rem', fontWeight: 700 }}>
+                <th className="ledger-col-loggedby" style={{ padding: '0.6rem 0.5rem', fontWeight: 700 }}>
                   {language === 'sw' ? 'Iliyoingizwa Na' : 'Logged By'}
                 </th>
                 {canRecordExpense && (
@@ -480,23 +498,9 @@ export default function SharedBudgetLedgerCard() {
                       TSh {(exp.paidAmount || 0).toLocaleString()}
                     </td>
                     <td style={{ padding: '0.6rem 0.5rem' }}>
-                      <span style={{
-                        display: 'inline-block',
-                        padding: '0.15rem 0.5rem',
-                        borderRadius: 'var(--radius-pill)',
-                        fontSize: '0.7rem',
-                        fontWeight: 800,
-                        background: exp.status === 'paid_in_full' ? 'var(--color-success-bg, rgba(16, 185, 129, 0.14))' : exp.status === 'deposit_paid' ? 'var(--color-warning-bg, rgba(245, 158, 11, 0.14))' : 'var(--app-surface-secondary, #F3F4F6)',
-                        color: exp.status === 'paid_in_full' ? 'var(--color-success, #166534)' : exp.status === 'deposit_paid' ? 'var(--color-warning, #92400E)' : 'var(--color-text-muted, #4B5563)'
-                      }}>
-                        {exp.status === 'paid_in_full'
-                          ? (language === 'sw' ? 'IMELIPWA KAMILI' : 'PAID IN FULL')
-                          : exp.status === 'deposit_paid'
-                          ? (language === 'sw' ? 'KIANZIO KIMELIPWA' : 'DEPOSIT PAID')
-                          : (language === 'sw' ? 'IMEPANGWA' : 'PLANNED')}
-                      </span>
+                      {renderStatusPill(exp)}
                     </td>
-                    <td style={{ padding: '0.6rem 0.5rem', color: 'var(--color-text-muted)', fontSize: '0.75rem' }}>
+                    <td className="ledger-col-loggedby" style={{ padding: '0.6rem 0.5rem', color: 'var(--color-text-muted)', fontSize: '0.75rem' }}>
                       {exp.addedBy || (language === 'sw' ? 'Mwenyeji' : 'Host')}
                     </td>
                     {canRecordExpense && (
@@ -515,6 +519,43 @@ export default function SharedBudgetLedgerCard() {
               )}
             </tbody>
           </table>
+        </div>
+
+        {/* Phones: the same rows as stacked cards, so no column gets cut off */}
+        <div className="ledger-cards">
+          {expenses.length === 0 ? (
+            <p style={{ color: 'var(--color-text-muted)', textAlign: 'center', padding: '1rem 0' }}>
+              {language === 'sw'
+                ? 'Hakuna gharama zilizorekodiwa bado. Tumia kitufe cha juu kuingiza gharama.'
+                : 'No expenses recorded yet. Use the button above to log costs.'}
+            </p>
+          ) : expenses.map(exp => (
+            <div key={exp.id} style={{
+              border: '1px solid var(--color-border)',
+              borderRadius: 'var(--radius)',
+              padding: '0.7rem 0.8rem',
+              marginBottom: '0.5rem',
+              background: 'var(--color-surface-soft)'
+            }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem', marginBottom: '0.35rem' }}>
+                <strong style={{ color: 'var(--color-text)', fontSize: '0.9rem' }}>{exp.title}</strong>
+                {canRecordExpense && (
+                  <button
+                    onClick={() => handleDeleteExpense(exp.id)}
+                    style={{ background: 'transparent', border: 'none', color: 'var(--color-error)', cursor: 'pointer', padding: '0.2rem' }}
+                    aria-label={language === 'sw' ? 'Futa Gharama' : 'Delete Expense'}
+                  >
+                    <Trash2 size={14} />
+                  </button>
+                )}
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap', fontSize: '0.78rem', color: 'var(--color-text-muted)' }}>
+                {renderStatusPill(exp)}
+                <span>{language === 'sw' ? 'Gharama' : 'Committed'}: <strong style={{ color: 'var(--color-text)' }}>TSh {(exp.actualAmount || 0).toLocaleString()}</strong></span>
+                <span>{language === 'sw' ? 'Iliyolipwa' : 'Paid'}: <strong style={{ color: 'var(--color-success)' }}>TSh {(exp.paidAmount || 0).toLocaleString()}</strong></span>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </div>
