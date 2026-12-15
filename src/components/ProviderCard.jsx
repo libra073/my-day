@@ -9,7 +9,7 @@ import { MapPin, Heart, ShieldCheck } from 'lucide-react';
 import { setSharedTransition } from '../lib/sharedTransition';
 
 export default function ProviderCard({ provider }) {
-  const { t, isLoggedIn, openAuthPrompt } = useAppContext();
+  const { t, isLoggedIn, openAuthPrompt, language } = useAppContext();
   const { id, name, location, category, image, rating = 4.8, reviewsCount = 18, isFeatured } = provider;
 
   const [showBookingModal, setShowBookingModal] = useState(false);
@@ -68,6 +68,7 @@ export default function ProviderCard({ provider }) {
               width: '100%',
               height: '100%',
               objectFit: 'cover',
+              display: 'block',
               transition: 'transform 0.5s ease',
             }}
             className="card-img-zoom"
@@ -118,7 +119,7 @@ export default function ProviderCard({ provider }) {
             position: 'absolute',
             top: '0.65rem',
             left: '0.65rem',
-            fontSize: '0.65rem',
+            fontSize: '0.72rem',
             fontWeight: 800,
             padding: '0.2rem 0.6rem',
             borderRadius: 'var(--radius-pill)',
@@ -135,7 +136,7 @@ export default function ProviderCard({ provider }) {
           position: 'absolute',
           bottom: '0.65rem',
           left: '0.65rem',
-          fontSize: '0.68rem',
+          fontSize: '0.72rem',
           fontWeight: 800,
           padding: '0.2rem 0.55rem',
           borderRadius: 'var(--radius-pill)',
@@ -176,7 +177,7 @@ export default function ProviderCard({ provider }) {
             zIndex: 2,
             padding: 0
           }}
-          aria-label={isLiked ? 'Remove from favorites' : 'Add to favorites'}
+          aria-label={isLiked ? (language === 'sw' ? 'Ondoa kwenye vipendwa' : 'Remove from favorites') : (language === 'sw' ? 'Ongeza kwenye vipendwa' : 'Add to favorites')}
         >
           <Heart size={15} color={isLiked ? '#38BDF8' : '#FFFFFF'} fill={isLiked ? '#0071E3' : 'none'} />
           <SparkleOverlay />
@@ -222,7 +223,7 @@ export default function ProviderCard({ provider }) {
 
         {/* Pricing & Booking Action Footer */}
         <div style={{ borderTop: '1px solid var(--glass-border-subtle, rgba(0, 102, 238, 0.12))', paddingTop: '0.55rem', marginTop: '0.25rem' }}>
-          <div style={{ fontSize: '0.65rem', color: 'var(--color-text-muted)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+          <div style={{ fontSize: '0.72rem', color: 'var(--color-text-muted)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
             {t('starting_price')}
           </div>
           

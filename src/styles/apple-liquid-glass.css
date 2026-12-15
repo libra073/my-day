@@ -1219,7 +1219,7 @@ html[data-theme="dark"] .cl-links {
 
   .cl-actions .motion-lang-btn {
     padding: 2px 7px !important;
-    font-size: 0.68rem !important;
+    font-size: 0.72rem !important;
   }
 
   .cl-actions .nav-bell {
@@ -4334,7 +4334,7 @@ html[data-theme="dark"] .avail-calendar {
   }
 
   .cl-brand__sub {
-    font-size: 0.56rem !important;
+    font-size: 0.68rem !important;
     letter-spacing: 0.05em !important;
   }
 

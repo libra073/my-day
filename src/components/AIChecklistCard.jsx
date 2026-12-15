@@ -47,7 +47,7 @@ export default function AIChecklistCard() {
     },
     'chk-8': {
       en: 'Confirm advance bookings (30% deposit guarantee)',
-      sw: 'Thibitisha uhifadhi wa mapema (dhamana ya kianzio 30%)',
+      sw: 'Thibitisha uhifadhi wa mapema (dhamana ya awali ya 30%)',
     },
   };
 

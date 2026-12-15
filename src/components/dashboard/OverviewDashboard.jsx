@@ -96,13 +96,13 @@ export default function OverviewDashboard() {
     { to: '/marketplace', icon: LayoutGrid, label: isSw ? 'Soko la Huduma' : 'Marketplace' },
     { to: '/bookings', icon: CalendarDays, label: isSw ? 'Nafasi Zangu' : 'Bookings' },
     { to: '/wedding', icon: UserRound, label: isSw ? 'Wasifu wa Harusi' : 'Wedding profile' },
-    { to: '/wedding', icon: Settings, label: isSw ? 'Mipangilio' : 'Settings' },
+    { to: '/wedding', icon: Settings, label: isSw ? 'Mipangilio ya sherehe' : 'Event settings' },
   ];
 
   const actions = [
     { to: '/marketplace', icon: PlusCircle, title: isSw ? 'Weka Nafasi' : 'Create booking', sub: isSw ? 'Chagua mtoa huduma' : 'Find a vendor' },
     { to: '/wedding', icon: Users, title: isSw ? 'Timu' : 'Team', sub: isSw ? 'Shirikisha wapendwa' : 'Invite your people' },
-    { to: '/dashboard#decisions', icon: Target, title: isSw ? 'Maamuzi' : 'Goals', sub: isSw ? 'Fuatilia maamuzi' : 'Track decisions' },
+    { to: '/dashboard#decisions', icon: Target, title: isSw ? 'Maamuzi' : 'Decisions', sub: isSw ? 'Fuatilia maamuzi' : 'Track decisions' },
     { to: '/bookings', icon: CalendarPlus, title: isSw ? 'Ratiba' : 'Schedule', sub: isSw ? 'Miadi na ratiba' : 'Manage your time' },
   ];
 

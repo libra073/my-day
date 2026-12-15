@@ -136,7 +136,7 @@ function Footer({ variant }) {
               <MapPin size={12} /> {isSw ? 'Makao Makuu Dar es Salaam' : 'Dar es Salaam HQ'}
             </span>
             <address className="ft__address">
-              <strong>Mbezi beach, makonde.</strong>
+              <strong>Mbezi Beach, Makonde.</strong>
               <span>Bagamoyo Road,</span>
               <span>Dar es Salaam, Tanzania.</span>
             </address>

@@ -126,7 +126,7 @@ export default function SharedBudgetLedgerCard() {
       {exp.status === 'paid_in_full'
         ? (language === 'sw' ? 'IMELIPWA KAMILI' : 'PAID IN FULL')
         : exp.status === 'deposit_paid'
-        ? (language === 'sw' ? 'KIANZIO KIMELIPWA' : 'DEPOSIT PAID')
+        ? (language === 'sw' ? 'DHAMANA IMELIPWA' : 'DEPOSIT PAID')
         : (language === 'sw' ? 'IMEPANGWA' : 'PLANNED')}
     </span>
   );
@@ -323,7 +323,7 @@ export default function SharedBudgetLedgerCard() {
               </label>
               <input
                 type="text"
-                placeholder={language === 'sw' ? 'Mf. Kianzio cha Mpiga Keki' : 'E.g. Cake Maker Deposit'}
+                placeholder={language === 'sw' ? 'Mf. Dhamana ya Mpiga Keki' : 'E.g. Cake Maker Deposit'}
                 value={expTitle}
                 onChange={e => setExpTitle(e.target.value)}
                 required
@@ -375,7 +375,7 @@ export default function SharedBudgetLedgerCard() {
                 ariaLabel={language === 'sw' ? 'Hali ya Malipo' : 'Payment Status'}
                 options={[
                   { value: 'planned', label: language === 'sw' ? 'Imepangwa (Haijalipwa)' : 'Planned (Unpaid)' },
-                  { value: 'deposit_paid', label: language === 'sw' ? 'Kianzio Kimelipwa' : 'Deposit Paid' },
+                  { value: 'deposit_paid', label: language === 'sw' ? 'Dhamana Imelipwa' : 'Deposit Paid' },
                   { value: 'paid_in_full', label: language === 'sw' ? 'Imelipwa Kamili' : 'Paid in Full' },
                 ]}
               />
@@ -507,7 +507,7 @@ export default function SharedBudgetLedgerCard() {
                       <td style={{ padding: '0.6rem 0.5rem', textAlign: 'right' }}>
                         <button
                           onClick={() => handleDeleteExpense(exp.id)}
-                          style={{ background: 'transparent', border: 'none', color: 'var(--color-error)', cursor: 'pointer', padding: '0.2rem' }}
+                          style={{ background: 'transparent', border: 'none', color: 'var(--color-error)', cursor: 'pointer', padding: '0.2rem', minWidth: 28, minHeight: 28, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', borderRadius: 8 }}
                           title={language === 'sw' ? 'Futa Gharama' : 'Delete Expense'}
                         >
                           <Trash2 size={14} />
@@ -542,7 +542,7 @@ export default function SharedBudgetLedgerCard() {
                 {canRecordExpense && (
                   <button
                     onClick={() => handleDeleteExpense(exp.id)}
-                    style={{ background: 'transparent', border: 'none', color: 'var(--color-error)', cursor: 'pointer', padding: '0.2rem' }}
+                    style={{ background: 'transparent', border: 'none', color: 'var(--color-error)', cursor: 'pointer', padding: '0.2rem', minWidth: 28, minHeight: 28, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', borderRadius: 8 }}
                     aria-label={language === 'sw' ? 'Futa Gharama' : 'Delete Expense'}
                   >
                     <Trash2 size={14} />

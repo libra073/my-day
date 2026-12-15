@@ -544,7 +544,7 @@ export default function AdminMarketingPanel() {
                 </div>
                 <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.82rem', fontWeight: 700, color: 'var(--app-text-primary, #0F172A)' }}>
                   <input type="checkbox" checked={serviceEdit.active} onChange={e => setServiceEdit({ ...serviceEdit, active: e.target.checked })} />
-                  {isSw ? 'Huduma inapatikana kwa wauzaji' : 'Service visible to vendors'}
+                  {isSw ? 'Huduma inapatikana kwa watoa huduma' : 'Service visible to vendors'}
                 </label>
                 <div style={{ display: 'flex', gap: '0.5rem' }}>
                   <button type="submit" className="mktg-btn" disabled={busy}>{isSw ? 'Hifadhi' : 'Save'}</button>
@@ -626,7 +626,7 @@ export default function AdminMarketingPanel() {
                 </div>
                 <p style={{ fontSize: '0.76rem', color: 'var(--app-text-muted)', lineHeight: 1.55 }}>
                   {isSw
-                    ? 'Nafasi huonekana tu ndani ya dirisha la muda na huisha kiotomatiki. Huwezi kubadilisha mpangilio wa asili wa wauzaji.'
+                    ? 'Nafasi huonekana tu ndani ya dirisha la muda na huisha kiotomatiki. Huwezi kubadilisha mpangilio wa asili wa watoa huduma.'
                     : 'Placements appear only inside their time window and expire automatically. Organic vendor ranking is never altered.'}
                 </p>
                 <div style={{ display: 'flex', gap: '0.5rem' }}>

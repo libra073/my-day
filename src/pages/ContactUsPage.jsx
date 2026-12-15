@@ -47,7 +47,7 @@ function ContactUsPage() {
                 content: (
                   <>
                     <strong style={{ color: 'var(--app-text-primary, #0F172A)' }}>{t('contact_office_label')}</strong><br />
-                    Mbezi beach, makonde.<br />
+                    Mbezi Beach, Makonde.<br />
                     Bagamoyo Road,<br />
                     Dar es Salaam, Tanzania.
                   </>
@@ -58,7 +58,7 @@ function ContactUsPage() {
                 content: (
                   <>
                     <strong style={{ color: 'var(--app-text-primary, #0F172A)' }}>{t('contact_hotline_label')}</strong><br />
-                    <a href="tel:+255766466187" style={{ color: 'var(--color-primary, #0071E3)', textDecoration: 'none', fontWeight: 750, whiteSpace: 'nowrap' }}>+255 766 466 187</a><span style={{ color: 'var(--color-text-muted)' }}> / </span><a href="tel:+255619180779" style={{ color: 'var(--color-primary, #0071E3)', textDecoration: 'none', fontWeight: 750, whiteSpace: 'nowrap' }}>+255 619 180 779</a>
+                    <a href="tel:+255766466187" style={{ color: 'var(--color-primary, #0071E3)', textDecoration: 'none', fontWeight: 750, whiteSpace: 'nowrap', display: 'inline-flex', alignItems: 'center', minHeight: 28 }}>+255 766 466 187</a><span style={{ color: 'var(--color-text-muted)' }}> / </span><a href="tel:+255619180779" style={{ color: 'var(--color-primary, #0071E3)', textDecoration: 'none', fontWeight: 750, whiteSpace: 'nowrap', display: 'inline-flex', alignItems: 'center', minHeight: 28 }}>+255 619 180 779</a>
                   </>
                 )
               },
@@ -67,7 +67,7 @@ function ContactUsPage() {
                 content: (
                   <>
                     <strong style={{ color: 'var(--app-text-primary, #0F172A)' }}>{t('contact_email_label_title')}</strong><br />
-                    <a href="mailto:support@myday.co.tz" style={{ color: 'var(--color-primary, #0071E3)', textDecoration: 'none', fontWeight: 750, whiteSpace: 'nowrap' }}>support@myday.co.tz</a><span style={{ color: 'var(--color-text-muted)' }}> / </span><a href="mailto:info@myday.co.tz" style={{ color: 'var(--color-primary, #0071E3)', textDecoration: 'none', fontWeight: 750, whiteSpace: 'nowrap' }}>info@myday.co.tz</a>
+                    <a href="mailto:support@myday.co.tz" style={{ color: 'var(--color-primary, #0071E3)', textDecoration: 'none', fontWeight: 750, whiteSpace: 'nowrap', display: 'inline-flex', alignItems: 'center', minHeight: 28 }}>support@myday.co.tz</a><span style={{ color: 'var(--color-text-muted)' }}> / </span><a href="mailto:info@myday.co.tz" style={{ color: 'var(--color-primary, #0071E3)', textDecoration: 'none', fontWeight: 750, whiteSpace: 'nowrap', display: 'inline-flex', alignItems: 'center', minHeight: 28 }}>info@myday.co.tz</a>
                   </>
                 )
               },

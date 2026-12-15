@@ -91,7 +91,7 @@ export default function HomePage() {
                   <span>{language === 'sw' ? '🏖️ Kumbi Mbezi Beach chini ya TSh 5M' : '🏖️ Venues in Mbezi Beach under TSh 5M'}</span>
                 </Link>
                 <Link to="/planner" className="ai-prompt-chip">
-                  <span>🍰 300-guest cake & catering allocation</span>
+                  <span>{language === 'sw' ? '🍰 Mgawanyo wa keki na chakula kwa wageni 300' : '🍰 300-guest cake & catering allocation'}</span>
                 </Link>
                 <Link to="/planner" className="ai-prompt-chip">
                   <span>{language === 'sw' ? '📅 Ratiba ya miezi 12 kwa Dar es Salaam' : '📅 12-month timeline for Dar es Salaam'}</span>
@@ -123,7 +123,7 @@ export default function HomePage() {
                 TSh 25,000,000
               </div>
               <div style={{ fontSize: '0.82rem', color: 'var(--app-text-secondary)', marginBottom: '1.25rem' }}>
-                Target Wedding Budget • 350 Estimated Guests
+                {language === 'sw' ? 'Bajeti Lengwa la Harusi • Takriban Wageni 350' : 'Target Wedding Budget • 350 Estimated Guests'}
               </div>
 
               {/* Progress spectrum bar */}
@@ -147,7 +147,7 @@ export default function HomePage() {
               }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.82rem', fontWeight: 750, color: 'var(--app-text-primary)' }}>
                   <ShieldCheck size={16} color="var(--liquid-sapphire-500)" />
-                  <span>30% Advance Escrow Reserve</span>
+                  <span>{language === 'sw' ? 'Akiba ya Escrow ya Awali 30%' : '30% Advance Escrow Reserve'}</span>
                 </div>
                 <span style={{ fontSize: '0.85rem', fontWeight: 900, color: 'var(--liquid-sapphire-500)' }}>
                   TSh 7,500,000
@@ -400,14 +400,14 @@ export default function HomePage() {
                   <h3 className="home-contact-card-title">{t('home_contact_office_title', 'Dar es Salaam HQ')}</h3>
                   <div className="home-contact-card-subtitle">{t('contact_office_label', 'Physical Office:')}</div>
                   <div className="home-contact-card-body">
-                    <strong style={{ color: 'var(--app-text-primary)' }}>Mbezi beach, makonde.</strong><br />
+                    <strong style={{ color: 'var(--app-text-primary)' }}>Mbezi Beach, Makonde.</strong><br />
                     Bagamoyo Road,<br />
                     Dar es Salaam, Tanzania.
                   </div>
                 </div>
                 <div>
                   <a
-                    href="https://maps.google.com/?q=Mbezi+beach+makonde+Bagamoyo+Road+Dar+es+Salaam+Tanzania"
+                    href="https://maps.google.com/?q=Mbezi+Beach+Makonde+Bagamoyo+Road+Dar+es+Salaam+Tanzania"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="home-contact-btn home-contact-btn-outline"
@@ -430,11 +430,11 @@ export default function HomePage() {
                   <div className="home-contact-card-body">
                     <div style={{ marginBottom: '0.4rem' }}>
                       <strong style={{ color: 'var(--app-text-primary)' }}>+255 766 466 187</strong>
-                      <span style={{ fontSize: '0.75rem', color: 'var(--app-text-muted)', marginLeft: '0.35rem' }}>(Calls & WhatsApp)</span>
+                      <span style={{ fontSize: '0.75rem', color: 'var(--app-text-muted)', marginLeft: '0.35rem' }}>{language === 'sw' ? '(Simu & WhatsApp)' : '(Calls & WhatsApp)'}</span>
                     </div>
                     <div>
                       <strong style={{ color: 'var(--app-text-primary)' }}>+255 619 180 779</strong>
-                      <span style={{ fontSize: '0.75rem', color: 'var(--app-text-muted)', marginLeft: '0.35rem' }}>(Direct Line)</span>
+                      <span style={{ fontSize: '0.75rem', color: 'var(--app-text-muted)', marginLeft: '0.35rem' }}>{language === 'sw' ? '(Namba ya Moja kwa Moja)' : '(Direct Line)'}</span>
                     </div>
                   </div>
                 </div>
@@ -470,7 +470,7 @@ export default function HomePage() {
                     </div>
                     <div>
                       <strong style={{ color: 'var(--app-text-primary)' }}>info@myday.co.tz</strong><br />
-                      <span style={{ fontSize: '0.78rem', color: 'var(--app-text-muted)' }}>Partnerships & Corporate HQ</span>
+                      <span style={{ fontSize: '0.78rem', color: 'var(--app-text-muted)' }}>{language === 'sw' ? 'Ushirikiano & Makao Makuu ya Kampuni' : 'Partnerships & Corporate HQ'}</span>
                     </div>
                   </div>
                 </div>

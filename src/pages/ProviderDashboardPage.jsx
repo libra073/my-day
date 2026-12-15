@@ -7,8 +7,14 @@ import { isPastDateInDarEsSalaam } from '../services/businessSchedule';
 import { Store, Plus, ShieldCheck, MapPin, Calendar, Clock, Wallet, Percent, PiggyBank, Megaphone } from 'lucide-react';
 
 function ProviderDashboardPage() {
-  const { providers, setProviders, bookings, setBookings, commissionRate, user, language } = useAppContext();
+  const { providers, setProviders, bookings, setBookings, commissionRate, user, language, t } = useAppContext();
   const isSw = language === 'sw';
+  const statusLabels = {
+    confirmed: isSw ? 'Imethibitishwa' : 'Confirmed',
+    pending_deposit: isSw ? 'Inasubiri Dhamana' : 'Awaiting Deposit',
+    partial: isSw ? 'Malipo ya Sehemu' : 'Partially Paid',
+    cancelled: isSw ? 'Imefutwa' : 'Cancelled',
+  };
 
   const currentProviderId = user?.providerId || (user?.role === 'provider' ? user.id : 'venue-1');
   const provider = providers.find(p => p.id === currentProviderId || p.id === user?.id) || providers[0];
@@ -82,7 +88,7 @@ function ProviderDashboardPage() {
           <div>
             <h1 style={{ fontSize: '1.75rem', color: 'var(--app-text-primary, #0F172A)', marginBottom: '0.2rem', fontWeight: 900, letterSpacing: '-0.025em' }}>{provider.name}</h1>
             <p style={{ fontSize: '0.88rem', color: 'var(--app-text-muted, #64748B)', display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '0.35rem 0.45rem' }}>
-              <MapPin size={14} color="var(--color-primary, #0071E3)" style={{ flexShrink: 0 }} /> {provider.location} • {isSw ? 'Kategoria' : 'Category'}: <strong style={{ textTransform: 'capitalize', color: 'var(--app-text-primary, #0F172A)' }}>{provider.category}</strong>
+              <MapPin size={14} color="var(--color-primary, #0071E3)" style={{ flexShrink: 0 }} /> {provider.location} • {isSw ? 'Kategoria' : 'Category'}: <strong style={{ textTransform: 'capitalize', color: 'var(--app-text-primary, #0F172A)' }}>{t('cat_' + provider.category, provider.category)}</strong>
             </p>
           </div>
         </div>
@@ -246,17 +252,17 @@ function ProviderDashboardPage() {
                           fontWeight: 800,
                           textTransform: 'uppercase'
                         }}>
-                          {b.status}
+                          {statusLabels[b.status] || b.status.replace(/_/g, ' ')}
                         </span>
                       </div>
 
-                      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.9rem', marginBottom: '0.5rem', color: 'var(--color-text)' }}>
-                        <span>Wedding Date: <strong style={{ color: 'var(--color-text)' }}>{b.date}</strong></span>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.25rem 0.75rem', fontSize: '0.9rem', marginBottom: '0.5rem', color: 'var(--color-text)' }}>
+                        <span>{isSw ? 'Tarehe ya Harusi' : 'Wedding Date'}: <strong style={{ color: 'var(--color-text)', whiteSpace: 'nowrap' }}>{b.date}</strong></span>
                         <span style={{ fontWeight: 800, color: 'var(--color-primary-hover)' }}>TSh {b.price.toLocaleString()}</span>
                       </div>
 
                       <div style={{ fontSize: '0.8rem', color: 'var(--color-text-muted)', marginBottom: '0.75rem' }}>
-                        Deposit Paid: TSh {(b.deposit || 0).toLocaleString()} • MY DAY Fee: TSh {(b.commission || 0).toLocaleString()}
+                        {isSw ? 'Dhamana Iliyolipwa' : 'Deposit Paid'}: TSh {(b.deposit || 0).toLocaleString()} • {isSw ? 'Ada ya MY DAY' : 'MY DAY Fee'}: TSh {(b.commission || 0).toLocaleString()}
                       </div>
 
                       <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
@@ -269,7 +275,7 @@ function ProviderDashboardPage() {
                               padding: '0.45rem 1rem',
                               borderRadius: 'var(--radius-pill)',
                             }}>
-                            Accept Booking
+                            {isSw ? 'Kubali Nafasi' : 'Accept Booking'}
                           </button>
  )}
                         <button onClick={() => handleToggleBookingStatus(b.id, 'cancelled')}
@@ -280,7 +286,7 @@ function ProviderDashboardPage() {
                             padding: '0.45rem 1rem',
                             borderRadius: 'var(--radius-pill)'
                           }}>
-                          Cancel
+                          {isSw ? 'Ghairi' : 'Cancel'}
                         </button>
                       </div>
                     </div>
@@ -292,7 +298,7 @@ function ProviderDashboardPage() {
             {/* Package Builder */}
             <div className="glass-slab glass-frosted-optical" style={{ ...glassCard, padding: '1.5rem' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', flexWrap: 'wrap', gap: '0.5rem' }}>
-                <h2 style={{ fontSize: '1.25rem', color: 'var(--app-text-primary, #0f172a)', fontWeight: 800 }}>Package &amp; Service Catalog</h2>
+                <h2 style={{ fontSize: '1.25rem', color: 'var(--app-text-primary, #0f172a)', fontWeight: 800 }}>{isSw ? 'Kifurushi & Orodha ya Huduma' : 'Package & Service Catalog'}</h2>
                 <button onClick={() => setShowPackageForm(!showPackageForm)}
                   className="btn-primary"
                   style={{ fontSize: '0.85rem', padding: '0.45rem 1rem', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>

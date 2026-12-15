@@ -26,6 +26,10 @@ export default function WorkspaceCollaborationCard() {
     vendor: { label: language === 'sw' ? 'Mtoa Huduma Aliyedhibitiwa' : 'Restricted Vendor', color: 'var(--app-text-secondary, #475569)', bg: 'var(--app-surface-elevated, #F1F5F9)' },
   };
 
+  const fmtDate = (val) => { const d = new Date(val); return Number.isNaN(d.getTime()) ? null : d.toLocaleDateString(); };
+  const fmtDateTime = (val) => { const d = new Date(val); return Number.isNaN(d.getTime()) ? null : d.toLocaleString(); };
+  const roleName = (role) => ROLE_LABELS[role]?.label || String(role || '').replace(/_/g, ' ');
+
   const [showInviteModal, setShowInviteModal] = useState(false);
   const [inviteEmail, setInviteEmail] = useState('');
   const [inviteRole, setInviteRole] = useState('partner');
@@ -277,10 +281,10 @@ export default function WorkspaceCollaborationCard() {
             }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
                 <span style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--color-primary-hover)' }}>
-                  ✅ {language === 'sw' ? 'Kiungo Kiko Tayari kwa' : 'Link Ready for'} {generatedInvite.role.toUpperCase()}
+                  ✅ {language === 'sw' ? 'Kiungo Kiko Tayari kwa' : 'Link Ready for'} {roleName(generatedInvite.role)}
                 </span>
                 <span style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)', display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
-                  <Clock size={12} /> {language === 'sw' ? 'Inaisha:' : 'Expires:'} {new Date(generatedInvite.expiresAt).toLocaleString()}
+                  <Clock size={12} /> {fmtDateTime(generatedInvite.expiresAt) ? `${language === 'sw' ? 'Inaisha' : 'Expires'}: ${fmtDateTime(generatedInvite.expiresAt)}` : null}
                 </span>
               </div>
               <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
@@ -342,7 +346,7 @@ export default function WorkspaceCollaborationCard() {
                     <td style={{ padding: '0.75rem 0.5rem' }}>
                       <div style={{ fontWeight: 700, color: 'var(--color-text)' }}>{m.name}</div>
                       <div style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)' }}>
-                        {language === 'sw' ? 'Alijiunga' : 'Joined'} {new Date(m.joinedAt).toLocaleDateString()}
+                        {fmtDate(m.joinedAt) ? `${language === 'sw' ? 'Alijiunga' : 'Joined'} ${fmtDate(m.joinedAt)}` : null}
                       </div>
                     </td>
                     <td style={{ padding: '0.75rem 0.5rem', color: 'var(--color-text-muted)' }}>
@@ -434,11 +438,11 @@ export default function WorkspaceCollaborationCard() {
               }}>
                 <div>
                   <span style={{ fontWeight: 700, color: 'var(--color-text)' }}>
-                    {language === 'sw' ? 'Wadhifa:' : 'Role:'} {inv.role.toUpperCase()}
+                    {language === 'sw' ? 'Wadhifa:' : 'Role:'} {roleName(inv.role)}
                   </span>
                   {inv.email && <span style={{ color: 'var(--color-text-muted)', marginLeft: '0.5rem' }}>({inv.email})</span>}
                   <div style={{ fontSize: '0.7rem', color: 'var(--color-text-muted)' }}>
-                    {language === 'sw' ? 'Inaisha:' : 'Expires:'} {new Date(inv.expiresAt).toLocaleString()}
+                    {fmtDateTime(inv.expiresAt) ? `${language === 'sw' ? 'Inaisha' : 'Expires'}: ${fmtDateTime(inv.expiresAt)}` : null}
                   </div>
                 </div>
 
@@ -468,7 +472,8 @@ export default function WorkspaceCollaborationCard() {
                       background: 'rgba(239, 68, 68, 0.1)',
                       color: 'var(--color-error)',
                       border: 'none',
-                      padding: '0.25rem 0.6rem',
+                      padding: '0.35rem 0.7rem',
+                      minHeight: 30,
                       borderRadius: 'var(--radius-sm)',
                       fontSize: '0.75rem',
                       fontWeight: 700,

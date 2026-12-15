@@ -1480,3 +1480,17 @@ html[data-theme="dark"] .ax-lang {
 html[data-theme="dark"] .ax-lang button {
   color: #c6b8e8;
 }
+
+/* larger tap targets for small inline auth links */
+.ax-inline-link {
+  padding: 0.4rem 0.2rem;
+  margin: -0.4rem -0.2rem;
+}
+.ax-switch button,
+.ax-legal a,
+.ax-legal button,
+.ax-terms a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+}

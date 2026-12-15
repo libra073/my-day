@@ -328,7 +328,7 @@ html[data-app-shell="dashboard"] .container {
   line-height: 1;
 }
 .ov-donut__hole span {
-  font-size: 0.62rem;
+  font-size: 0.72rem;
   color: #7a6e9e;
   margin-top: 3px;
 }
@@ -350,9 +350,8 @@ html[data-app-shell="dashboard"] .container {
   gap: 8px;
 }
 .ov-legend__name {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  min-width: 0;
+  white-space: normal;
 }
 .ov-legend__pct {
   margin-left: auto;
@@ -397,7 +396,7 @@ html[data-app-shell="dashboard"] .container {
   border-radius: 99px;
 }
 .ov-bar span {
-  font-size: 0.64rem;
+  font-size: 0.72rem;
   font-weight: 700;
   color: #6b5f93;
 }
@@ -631,6 +630,11 @@ html[data-theme="dark"] .ov-donut__hole {
   }
   .ov-donut-wrap {
     gap: 14px;
+  }
+  /* Stack the stat cards on phones so none is cut off at the edge */
+  .ov-stats {
+    flex-direction: column;
+    overflow-x: visible;
   }
 }
 

@@ -1949,7 +1949,7 @@ html[data-theme="dark"] .countdown-tile-number.is-secs {
   line-height: 1;
 }
 .budget-ring-sub {
-  font-size: 0.62rem;
+  font-size: .68rem;
   font-weight: 750;
   text-transform: uppercase;
   color: #64748b;
@@ -3238,5 +3238,19 @@ button:disabled, [role="button"][aria-disabled="true"] {
   }
   .ledger-cards {
     display: block;
+  }
+}
+
+/* stack the budget ring above the amount pills on phones so amounts are not clipped */
+@media (max-width: 480px) {
+  .budget-visual-row {
+    flex-wrap: wrap;
+  }
+  .budget-ring-wrapper {
+    margin: 0 auto;
+  }
+  .budget-pills-col {
+    flex-basis: 100%;
+    width: 100%;
   }
 }

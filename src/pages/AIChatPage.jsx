@@ -69,7 +69,7 @@ export default function AIChatPage() {
         {/* Navigation Breadcrumb & Header */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem', flexWrap: 'wrap', gap: '1rem' }}>
           <div>
-            <Link to="/" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.85rem', color: 'var(--color-text-muted)', fontWeight: 600, marginBottom: '0.25rem' }}>
+            <Link to="/" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.85rem', color: 'var(--color-text-muted)', fontWeight: 600, marginBottom: '0.25rem', padding: '0.35rem 0' }}>
               <ArrowLeft size={16} /> {t('nav_home', 'Home')}
             </Link>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>

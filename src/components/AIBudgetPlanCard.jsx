@@ -244,7 +244,7 @@ export default function AIBudgetPlanCard() {
               : `Baseline Food: ~TSh ${(meta.costBreakdown.variableCosts.foodPerGuest || 3500).toLocaleString()}/guest • Drinks: ~TSh ${(meta.costBreakdown.variableCosts.drinksPerGuest || 1200).toLocaleString()}/guest • Seating: ~TSh ${(meta.costBreakdown.variableCosts.seatingPerGuest || 800).toLocaleString()}/guest${meta.costBreakdown.fixedCosts?.subtotal > 0 ? ` • Fixed essentials: TSh ${meta.costBreakdown.fixedCosts.subtotal.toLocaleString()}` : ''}${meta.costBreakdown.regionalMultiplier !== 1 ? ` • Regional index: ×${meta.costBreakdown.regionalMultiplier}` : ''}`}
           </div>
           <div style={{ fontSize: '0.7rem', color: 'var(--color-text-muted)', fontStyle: 'italic', marginTop: '0.2rem', overflowWrap: 'anywhere' }}>
-            {isSwahili ? 'Makadirio haya yanatokana na viwango halisi vya soko Tanzania (Sio nukuu zilizothibitishwa za wauzaji).' : 'Estimates are based on Tanzanian market benchmarks (Not confirmed vendor quotations).'}
+            {isSwahili ? 'Makadirio haya yanatokana na viwango halisi vya soko Tanzania (Sio nukuu zilizothibitishwa za watoa huduma).' : 'Estimates are based on Tanzanian market benchmarks (Not confirmed vendor quotations).'}
           </div>
         </div>
       )}

@@ -4,7 +4,7 @@ import { Percent, ShieldCheck, Wallet, Store, CalendarCheck } from 'lucide-react
 import AdminMarketingPanel from '../components/marketing/AdminMarketingPanel';
 
 function AdminDashboardPage() {
-  const { providers, setProviders, bookings, commissionRate, setCommissionRate, language = 'en' } = useAppContext();
+  const { providers, setProviders, bookings, commissionRate, setCommissionRate, language = 'en', t } = useAppContext();
   const [activeTab, setActiveTab] = useState('overview');
 
   const totalPlatformGMV = bookings.reduce((sum, b) => sum + b.price, 0);
@@ -163,7 +163,7 @@ function AdminDashboardPage() {
               ? (language === 'sw' ? 'Uthibitishaji wa Watoa Huduma' : 'Provider Verifications')
               : tab === 'ledger'
                 ? (language === 'sw' ? `Daftari Kuu la Uhifadhi (${bookings.length})` : `Master Booking Ledger (${bookings.length})`)
-                : (language === 'sw' ? 'Masoko ya Wauzaji' : 'Vendor Marketing')}
+                : (language === 'sw' ? 'Masoko ya Watoa Huduma' : 'Vendor Marketing')}
           </button>
  ))}
       </div>
@@ -206,7 +206,7 @@ function AdminDashboardPage() {
                   </span>
                 </div>
                 <div style={{ fontSize: '0.85rem', color: 'var(--color-text-muted)', marginBottom: '0.5rem' }}>
-                  {language === 'sw' ? 'Eneo:' : 'Location:'} {p.location} • {language === 'sw' ? 'Kategoria:' : 'Category:'} <strong style={{ textTransform: 'capitalize', color: 'var(--color-text)' }}>{p.category}</strong>
+                  {language === 'sw' ? 'Eneo:' : 'Location:'} {p.location} • {language === 'sw' ? 'Kategoria:' : 'Category:'} <strong style={{ textTransform: 'capitalize', color: 'var(--color-text)' }}>{t('cat_' + p.category, p.category)}</strong>
                 </div>
                 <div style={{ fontSize: '0.8rem', color: 'var(--color-text-dim)', marginBottom: '0.75rem' }}>
                   {language === 'sw' ? 'Mawasiliano:' : 'Contact:'} {p.contact || (language === 'sw' ? 'Hakuna simu' : 'No phone')}
@@ -244,7 +244,7 @@ function AdminDashboardPage() {
                 <thead>
                   <tr style={{ background: 'var(--app-surface-secondary, rgba(255, 255, 255, 0.55))', borderBottom: '1px solid var(--app-border, rgba(255, 255, 255, 0.8))' }}>
                     {(language === 'sw'
-                      ? ['Namba ya Uhifadhi', 'Kategoria', 'Tarehe ya Sherehe', 'Jumla ya Gharama', 'Kianzio (30%)', 'Ada ya Jukwaa (5%)', 'Hali']
+                      ? ['Namba ya Uhifadhi', 'Kategoria', 'Tarehe ya Sherehe', 'Jumla ya Gharama', 'Dhamana (30%)', 'Ada ya Jukwaa (5%)', 'Hali']
                       : ['Booking ID', 'Category', 'Event Date', 'Gross Value', 'Deposit (30%)', 'Platform Fee (5%)', 'Status']
  ).map(h => (
                       <th key={h} style={{ padding: '0.75rem', color: 'var(--color-text-muted)', fontWeight: 700 }}>{h}</th>
@@ -255,7 +255,7 @@ function AdminDashboardPage() {
                   {bookings.map(b => (
                     <tr key={b.id} style={{ borderBottom: '1px solid var(--color-border)' }}>
                       <td style={{ padding: '0.75rem', fontFamily: 'monospace', fontWeight: 700, color: 'var(--color-text)' }}>{b.id}</td>
-                      <td style={{ padding: '0.75rem', textTransform: 'capitalize', color: 'var(--color-text-muted)' }}>{b.category}</td>
+                      <td style={{ padding: '0.75rem', textTransform: 'capitalize', color: 'var(--color-text-muted)' }}>{t('cat_' + b.category, b.category)}</td>
                       <td style={{ padding: '0.75rem', color: 'var(--color-text-muted)' }}>{b.date}</td>
                       <td style={{ padding: '0.75rem', fontWeight: 800, color: 'var(--color-text)' }}>TSh {b.price.toLocaleString()}</td>
                       <td style={{ padding: '0.75rem', color: 'var(--color-success)', fontWeight: 700 }}>TSh {(b.deposit || 0).toLocaleString()}</td>

@@ -35,7 +35,7 @@ export default function MarketingServicesPage() {
     <div className="container" style={{ padding: '2.5rem 1.25rem 4rem' }}>
       <header className="mktg-hero glass-slab glass-frosted-optical" style={{ ...glassCard, marginBottom: '2rem' }}>
         <span className="mktg-badge" style={{ color: '#7c6cf8', borderColor: '#7c6cf855', background: '#7c6cf814' }}>
-          <Megaphone size={13} /> {isSw ? 'Huduma za Masoko kwa Wauzaji' : 'Vendor Marketing Services'}
+          <Megaphone size={13} /> {isSw ? 'Huduma za Masoko kwa Watoa Huduma' : 'Vendor Marketing Services'}
         </span>
         <h1>{isSw ? 'Kuza biashara yako ya harusi na MY DAY' : 'Grow your wedding business with MY DAY'}</h1>
         <p>
@@ -54,7 +54,7 @@ export default function MarketingServicesPage() {
             style={{ padding: '0.7rem 1.6rem' }}
             onClick={() => {
               if (isLoggedIn) window.location.assign('/provider?tab=marketing');
-              else openAuthModal({ initialTab: 'register', contextNote: isSw ? 'Huduma za Masoko kwa Wauzaji' : 'Vendor Marketing Services' });
+              else openAuthModal({ initialTab: 'register', contextNote: isSw ? 'Huduma za Masoko kwa Watoa Huduma' : 'Vendor Marketing Services' });
             }}
           >
             {isSw ? 'Jisajili kama muuzaji kuanza' : 'Register as a vendor to start'}
@@ -95,7 +95,7 @@ export default function MarketingServicesPage() {
 
       <p style={{ fontSize: '0.8rem', color: 'var(--app-text-muted, #64748B)', lineHeight: 1.6 }}>
         {isSw
-          ? 'Bei huwekwa na wasimamizi wa MY DAY; huduma zinaanza kwa nukuu ya bei. Nafasi za udhamini huandikwa wazi "Sponsored", huisha kiotomatiki, na hazibadilishi mpangilio wa asili wa wauzaji.'
+          ? 'Bei huwekwa na wasimamizi wa MY DAY; huduma zinaanza kwa nukuu ya bei. Nafasi za udhamini huandikwa wazi "Sponsored", huisha kiotomatiki, na hazibadilishi mpangilio wa asili wa watoa huduma.'
           : 'Prices are set by MY DAY administrators; services start on quotation. Sponsored placements are visibly labelled “Sponsored”, expire automatically, and never alter organic vendor rankings.'}
       </p>
     </div>

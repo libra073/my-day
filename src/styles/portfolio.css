@@ -282,6 +282,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
+  padding: 0.3rem 0;
   font-weight: 800;
   color: var(--liquid-sapphire-500, #0066EE);
 }

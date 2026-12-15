@@ -24,7 +24,7 @@ export default function SponsoredStrip({ location, category = '' }) {
   if (!visible.length) return null;
 
   return (
-    <section className="mktg-grid" style={{ margin: '0 0 2rem' }} aria-label={language === 'sw' ? 'Wauzaji waliodhaminiwa' : 'Sponsored vendors'}>
+    <section className="mktg-grid" style={{ margin: '0 0 2rem' }} aria-label={language === 'sw' ? 'Watoa huduma waliodhaminiwa' : 'Sponsored vendors'}>
       {visible.map(p => (
         <Link
           key={p.id}

@@ -107,7 +107,7 @@
 }
 
 .ft__wordmark small {
-  font-size: 0.54rem;
+  font-size: 0.68rem;
   font-weight: 800;
   letter-spacing: 0.14em;
   color: #7fb2ff;
@@ -211,7 +211,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  font-size: 0.62rem;
+  font-size: 0.72rem;
   font-weight: 850;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -271,7 +271,7 @@
 
 .ft__phones li > span {
   margin-left: auto;
-  font-size: 0.63rem;
+  font-size: 0.72rem;
   font-weight: 650;
   color: #7f93b3;
   text-align: right;
@@ -373,7 +373,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  font-size: 0.62rem;
+  font-size: 0.72rem;
   font-weight: 850;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -574,4 +574,19 @@ html[data-theme="dark"] .ft {
   .ft__email {
     transition: none;
   }
+}
+
+/* larger tap targets for footer links */
+.ft__col ul a,
+.ft__legal a,
+.ft__minimal-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+}
+.ft__phones a,
+.ft__email,
+.ft__wa {
+  padding-top: 0.3rem;
+  padding-bottom: 0.3rem;
 }

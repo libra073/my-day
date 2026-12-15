@@ -165,14 +165,14 @@ function MyBookingsPage() {
                   }}>
                     {t(`cat_${b.category}`, b.category).split(' ')[0]}
                   </span>
-                  <span style={{ fontSize: '0.8rem', color: 'var(--app-text-muted, #64748B)', fontFamily: 'monospace', fontWeight: 600 }}>Ref: {b.id}</span>
+                  <span style={{ fontSize: '0.8rem', color: 'var(--app-text-muted, #64748B)', fontFamily: 'monospace', fontWeight: 600 }}>{isSw ? 'Kumbukumbu:' : 'Ref:'} {b.id}</span>
                 </div>
                 <h3 style={{ fontSize: '1.3rem', color: 'var(--app-text-primary, #0F172A)', marginBottom: '0.35rem', fontWeight: 700 }}>{b.provider?.name || 'Vendor'}</h3>
                 <div style={{ fontSize: '0.85rem', color: 'var(--app-text-secondary, #475569)', display: 'flex', alignItems: 'center', gap: '0.35rem', marginBottom: '0.25rem' }}>
                   <MapPin size={14} color="var(--color-primary, #0071E3)" /> {b.provider?.location}
                 </div>
                 <div style={{ fontSize: '0.85rem', color: 'var(--app-text-secondary, #475569)', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
-                  <Phone size={14} color="var(--color-primary, #0071E3)" /> Contact: {b.provider?.contact || '+255 700 000 000'}
+                  <Phone size={14} color="var(--color-primary, #0071E3)" /> {isSw ? 'Mawasiliano:' : 'Contact:'} {b.provider?.contact || '+255 700 000 000'}
                 </div>
               </div>
 

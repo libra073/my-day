@@ -211,7 +211,7 @@ function VendorDetailPage() {
 
   return (
     <div className="container" style={{ padding: '2rem 1.25rem' }}>
-      <Link to="/marketplace" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', marginBottom: '1.5rem', fontSize: '0.9rem', color: 'var(--color-text-muted)', fontWeight: 600 }}>
+      <Link to="/marketplace" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', marginBottom: '1.5rem', padding: '0.35rem 0', fontSize: '0.9rem', color: 'var(--color-text-muted)', fontWeight: 600 }}>
         <ArrowLeft size={16} /> {language === 'sw' ? 'Rudi Sokoni' : 'Back to Marketplace'}
       </Link>
 
