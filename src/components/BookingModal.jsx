@@ -319,7 +319,6 @@ function BookingModal({ provider, selectedPackage, initialDate, onClose, onSucce
 
           </div>
 
-          <div style={{ background: 'var(--clay-cream-2, #ffffff)', paddingTop: '0.75rem', marginTop: '0.5rem' }}>
           <div style={{
             background: 'var(--app-surface-secondary, rgba(245, 238, 255, 0.72))',
             border: '1.5px solid var(--app-border, rgba(142, 98, 248, 0.2))',
@@ -358,8 +357,7 @@ function BookingModal({ provider, selectedPackage, initialDate, onClose, onSucce
             >
               {language === 'sw' ? 'Hifadhi & Maelekezo ya Malipo' : 'Reserve & Payment Instructions'}
             </button>
-                    </div>
-</div>
+          </div>
         </form>
       </div>
     </div>,
