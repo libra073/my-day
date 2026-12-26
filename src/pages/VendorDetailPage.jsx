@@ -243,6 +243,14 @@ function VendorDetailPage() {
                 }}>
                   {categoryName(provider.category, language)}
                 </span>
+                {provider.premiumBadge && (
+                  <span
+                    className="rev-badge"
+                    style={{ marginLeft: '0.4rem', marginBottom: '0.65rem', verticalAlign: 'middle', color: '#6d28d9', borderColor: '#7c6cf855', background: '#7c6cf814' }}
+                  >
+                    {provider.premiumBadge}
+                  </span>
+                )}
                 <h1 style={{ fontSize: '2.1rem', color: 'var(--app-text-primary, #0F172A)', lineHeight: 1.2, marginBottom: '0.5rem', fontWeight: 900, letterSpacing: '-0.025em' }}>
                   {provider.name}
                 </h1>

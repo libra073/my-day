@@ -24,6 +24,7 @@ import {
   validateBookingDate,
 } from './businessSchedule.js';
 import { handleMarketingRequest } from './marketing.js';
+import { handleRevenueRequest, syncRevenueState, decorateVendors } from './revenue.js';
 
 // In-memory sliding window rate limiter
 const rateLimitMap = new Map();
@@ -131,7 +132,7 @@ export function handleApiRequest(req, res, urlObj) {
     await databaseReady();
 
     // Rate limit check on sensitive endpoints (prevent brute-force and spam)
-    if (['/api/auth/register', '/api/auth/login', '/api/auth/forgot-password', '/api/auth/reset-password', '/api/auth/send-verification', '/api/auth/verify-email', '/api/payments'].includes(pathname)) {
+    if (['/api/auth/register', '/api/auth/login', '/api/auth/forgot-password', '/api/auth/reset-password', '/api/auth/send-verification', '/api/auth/verify-email', '/api/payments', '/api/revenue/payment-requests'].includes(pathname)) {
       if (!checkRateLimit(req, res, 20, 60000)) {
         return;
       }
@@ -396,7 +397,10 @@ export function handleApiRequest(req, res, urlObj) {
     // VENDOR PARTNER REGISTRATION (public)
     // -------------------------------------------------------------
     if (pathname === '/api/vendors' && method === 'GET') {
-      const vendors = (db.vendors || []).map(v => ({ ...v }));
+      // Expire time-bound paid privileges before decorating the public catalogue.
+      const changed = syncRevenueState(db);
+      if (changed) await saveDatabase();
+      const vendors = decorateVendors(db);
       return json({ vendors });
     }
 
@@ -2372,6 +2376,13 @@ export function handleApiRequest(req, res, urlObj) {
       }
 
       return err(`API endpoint not found: ${method} ${pathname}`, 404);
+    }
+
+    // -------------------------------------------------------------
+    // REVENUE MANAGEMENT (manual payments, subscriptions, featured, ads)
+    // -------------------------------------------------------------
+    if (pathname.startsWith('/api/revenue')) {
+      return handleRevenueRequest({ req, res, method, pathname, urlObj, json, err, readBody, authenticate, db });
     }
 
     // -------------------------------------------------------------

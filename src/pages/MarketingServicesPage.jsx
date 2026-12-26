@@ -98,6 +98,11 @@ export default function MarketingServicesPage() {
           ? 'Bei huwekwa na wasimamizi wa MY DAY; huduma zinaanza kwa nukuu ya bei. Nafasi za udhamini huandikwa wazi "Sponsored", huisha kiotomatiki, na hazibadilishi mpangilio wa asili wa watoa huduma.'
           : 'Prices are set by MY DAY administrators; services start on quotation. Sponsored placements are visibly labelled “Sponsored”, expire automatically, and never alter organic vendor rankings.'}
       </p>
+      <p style={{ fontSize: '0.82rem', color: 'var(--app-text-muted, #64748B)', lineHeight: 1.6, marginTop: '0.8rem' }}>
+        <Link to="/premium-planning" style={{ color: 'var(--color-primary, #0071E3)', fontWeight: 800 }}>
+          {isSw ? 'Angalia huduma za hiari za kupanga harusi (kulipia) →' : 'Explore optional premium wedding planning services (paid) →'}
+        </Link>
+      </p>
     </div>
   );
 }

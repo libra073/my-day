@@ -15,19 +15,23 @@ export default function VendorPortfolio({ provider }) {
 
   const items = useMemo(() => {
     const own = (provider?.photos || []).filter(Boolean);
+    // Active premium plans carry a configurable portfolio limit; free/basic
+    // vendors keep the standard 6-frame gallery and expired plans fall back.
+    const planLimit = Number(provider?.subscription?.features?.maxPortfolioImages) || 0;
+    const limit = provider?.subscription ? Math.min(12, Math.max(6, planLimit)) : 6;
     const seed = String(provider?.id || provider?.name || '')
       .split('')
       .reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
     const used = new Set(own);
     const extras = [];
-    for (let i = 0; i < VENDOR_PORTFOLIO_POOL.length && own.length + extras.length < 6; i += 1) {
+    for (let i = 0; i < VENDOR_PORTFOLIO_POOL.length && own.length + extras.length < limit; i += 1) {
       const candidate = VENDOR_PORTFOLIO_POOL[(seed + i) % VENDOR_PORTFOLIO_POOL.length];
       if (used.has(candidate)) continue;
       used.add(candidate);
       extras.push(candidate);
     }
 
-    return [...own, ...extras].slice(0, 6).map((image, i) => ({
+    return [...own, ...extras].slice(0, limit).map((image, i) => ({
       id: `${provider?.id || 'vendor'}-${i}`,
       image,
       title: i === 0 ? provider?.name : language === 'sw' ? 'Kazi za hivi karibuni' : 'Recent work',

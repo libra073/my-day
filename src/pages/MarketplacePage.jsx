@@ -3,6 +3,8 @@ import { useSearchParams } from 'react-router-dom';
 import { useAppContext } from '../context/AppContext';
 import ProviderCard from '../components/ProviderCard';
 import SponsoredStrip from '../components/marketing/SponsoredStrip';
+import FeaturedVendorsStrip from '../components/revenue/FeaturedVendorsStrip';
+import AdBannerStrip from '../components/revenue/AdBannerStrip';
 import {
   Search, X, Sparkles, MapPin, SlidersHorizontal,
   Building2, Palette, Music, UtensilsCrossed, Scissors, Car,
@@ -136,6 +138,13 @@ export default function MarketplacePage() {
       result.sort((a, b) => getVendorBasePrice(b) - getVendorBasePrice(a));
     } else if (sortBy === 'rating') {
       result.sort((a, b) => (b.rating || 0) - (a.rating || 0));
+    } else {
+      // Recommended: live featured placements and premium plans get priority
+      // visibility. Expired placements lose their decoration server-side.
+      result.sort((a, b) =>
+        (Number(b.isFeatured) - Number(a.isFeatured))
+        || ((Number(b.priorityScore) || 0) - (Number(a.priorityScore) || 0))
+      );
     }
 
     return result;
@@ -143,6 +152,9 @@ export default function MarketplacePage() {
 
   return (
     <div className="container" style={{ padding: '3rem 1.25rem 6.5rem' }}>
+      <AdBannerStrip placement="marketplace_banner" />
+      <AdBannerStrip placement="category" category={activeCategory} />
+      <FeaturedVendorsStrip placement="category" category={activeCategory} />
       <SponsoredStrip location="banner" />
       <SponsoredStrip location="category" category={activeCategory} />
       {/* Top Hero Section with ample clearance */}

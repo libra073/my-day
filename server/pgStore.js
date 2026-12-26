@@ -32,7 +32,11 @@ const PLANNING = [
 // payments references marketing_requests, so the catalogue and requests load first.
 const INSERT_ORDER = [
   'profiles', 'workspaces', 'vendors', 'workspace_members', 'invitations',
-  'bookings', 'marketing_services', 'marketing_requests', 'payments',
+  'bookings', 'revenue_packages', 'revenue_settings',
+  'marketing_services', 'marketing_requests', 'payments',
+  'payment_requests', 'vendor_subscriptions', 'featured_listings',
+  'advertising_campaigns', 'payment_verifications', 'revenue_transactions',
+  'revenue_audit_logs',
   'marketing_request_events', 'marketing_request_assets',
   'marketing_request_messages', 'sponsored_placements', 'campaign_reports',
   ...PLANNING,
@@ -254,6 +258,57 @@ const MARKETING_COLUMNS = {
   },
 };
 
+// Revenue collections: typed columns hold every field RLS, expiry and the ledger
+// depend on; descriptions, snapshots and audit details round-trip via `data`.
+const REVENUE_COLUMNS = {
+  revenue_packages: {
+    id: 'id', slug: 'slug', kind: 'kind', active: 'active', priceTzs: 'price_tzs',
+    durationDays: 'duration_days', sort: 'sort', createdAt: 'created_at', updatedAt: 'updated_at',
+  },
+  vendor_subscriptions: {
+    id: 'id', vendorId: 'vendor_id', packageId: 'package_id', status: 'status',
+    startsAt: 'starts_at', endsAt: 'ends_at', sourcePaymentRequestId: 'source_payment_request_id',
+    createdAt: 'created_at', updatedAt: 'updated_at',
+  },
+  featured_listings: {
+    id: 'id', vendorId: 'vendor_id', packageId: 'package_id', paymentRequestId: 'payment_request_id',
+    placement: 'placement', category: 'category', priority: 'priority', startsAt: 'starts_at',
+    endsAt: 'ends_at', status: 'status', createdAt: 'created_at', updatedAt: 'updated_at',
+  },
+  advertising_campaigns: {
+    id: 'id', advertiserName: 'advertiser_name', advertiserContact: 'advertiser_contact',
+    advertiserEmail: 'advertiser_email', title: 'title', placement: 'placement',
+    category: 'category', packageId: 'package_id', vendorId: 'vendor_id', priceTzs: 'price_tzs',
+    startsAt: 'starts_at', endsAt: 'ends_at', status: 'status',
+    paymentRequestId: 'payment_request_id', createdAt: 'created_at', updatedAt: 'updated_at',
+  },
+  payment_requests: {
+    id: 'id', requesterId: 'requester_id', vendorId: 'vendor_id', kind: 'kind',
+    packageId: 'package_id', amountTzs: 'amount_tzs', method: 'method', status: 'status',
+    payerName: 'payer_name', payerPhone: 'payer_phone', txnRef: 'txn_ref',
+    submittedAt: 'submitted_at', reviewedBy: 'reviewed_by', reviewedAt: 'reviewed_at',
+    rejectionReason: 'rejection_reason', createdAt: 'created_at', updatedAt: 'updated_at',
+  },
+  payment_verifications: {
+    id: 'id', paymentRequestId: 'payment_request_id', decision: 'decision',
+    verifiedBy: 'verified_by', verifiedAmountTzs: 'verified_amount_tzs',
+    txnRef: 'txn_ref', note: 'note', createdAt: 'created_at',
+  },
+  revenue_transactions: {
+    id: 'id', sourceType: 'source_type', sourceId: 'source_id',
+    paymentRequestId: 'payment_request_id', vendorId: 'vendor_id', requesterId: 'requester_id',
+    amountTzs: 'amount_tzs', method: 'method', txnRef: 'txn_ref',
+    recordedBy: 'recorded_by', recordedAt: 'created_at',
+  },
+  revenue_audit_logs: {
+    id: 'id', actorId: 'actor_id', action: 'action', entityType: 'entity_type',
+    entityId: 'entity_id', createdAt: 'created_at',
+  },
+  revenue_settings: {
+    id: 'id', updatedBy: 'updated_by', updatedAt: 'updated_at',
+  },
+};
+
 function marketingToRow(cols) {
   return (rec) => {
     const row = {};
@@ -305,6 +360,10 @@ const COLLECTIONS = [
   { collection: 'bookings', table: 'bookings', toRow: bookingToRow, fromRow: rowToBooking },
   { collection: 'payments', table: 'payments', toRow: paymentToRow, fromRow: rowToPayment },
   ...Object.entries(MARKETING_COLUMNS).map(([name, cols]) => ({
+    collection: name, table: name,
+    toRow: marketingToRow(cols), fromRow: marketingFromRow(cols),
+  })),
+  ...Object.entries(REVENUE_COLUMNS).map(([name, cols]) => ({
     collection: name, table: name,
     toRow: marketingToRow(cols), fromRow: marketingFromRow(cols),
   })),

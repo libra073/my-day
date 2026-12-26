@@ -26,6 +26,7 @@ const LabLensPage = lazy(() => import('./pages/LabLensPage'));
 const ProviderDashboardPage = lazy(() => import('./pages/ProviderDashboardPage'));
 const AdminDashboardPage = lazy(() => import('./pages/AdminDashboardPage'));
 const MarketingServicesPage = lazy(() => import('./pages/MarketingServicesPage'));
+const PremiumPlanningPage = lazy(() => import('./pages/PremiumPlanningPage'));
 const AcceptInvitationPage = lazy(() => import('./pages/AcceptInvitationPage'));
 const AuthPage = lazy(() => import('./pages/AuthPage'));
 
@@ -109,6 +110,7 @@ function AppContent() {
               <Route path="/bookings" element={<MyBookingsPage />} />
               <Route path="/become-vendor" element={<BecomeVendorPage />} />
               <Route path="/marketing" element={<MarketingServicesPage />} />
+              <Route path="/premium-planning" element={<PremiumPlanningPage />} />
               <Route path="/contact" element={<ContactUsPage />} />
               {import.meta.env.DEV && (
                 <Route path="/lab/lens" element={<LabLensPage />} />

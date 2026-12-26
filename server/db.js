@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { isSupabaseConfigured } from './supabaseAdmin.js';
 import * as pgStore from './pgStore.js';
 import { seedMarketingServices } from './marketingSeed.js';
+import { seedRevenuePackages, seedRevenueSettings } from './revenueSeed.js';
 import { seedVendors } from './seedVendors.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -64,6 +65,15 @@ function getInitialDatabase() {
     marketing_request_messages: [],
     sponsored_placements: [],
     campaign_reports: [],
+    revenue_packages: seedRevenuePackages(),
+    vendor_subscriptions: [],
+    featured_listings: [],
+    advertising_campaigns: [],
+    payment_requests: [],
+    payment_verifications: [],
+    revenue_transactions: [],
+    revenue_audit_logs: [],
+    revenue_settings: seedRevenueSettings(),
     password_resets: [],
     email_verifications: []
   };
@@ -80,10 +90,20 @@ function initPg() {
     Object.assign(target, loaded);
     // Catalogue is configuration: seed the demo vendors on first boot, the
     // same way migration 0003 seeds marketing services in Postgres.
+    let bootChanged = false;
     if (!Array.isArray(target.vendors) || !target.vendors.length) {
       target.vendors = seedVendors();
-      pgStore.persist(target);
+      bootChanged = true;
     }
+    if (!Array.isArray(target.revenue_packages) || !target.revenue_packages.length) {
+      target.revenue_packages = seedRevenuePackages();
+      bootChanged = true;
+    }
+    if (!Array.isArray(target.revenue_settings) || !target.revenue_settings.length) {
+      target.revenue_settings = seedRevenueSettings();
+      bootChanged = true;
+    }
+    if (bootChanged) pgStore.persist(target);
     pgStore.setSnapshot(target);
     return target;
   })();
@@ -139,6 +159,15 @@ export function loadDatabase() {
         'marketing_request_messages',
         'sponsored_placements',
         'campaign_reports',
+        'revenue_packages',
+        'vendor_subscriptions',
+        'featured_listings',
+        'advertising_campaigns',
+        'payment_requests',
+        'payment_verifications',
+        'revenue_transactions',
+        'revenue_audit_logs',
+        'revenue_settings',
         'password_resets',
         'email_verifications'
       ];
@@ -154,6 +183,17 @@ export function loadDatabase() {
       // same way migration 0003 seeds Postgres.
       if (!dbData.marketing_services.length) {
         dbData.marketing_services = seedMarketingServices();
+        modified = true;
+      }
+
+      // Revenue catalogue and payment instruction placeholders are configuration,
+      // not demo data; admins edit them in the revenue console.
+      if (!dbData.revenue_packages.length) {
+        dbData.revenue_packages = seedRevenuePackages();
+        modified = true;
+      }
+      if (!dbData.revenue_settings.length) {
+        dbData.revenue_settings = seedRevenueSettings();
         modified = true;
       }
 
@@ -186,6 +226,8 @@ export function loadDatabase() {
   dbData = getInitialDatabase();
   dbData.marketing_services = seedMarketingServices();
   dbData.vendors = seedVendors();
+  dbData.revenue_packages = seedRevenuePackages();
+  dbData.revenue_settings = seedRevenueSettings();
   saveDatabaseSync();
   return dbData;
 }

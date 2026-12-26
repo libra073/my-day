@@ -3,8 +3,9 @@ import { useAppContext } from '../context/AppContext';
 import AvailabilityCalendar from '../components/AvailabilityCalendar';
 import VendorScheduleSettings from '../components/VendorScheduleSettings';
 import VendorMarketingPanel from '../components/marketing/VendorMarketingPanel';
+import VendorRevenuePanel from '../components/revenue/VendorRevenuePanel';
 import { isPastDateInDarEsSalaam } from '../services/businessSchedule';
-import { Store, Plus, ShieldCheck, MapPin, Calendar, Clock, Wallet, Percent, PiggyBank, Megaphone } from 'lucide-react';
+import { Store, Plus, ShieldCheck, MapPin, Calendar, Clock, Wallet, Percent, PiggyBank, Megaphone, Crown } from 'lucide-react';
 
 function ProviderDashboardPage() {
   const { providers, setProviders, bookings, setBookings, commissionRate, user, language, t } = useAppContext();
@@ -25,8 +26,12 @@ function ProviderDashboardPage() {
   const totalCommissionDeducted = Math.round(grossRevenue * commissionRate);
   const netPayout = grossRevenue - totalCommissionDeducted;
 
-  const [activeTab, setActiveTab] = useState(() =>
-    new URLSearchParams(window.location.search).get('tab') === 'marketing' ? 'marketing' : 'bookings');
+  const [activeTab, setActiveTab] = useState(() => {
+    const tabParam = new URLSearchParams(window.location.search).get('tab');
+    if (tabParam === 'marketing') return 'marketing';
+    if (tabParam === 'revenue' || tabParam === 'plan') return 'revenue';
+    return 'bookings';
+  });
   const [showPackageForm, setShowPackageForm] = useState(false);
   const [newPkg, setNewPkg] = useState({ name: '', price: 1000000, description: '' });
 
@@ -212,12 +217,36 @@ function ProviderDashboardPage() {
         >
           <Megaphone size={15} /> {isSw ? 'Masoko na Promosheni' : 'Marketing & Promotion'}
         </button>
+
+        <button
+          type="button"
+          onClick={() => setActiveTab('revenue')}
+          style={{
+            padding: '0.5rem 1.25rem',
+            borderRadius: '9999px',
+            border: 'none',
+            background: activeTab === 'revenue' ? 'var(--puck-bg)' : 'transparent',
+            color: activeTab === 'revenue' ? '#ffffff' : 'var(--app-text-muted)',
+            fontWeight: 750,
+            fontSize: '0.84rem',
+            cursor: 'pointer',
+            boxShadow: activeTab === 'revenue' ? '0 4px 12px rgba(0, 102, 238, 0.35)' : 'none',
+            transition: 'all 0.2s ease',
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '0.4rem'
+          }}
+        >
+          <Crown size={15} /> {isSw ? 'Mpango na Malipo' : 'Plan & Payments'}
+        </button>
       </div>
 
       {activeTab === 'schedule' ? (
         <VendorScheduleSettings vendorId={provider.id} />
  ) : activeTab === 'marketing' ? (
         <VendorMarketingPanel />
+ ) : activeTab === 'revenue' ? (
+        <VendorRevenuePanel provider={provider} />
  ) : (
         <div className="provider-dashboard-grid">
           {/* Left Column: Bookings & Package Builder */}

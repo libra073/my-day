@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useAppContext } from '../context/AppContext';
 import { Percent, ShieldCheck, Wallet, Store, CalendarCheck } from 'lucide-react';
 import AdminMarketingPanel from '../components/marketing/AdminMarketingPanel';
+import AdminRevenuePanel from '../components/revenue/AdminRevenuePanel';
 
 function AdminDashboardPage() {
   const { providers, setProviders, bookings, commissionRate, setCommissionRate, language = 'en', t } = useAppContext();
@@ -142,7 +143,7 @@ function AdminDashboardPage() {
 
       {/* Optical Capsule Tab Switcher */}
       <div className="glass-lens" style={{ display: 'inline-flex', flexWrap: 'wrap', maxWidth: '100%', gap: '0.4rem', background: 'var(--lens-bg)', padding: '0.3rem', borderRadius: '22px', border: 'var(--lens-border)', marginBottom: '2rem', boxShadow: '0 4px 14px rgba(15, 23, 42, 0.05)' }}>
-        {['overview', 'ledger', 'marketing'].map(tab => (
+        {['overview', 'ledger', 'revenue', 'marketing'].map(tab => (
           <button
             key={tab}
             onClick={() => setActiveTab(tab)}
@@ -163,12 +164,17 @@ function AdminDashboardPage() {
               ? (language === 'sw' ? 'Uthibitishaji wa Watoa Huduma' : 'Provider Verifications')
               : tab === 'ledger'
                 ? (language === 'sw' ? `Daftari Kuu la Uhifadhi (${bookings.length})` : `Master Booking Ledger (${bookings.length})`)
-                : (language === 'sw' ? 'Masoko ya Watoa Huduma' : 'Vendor Marketing')}
+                : tab === 'revenue'
+                  ? (language === 'sw' ? 'Usimamizi wa Mapato' : 'Revenue Management')
+                  : (language === 'sw' ? 'Masoko ya Watoa Huduma' : 'Vendor Marketing')}
           </button>
  ))}
       </div>
 
-      {/* Tab 3: Vendor Marketing Management */}
+      {/* Tab 3: Revenue Management */}
+      {activeTab === 'revenue' && <AdminRevenuePanel />}
+
+      {/* Tab 4: Vendor Marketing Management */}
       {activeTab === 'marketing' && <AdminMarketingPanel />}
 
       {/* Tab 1: Provider Verification Queue */}

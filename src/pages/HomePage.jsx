@@ -6,6 +6,8 @@ import PortfolioShowcase from '../components/PortfolioShowcase';
 import InteractiveBudgetWidget from '../components/InteractiveBudgetWidget';
 import ProviderCard from '../components/ProviderCard';
 import SponsoredStrip from '../components/marketing/SponsoredStrip';
+import FeaturedVendorsStrip from '../components/revenue/FeaturedVendorsStrip';
+import AdBannerStrip from '../components/revenue/AdBannerStrip';
 import StarRating from '../components/StarRating';
 import {
   Building2, Palette, Music, UtensilsCrossed, Scissors, Car,
@@ -18,7 +20,9 @@ export default function HomePage() {
   const { providers, t, language } = useAppContext();
   const officeStatus = getCurrentOfficeStatus();
 
-  const featuredVendors = providers.slice(0, 6);
+  const featuredVendors = [...providers]
+    .sort((a, b) => (Number(b.isFeatured) - Number(a.isFeatured)) || ((Number(b.priorityScore) || 0) - (Number(a.priorityScore) || 0)))
+    .slice(0, 6);
 
   const CATEGORIES_DATA = [
     { id: 'kumbi', name: t('cat_venues_title'), icon: Building2, count: t('cat_count_venues'), desc: t('cat_desc_venues') },
@@ -228,6 +232,8 @@ export default function HomePage() {
       {/* 4. Featured Verified Vendors Grid */}
       <section style={{ padding: '2.5rem 0 3.5rem', background: 'transparent' }}>
         <div className="container">
+          <AdBannerStrip placement="homepage_banner" />
+          <FeaturedVendorsStrip placement="homepage" />
           <SponsoredStrip location="homepage" />
           <SponsoredStrip location="featured" />
           <div style={{
@@ -263,6 +269,26 @@ export default function HomePage() {
             {featuredVendors.map((provider) => (
               <ProviderCard key={provider.id} provider={provider} />
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 4.25 Optional premium wedding planning CTA (free AI Planner stays free) */}
+      <section style={{ padding: '0 0 3.5rem' }}>
+        <div className="container">
+          <div className="glass-slab glass-frosted-optical rev-home-cta">
+            <div>
+              <span className="rev-kicker">{language === 'sw' ? 'Huduma ya hiari ya kulipia' : 'Optional paid service'}</span>
+              <h2>{language === 'sw' ? 'Unahitaji mpangaji wa harusi wa kibinafsi?' : 'Want a personal wedding planner?'}</h2>
+              <p>
+                {language === 'sw'
+                  ? 'Chagua huduma za kipekee za kupanga kutoka timu ya MY DAY. AI Planner yako ya bure inabaki bure na haijabadilishwa.'
+                  : 'Choose premium planning services from the MY DAY team. Your free AI Planner stays free and unchanged.'}
+              </p>
+            </div>
+            <Link to="/premium-planning" className="btn-primary">
+              <Sparkles size={15} /> {language === 'sw' ? 'Angalia huduma za upangaji' : 'Explore premium planning'}
+            </Link>
           </div>
         </div>
       </section>

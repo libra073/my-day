@@ -5,12 +5,12 @@ import { useAppContext } from '../context/AppContext';
 import StarRating from './StarRating';
 import BookingModal from './BookingModal';
 import PaymentModal from './PaymentModal';
-import { MapPin, Heart, ShieldCheck } from 'lucide-react';
+import { MapPin, Heart, ShieldCheck, Crown } from 'lucide-react';
 import { setSharedTransition } from '../lib/sharedTransition';
 
 export default function ProviderCard({ provider }) {
   const { t, isLoggedIn, openAuthPrompt, language } = useAppContext();
-  const { id, name, location, category, image, rating = 4.8, reviewsCount = 18, isFeatured } = provider;
+  const { id, name, location, category, image, rating = 4.8, reviewsCount = 18, isFeatured, premiumBadge = '' } = provider;
 
   const [showBookingModal, setShowBookingModal] = useState(false);
   const [activePayment, setActivePayment] = useState(null);
@@ -128,6 +128,21 @@ export default function ProviderCard({ provider }) {
             letterSpacing: '0.04em'
           }}>
             {t('featured')}
+          </span>
+        )}
+
+        {/* Active premium subscription badge (expires with the subscription) */}
+        {premiumBadge && (
+          <span
+            className="pcard-premium glass-lens"
+            style={{
+              position: 'absolute',
+              top: isFeatured ? '2.55rem' : '0.65rem',
+              left: '0.65rem',
+              zIndex: 2,
+            }}
+          >
+            <Crown size={11} /> {premiumBadge}
           </span>
         )}
 
