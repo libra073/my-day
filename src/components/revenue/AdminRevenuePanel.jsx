@@ -651,6 +651,14 @@ export default function AdminRevenuePanel() {
                               {r.paymentDetails && Object.entries(r.paymentDetails).filter(([, v]) => v).map(([k, v]) => (
                                 <p key={k}><strong>{k}:</strong> {String(v)}</p>
                               ))}
+                              {r.screenshotData && (
+                                <div style={{ marginTop: '0.5rem' }}>
+                                  <p><strong>{isSw ? 'Picha ya uthibitisho' : 'Payment screenshot'}</strong></p>
+                                  <a href={r.screenshotData} target="_blank" rel="noreferrer">
+                                    <img src={r.screenshotData} alt={isSw ? 'Picha ya uthibitisho' : 'Payment confirmation'} style={{ maxWidth: '100%', maxHeight: 240, borderRadius: 8, border: '1px solid rgba(0,0,0,0.1)' }} />
+                                  </a>
+                                </div>
+                              )}
                               {r.instructions && (
                                 <p className="rev-muted-line">
                                   {isSw ? 'Akaunti rasmi:' : 'Official account:'} {[r.instructions.bankName, r.instructions.accountName, r.instructions.accountNumber, r.instructions.phone, r.instructions.officeAddress].filter(Boolean).join(' · ') || '—'}

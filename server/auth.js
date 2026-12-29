@@ -102,15 +102,31 @@ export const ROLE_PERMISSIONS = {
  * Maps a verified Supabase user onto the local user table.
  * Creates the row on first contact and links it by email if it already exists.
  * Roles are server-owned: client-writable Supabase metadata never grants
- * privileges. Admins come only from the MYDAY_ADMIN_EMAILS bootstrap list;
- * vendor status comes from server-side business approval.
+ * privileges. Admin and super admin come only from the server-side
+ * MYDAY_ADMIN_EMAILS and MYDAY_SUPER_ADMIN_EMAILS bootstrap lists; vendor
+ * status comes from server-side business approval.
  */
-// Read at call time so the bootstrap list is authoritative per request and
-// configurable without a restart. Only server-env emails ever become admin.
-export function isAdminBootstrapEmail(email) {
-  const list = (process.env.MYDAY_ADMIN_EMAILS || '')
+// Read at call time so the bootstrap lists are authoritative per request and
+// configurable without a restart. Only server-env emails ever gain roles.
+function emailInList(envName, email) {
+  const list = (process.env[envName] || '')
     .split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
   return list.includes(String(email || '').toLowerCase());
+}
+
+export function isAdminRole(globalRole) {
+  return globalRole === 'admin' || globalRole === 'super_admin';
+}
+
+export function isSuperAdminRole(globalRole) {
+  return globalRole === 'super_admin';
+}
+
+// Super admin wins when an email appears in both bootstrap lists.
+export function bootstrapGlobalRole(email) {
+  if (emailInList('MYDAY_SUPER_ADMIN_EMAILS', email)) return 'super_admin';
+  if (emailInList('MYDAY_ADMIN_EMAILS', email)) return 'admin';
+  return 'customer';
 }
 
 export async function upsertUserFromSupabase(supaUser) {
@@ -130,7 +146,7 @@ export async function upsertUserFromSupabase(supaUser) {
       name: meta.full_name || email.split('@')[0] || 'MY DAY user',
       email,
       phone: meta.phone || '',
-      globalRole: isAdminBootstrapEmail(email) ? 'admin' : 'customer',
+      globalRole: bootstrapGlobalRole(email),
       emailVerified: Boolean(supaUser.email_confirmed_at),
       createdAt: new Date().toISOString(),
     };
@@ -143,7 +159,13 @@ export async function upsertUserFromSupabase(supaUser) {
   if (user.supabaseId !== supaUser.id) { user.supabaseId = supaUser.id; dirty = true; }
   if (supaUser.email_confirmed_at && !user.emailVerified) { user.emailVerified = true; dirty = true; }
   if (meta.full_name && !user.name) { user.name = meta.full_name; dirty = true; }
-  if (isAdminBootstrapEmail(email) && user.globalRole !== 'admin') { user.globalRole = 'admin'; dirty = true; }
+  // Bootstrap roles only promote, so an allowlisted admin never demotes a
+  // super admin.
+  const bootstrapRole = bootstrapGlobalRole(email);
+  const shouldPromote = bootstrapRole === 'super_admin'
+    ? user.globalRole !== 'super_admin'
+    : bootstrapRole === 'admin' && !isAdminRole(user.globalRole);
+  if (shouldPromote) { user.globalRole = bootstrapRole; dirty = true; }
   if (dirty) await saveDatabase();
   return user;
 }

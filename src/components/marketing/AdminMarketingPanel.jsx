@@ -4,6 +4,7 @@ import {
 } from 'lucide-react';
 import { useAppContext } from '../../context/AppContext';
 import api from '../../services/api';
+import { isAdminRole } from '../../lib/roles';
 import { marketingApi } from '../../services/marketingApi';
 import {
   StatusBadge, glassCard, pick, fmtTzs, MK_STATUS, MK_PAYMENT, ErrorNote, LoadingNote,
@@ -72,7 +73,7 @@ export default function AdminMarketingPanel() {
     marketingApi.requests().then(res => setRequests(res.requests || [])).catch(e => setError(e.message));
     marketingApi.services(true).then(res => setServices(res.services || [])).catch(e => setError(e.message));
     marketingApi.placements(true).then(res => setPlacements(res.placements || [])).catch(e => setError(e.message));
-    api.request('/api/admin/users').then(res => setAdmins((res.users || []).filter(u => u.globalRole === 'admin'))).catch(() => {});
+    api.request('/api/admin/users').then(res => setAdmins((res.users || []).filter(u => isAdminRole(u.globalRole)))).catch(() => {});
     api.request('/api/admin/vendors').then(res => setVendors(res.vendors || [])).catch(() => {});
   }, []);
   useEffect(loadAll, [loadAll]);

@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Loader2, ShieldCheck, Mail } from 'lucide-react';
 import { supabase, isSupabaseConfigured } from '../lib/supabaseClient';
 import { useAppContext } from '../context/AppContext';
+import { isAdminRole } from '../lib/roles';
 import AuthExperience from '../components/auth/AuthExperience';
 
 /**
@@ -36,7 +37,7 @@ export default function AuthCallbackPage() {
           setState('recovery');
         } else {
           const role = data.session.user?.user_metadata?.global_role;
-          navigate(role === 'provider' ? '/provider' : role === 'admin' ? '/admin' : '/dashboard', { replace: true });
+          navigate(role === 'provider' ? '/provider' : isAdminRole(role) ? '/admin' : '/dashboard', { replace: true });
         }
         return;
       }

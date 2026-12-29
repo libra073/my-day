@@ -8,6 +8,7 @@ import LiquidAtmosphericCanvas from './components/liquid-glass/LiquidAtmospheric
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import PageTitle from './lib/PageTitle';
+import { isAdminRole } from './lib/roles';
 import BudgetWidget from './components/BudgetWidget';
 import AIFloatingButton from './components/AIFloatingButton';
 import BackToTop from './components/BackToTop';
@@ -73,10 +74,10 @@ function AppContent() {
   // Guard routes based on active role
   const ProtectedRoute = ({ allowedRoles, children }) => {
     // Admin has superuser access to view and verify all role workspaces
-    const hasAccess = allowedRoles.includes(role) || role === 'admin';
+    const hasAccess = allowedRoles.includes(role) || isAdminRole(role);
     if (!hasAccess) {
       if (role === 'provider') return <Navigate to="/provider" replace />;
-      if (role === 'admin') return <Navigate to="/admin" replace />;
+      if (isAdminRole(role)) return <Navigate to="/admin" replace />;
       return <Navigate to="/dashboard" replace />;
     }
     return children;

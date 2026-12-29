@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { X, ShieldCheck, ClipboardCheck, Clock, AlertTriangle } from 'lucide-react';
 import { revenueApi } from '../../services/revenueApi';
 import { useBodyScrollLock } from '../../lib/overlayLock';
+import { isAdminRole } from '../../lib/roles';
 import {
   CATEGORY_OPTIONS, PAYMENT_METHODS, fmtTzs, methodLabel, pick,
 } from './revenueShared';
@@ -47,6 +48,7 @@ export default function PaymentRequestModal({
     payerName: user?.name || '', payerPhone: user?.phone || '',
     txnRef: '', accountName: '', payerAccount: '', paidAt: '', note: '',
   });
+  const [screenshot, setScreenshot] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
 
@@ -84,6 +86,7 @@ export default function PaymentRequestModal({
       payerPhone: initialRequest?.payerPhone || userPhone || '',
       txnRef: '', accountName: '', payerAccount: '', paidAt: '', note: '',
     });
+    setScreenshot('');
     if (initialRequest) {
       setRequestData(initialRequest);
       setInstructions(initialRequest.instructions || initialRequest.instructionsSnapshot || null);
@@ -163,6 +166,7 @@ export default function PaymentRequestModal({
         payerName: payer.payerName.trim(),
         payerPhone: payer.payerPhone.trim(),
         txnRef: payer.txnRef.trim(),
+        screenshot: screenshot || undefined,
         paymentDetails: {
           accountName: payer.accountName.trim(),
           payerAccount: payer.payerAccount.trim(),
@@ -320,7 +324,10 @@ export default function PaymentRequestModal({
             <fieldset className="rev-fieldset">
               <legend>{isSw ? 'Njia ya malipo' : 'Payment method'}</legend>
               <div className="rev-method-grid" role="radiogroup" aria-label={isSw ? 'Njia ya malipo' : 'Payment method'}>
-                {PAYMENT_METHODS.map(m => (
+                {(isAdminRole(user?.globalRole)
+                  ? PAYMENT_METHODS
+                  : PAYMENT_METHODS.filter(m => m.id !== 'cash')
+                ).map(m => (
                   <label key={m.id} className={`rev-method-option${method === m.id ? ' is-selected' : ''}`}>
                     <input
                       type="radio"
@@ -411,6 +418,24 @@ export default function PaymentRequestModal({
               <div className="mktg-field">
                 <label htmlFor="rev-pay-note">{isSw ? 'Maelezo (hiari)' : 'Note (optional)'}</label>
                 <input id="rev-pay-note" type="text" value={payer.note} onChange={e => setPayer({ ...payer, note: e.target.value })} />
+              </div>
+              <div className="mktg-field rev-span-2">
+                <label htmlFor="rev-pay-screenshot">{isSw ? 'Picha ya uthibitisho (hiari)' : 'Payment confirmation screenshot (optional)'}</label>
+                <input
+                  id="rev-pay-screenshot"
+                  type="file"
+                  accept="image/png,image/jpeg,image/webp"
+                  onChange={(e) => {
+                    const file = e.target.files?.[0];
+                    if (!file) { setScreenshot(''); return; }
+                    const reader = new FileReader();
+                    reader.onload = () => setScreenshot(String(reader.result || ''));
+                    reader.readAsDataURL(file);
+                  }}
+                />
+                {screenshot && (
+                  <img src={screenshot} alt={isSw ? 'Picha ya uthibitisho' : 'Payment confirmation'} style={{ maxWidth: '100%', maxHeight: 160, marginTop: '0.5rem', borderRadius: 8 }} />
+                )}
               </div>
 
               <div className="rev-span-2 rev-modal-actions">

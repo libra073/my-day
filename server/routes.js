@@ -8,7 +8,8 @@ import {
   revokeSessionToken,
   checkWorkspaceAccess,
   getWorkspaceMembership,
-  isAdminBootstrapEmail,
+  bootstrapGlobalRole,
+  isAdminRole,
   ROLE_PERMISSIONS,
   WORKSPACE_ROLES,
 } from './auth.js';
@@ -190,7 +191,7 @@ export function handleApiRequest(req, res, urlObj) {
         // Public registration never grants provider or admin from client input:
         // vendor status comes from business approval, admin only from the
         // server-side MYDAY_ADMIN_EMAILS bootstrap allowlist.
-        globalRole: isAdminBootstrapEmail(email) ? 'admin' : 'customer',
+        globalRole: bootstrapGlobalRole(email),
         emailVerified: false,
         createdAt: new Date().toISOString(),
       };
@@ -1653,7 +1654,7 @@ export function handleApiRequest(req, res, urlObj) {
         if (!user) return err('Unauthorized', 401);
 
         // Allow provider themselves or admin
-        if (user.globalRole !== 'admin' && user.id !== vendorId) {
+        if (!isAdminRole(user.globalRole) && user.id !== vendorId) {
           return err('Forbidden: You can only configure your own vendor schedule', 403);
         }
 
@@ -1698,7 +1699,7 @@ export function handleApiRequest(req, res, urlObj) {
 
       let list = db.appointments || [];
 
-      if (user.globalRole === 'admin') {
+      if (isAdminRole(user.globalRole)) {
         // Admin can inspect all
       } else if (user.globalRole === 'provider') {
         list = list.filter(a => a.vendorId === user.id);
@@ -1841,7 +1842,7 @@ export function handleApiRequest(req, res, urlObj) {
       const appointment = (db.appointments || []).find(a => a.id === appId);
       if (!appointment) return err('Appointment not found', 404);
 
-      if (user.globalRole !== 'admin' && appointment.customerId !== user.id && appointment.vendorId !== user.id) {
+      if (!isAdminRole(user.globalRole) && appointment.customerId !== user.id && appointment.vendorId !== user.id) {
         return err('Forbidden: You cannot modify this appointment', 403);
       }
 
@@ -1904,7 +1905,7 @@ export function handleApiRequest(req, res, urlObj) {
       const appointment = (db.appointments || []).find(a => a.id === appId);
       if (!appointment) return err('Appointment not found', 404);
 
-      if (user.globalRole !== 'admin' && appointment.customerId !== user.id && appointment.vendorId !== user.id) {
+      if (!isAdminRole(user.globalRole) && appointment.customerId !== user.id && appointment.vendorId !== user.id) {
         return err('Forbidden: You cannot cancel this appointment', 403);
       }
 
@@ -1988,7 +1989,7 @@ export function handleApiRequest(req, res, urlObj) {
       if (!user) return err('Unauthorized', 401);
 
       let userBookings = db.bookings || [];
-      if (user.globalRole === 'admin') {
+      if (isAdminRole(user.globalRole)) {
         // Admin views all platform bookings
       } else if (user.globalRole === 'provider') {
         userBookings = userBookings.filter(b => b.providerId === user.id);
@@ -2093,7 +2094,7 @@ export function handleApiRequest(req, res, urlObj) {
       const booking = (db.bookings || []).find(b => b.id === bookingId);
       if (!booking) return err('Booking not found', 404);
 
-      if (user.globalRole !== 'admin' && booking.customerId !== user.id && booking.providerId !== user.id) {
+      if (!isAdminRole(user.globalRole) && booking.customerId !== user.id && booking.providerId !== user.id) {
         return err('Forbidden: You do not have access to this booking', 403);
       }
 
@@ -2109,7 +2110,7 @@ export function handleApiRequest(req, res, urlObj) {
       const booking = (db.bookings || []).find(b => b.id === bookingId);
       if (!booking) return err('Booking not found', 404);
 
-      if (user.globalRole !== 'admin' && booking.customerId !== user.id && booking.providerId !== user.id) {
+      if (!isAdminRole(user.globalRole) && booking.customerId !== user.id && booking.providerId !== user.id) {
         return err('Forbidden: You cannot modify this booking', 403);
       }
 
@@ -2119,7 +2120,7 @@ export function handleApiRequest(req, res, urlObj) {
         const isCustomer = booking.customerId === user.id;
         const isProvider = booking.providerId === user.id;
         const allowed =
-          user.globalRole === 'admin' ? ['pending_deposit', 'partial', 'confirmed', 'cancelled']
+          isAdminRole(user.globalRole) ? ['pending_deposit', 'partial', 'confirmed', 'cancelled']
             : isCustomer ? ['cancelled']
               : isProvider ? ['cancelled', ...(booking.paidAmount >= booking.deposit ? ['confirmed'] : [])]
                 : [];
@@ -2146,11 +2147,11 @@ export function handleApiRequest(req, res, urlObj) {
       if (bookingId) {
         const booking = (db.bookings || []).find(b => b.id === bookingId);
         if (!booking) return err('Booking not found', 404);
-        if (user.globalRole !== 'admin' && booking.customerId !== user.id && booking.providerId !== user.id) {
+        if (!isAdminRole(user.globalRole) && booking.customerId !== user.id && booking.providerId !== user.id) {
           return err('Forbidden: You do not have access to this booking', 403);
         }
         paymentsList = paymentsList.filter(p => p.bookingId === bookingId);
-      } else if (user.globalRole !== 'admin') {
+      } else if (!isAdminRole(user.globalRole)) {
         paymentsList = paymentsList.filter(p => p.customerId === user.id);
       }
 
@@ -2178,7 +2179,7 @@ export function handleApiRequest(req, res, urlObj) {
       if (!booking) {
         return err('Booking not found', 404);
       }
-      if (user.globalRole !== 'admin' && booking.customerId !== user.id) {
+      if (!isAdminRole(user.globalRole) && booking.customerId !== user.id) {
         return err('Forbidden: You cannot pay for this booking', 403);
       }
 
@@ -2316,7 +2317,7 @@ export function handleApiRequest(req, res, urlObj) {
     if (pathname === '/api/complaints' && method === 'GET') {
       const { user } = authenticate();
       if (!user) return err('Unauthorized', 401);
-      const list = (db.complaints || []).filter(c => user.globalRole === 'admin' || c.userId === user.id);
+      const list = (db.complaints || []).filter(c => isAdminRole(user.globalRole) || c.userId === user.id);
       return json({ complaints: list });
     }
 
@@ -2326,7 +2327,7 @@ export function handleApiRequest(req, res, urlObj) {
     if (pathname.startsWith('/api/admin/')) {
       const { user } = authenticate();
       if (!user) return err('Unauthorized', 401);
-      if (user.globalRole !== 'admin') return err('Forbidden: administrator access required', 403);
+      if (!isAdminRole(user.globalRole)) return err('Forbidden: administrator access required', 403);
 
       if (pathname === '/api/admin/vendors' && method === 'GET') {
         return json({ vendors: db.vendors || [] });

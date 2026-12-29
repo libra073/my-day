@@ -36,7 +36,8 @@ async function runTests() {
   resetDatabase();
   resetRateLimits();
 
-  const admin = seedUser({ name: 'Revenue Admin', email: 'admin.rev@myday.test', globalRole: 'admin' });
+  const superAdmin = seedUser({ name: 'Revenue Super Admin', email: 'superadmin.rev@myday.test', globalRole: 'super_admin' });
+  const ordinaryAdmin = seedUser({ name: 'Ordinary Admin', email: 'admin.ordinary@myday.test', globalRole: 'admin' });
   const vendorUserA = seedUser({ name: 'Amina Vendor', email: 'vendor.a@myday.test', globalRole: 'provider', phone: '+255700000001' });
   const vendorUserB = seedUser({ name: 'Baraka Vendor', email: 'vendor.b@myday.test', globalRole: 'provider', phone: '+255700000002' });
   const customer = seedUser({ name: 'Neema Customer', email: 'customer.rev@myday.test', globalRole: 'customer', phone: '+255700000003' });
@@ -70,13 +71,13 @@ async function runTests() {
 
     {
       const priceEdit = await request('/api/revenue/packages/revpkg-sub-premium', {
-        method: 'PATCH', token: admin.token, body: { priceTzs: 25000, durationDays: 30 },
+        method: 'PATCH', token: superAdmin.token, body: { priceTzs: 25000, durationDays: 30 },
       });
       assert.equal(priceEdit.status, 200);
       assert.equal(priceEdit.data.package.priceTzs, 25000);
       const publicList = await request('/api/revenue/packages');
       assert.equal(publicList.data.packages.find(p => p.id === 'revpkg-sub-premium').priceTzs, 25000);
-      pass('Administrator can change package price; public price reflects config');
+      pass('Super Admin can change package price; public price reflects config');
     }
 
     {
@@ -85,7 +86,7 @@ async function runTests() {
       });
       assert.equal(denyCreate.status, 403);
       const newPkg = await request('/api/revenue/packages', {
-        method: 'POST', token: admin.token,
+        method: 'POST', token: superAdmin.token,
         body: {
           slug: 'custom-planning-plus', kind: 'planning_service',
           name: { en: 'Custom Planning Plus', sw: 'Mpango Maalum Plus' },
@@ -96,7 +97,7 @@ async function runTests() {
       });
       assert.equal(newPkg.status, 201);
       assert.equal(newPkg.data.package.priceTzs, 75000);
-      pass('Only admin can create packages; new configurable planning package works');
+      pass('Only the Super Admin can create packages; new configurable planning package works');
     }
 
     console.log('\n--- 2. Payment instructions sensitivity ---');
@@ -105,13 +106,15 @@ async function runTests() {
       assert.equal(anon.status, 401);
       const nonAdmin = await request('/api/revenue/payment-instructions', { token: vendorUserA.token });
       assert.equal(nonAdmin.status, 403);
+      const ordinary = await request('/api/revenue/payment-instructions', { token: ordinaryAdmin.token });
+      assert.equal(ordinary.status, 403);
       const unconfigured = await request('/api/revenue/payment-requests', {
         method: 'POST', token: vendorUserA.token,
         body: { packageId: 'revpkg-sub-premium', method: 'mpesa', targetData: {} },
       });
       assert.equal(unconfigured.status, 422, 'Unconfigured method must not accept payment requests');
       const update = await request('/api/revenue/payment-instructions', {
-        method: 'PATCH', token: admin.token,
+        method: 'PATCH', token: superAdmin.token,
         body: {
           methods: {
             mpesa: { enabled: true, accountName: 'MY DAY Ltd', phone: '255700999888', instructions: { en: 'Use M-Pesa number.', sw: 'Tumia namba ya M-Pesa.' } },
@@ -127,20 +130,22 @@ async function runTests() {
       const publicPackages = await request('/api/revenue/packages');
       assert.ok(!JSON.stringify(publicPackages.data).includes('255700999888'));
       assert.ok(!JSON.stringify(publicPackages.data).includes('0123456789'));
-      pass('Payment account details require admin; public package catalogue never leaks them');
+      pass('Payment account details require the Super Admin; public package catalogue never leaks them');
     }
 
-    console.log('\n--- 3. Unauthorized admin access ---');
+    console.log('\n--- 3. Unauthorized revenue access ---');
     {
       for (const path of ['/api/revenue/dashboard', '/api/revenue/campaigns', '/api/revenue/audit', '/api/revenue/featured']) {
         const anon = await request(path);
         assert.equal(anon.status, 401, `${path} anon should be 401`);
         const nonAdmin = await request(path, { token: vendorUserA.token });
         assert.equal(nonAdmin.status, 403, `${path} vendor should be 403`);
-        const ok = await request(path, { token: admin.token });
-        assert.equal(ok.status, 200, `${path} admin should be 200`);
+        const ordinary = await request(path, { token: ordinaryAdmin.token });
+        assert.equal(ordinary.status, 403, `${path} ordinary admin should be 403`);
+        const ok = await request(path, { token: superAdmin.token });
+        assert.equal(ok.status, 200, `${path} super admin should be 200`);
       }
-      pass('Admin revenue endpoints reject anonymous and non-admin callers');
+      pass('Revenue endpoints reject anonymous, vendor and ordinary admin callers');
     }
 
     console.log('\n--- 4. Package selection, manual submission, pending state ---');
@@ -178,7 +183,7 @@ async function runTests() {
       assert.equal(decorated.subscription, null);
       const subs = await request('/api/revenue/subscriptions', { token: vendorUserA.token });
       assert.equal(subs.data.subscriptions.length, 0);
-      const tx = await request('/api/revenue/dashboard', { token: admin.token });
+      const tx = await request('/api/revenue/dashboard', { token: superAdmin.token });
       assert.equal(tx.data.summary.pendingVerificationCount, 1);
       assert.equal(tx.data.summary.pendingVerificationAmountTzs, 25000);
       assert.equal(tx.data.summary.totalRevenueCollected, 0);
@@ -214,23 +219,23 @@ async function runTests() {
       pass('Vendors cannot access or list another vendor\'s payments; duplicate references are blocked');
     }
 
-    console.log('\n--- 6. Admin rejection ---');
+    console.log('\n--- 6. Super Admin rejection ---');
     {
       const noReason = await request(`/api/revenue/payment-requests/${subRequestA.id}/review`, {
-        method: 'POST', token: admin.token, body: { decision: 'reject', note: '' },
+        method: 'POST', token: superAdmin.token, body: { decision: 'reject', note: '' },
       });
       assert.equal(noReason.status, 422);
       const reject = await request(`/api/revenue/payment-requests/${subRequestA.id}/review`, {
-        method: 'POST', token: admin.token, body: { decision: 'reject', note: 'Reference not found on statement' },
+        method: 'POST', token: superAdmin.token, body: { decision: 'reject', note: 'Reference not found on statement' },
       });
       assert.equal(reject.status, 200);
       assert.equal(reject.data.paymentRequest.status, 'rejected');
       assert.equal(reject.data.paymentRequest.rejectionReason, 'Reference not found on statement');
-      const tx = await request('/api/revenue/dashboard', { token: admin.token });
+      const tx = await request('/api/revenue/dashboard', { token: superAdmin.token });
       assert.equal(tx.data.summary.totalRevenueCollected, 0);
       assert.equal(tx.data.summary.pendingVerificationCount, 0);
       const again = await request(`/api/revenue/payment-requests/${subRequestA.id}/review`, {
-        method: 'POST', token: admin.token, body: { decision: 'approve' },
+        method: 'POST', token: superAdmin.token, body: { decision: 'approve' },
       });
       assert.equal(again.status, 409);
       pass('Rejection requires a reason, records no revenue and cannot be reviewed twice');
@@ -249,7 +254,7 @@ async function runTests() {
         body: { payerName: 'Amina Vendor', txnRef: 'MP-REV-0002' },
       });
       const approve = await request(`/api/revenue/payment-requests/${reqId}/review`, {
-        method: 'POST', token: admin.token, body: { decision: 'approve', note: 'Statement matched' },
+        method: 'POST', token: superAdmin.token, body: { decision: 'approve', note: 'Statement matched' },
       });
       assert.equal(approve.status, 200);
       assert.equal(approve.data.paymentRequest.status, 'approved');
@@ -268,7 +273,7 @@ async function runTests() {
       assert.equal(my.data.activeSubscription.packageId, 'revpkg-sub-premium');
       assert.ok(new Date(my.data.activeSubscription.endsAt).getTime() > Date.now() + 29 * 86400000);
 
-      const dash = await request('/api/revenue/dashboard', { token: admin.token });
+      const dash = await request('/api/revenue/dashboard', { token: superAdmin.token });
       assert.equal(dash.data.summary.totalRevenueCollected, 25000);
       assert.equal(dash.data.summary.revenueThisMonth, 25000);
       assert.equal(dash.data.summary.revenueThisYear, 25000);
@@ -277,7 +282,7 @@ async function runTests() {
       assert.equal(dash.data.breakdownByMethod.mpesa, 25000);
       assert.equal(dash.data.transactions.length, 1);
       assert.equal(dash.data.transactions[0].txnRef, 'MP-REV-0002');
-      pass('Admin approval activates subscription, decorates vendor benefits and records collected revenue');
+      pass('Super Admin approval activates subscription, decorates vendor benefits and records collected revenue');
 
       // Upgrade to Business
       const createBiz = await request('/api/revenue/payment-requests', {
@@ -289,7 +294,7 @@ async function runTests() {
         method: 'POST', token: vendorUserA.token, body: { payerName: 'Amina Vendor', txnRef: 'MIX-REV-0003' },
       });
       const approveBiz = await request(`/api/revenue/payment-requests/${bizId}/review`, {
-        method: 'POST', token: admin.token, body: { decision: 'approve' },
+        method: 'POST', token: superAdmin.token, body: { decision: 'approve' },
       });
       assert.equal(approveBiz.status, 200);
       assert.equal(approveBiz.data.activation.action, 'upgraded');
@@ -299,7 +304,7 @@ async function runTests() {
       const decoratedBiz = (await request('/api/vendors')).data.vendors.find(v => v.id === vendorA.id);
       assert.equal(decoratedBiz.premiumBadge, 'Business');
       assert.equal(decoratedBiz.priorityScore, 40);
-      const dashBiz = await request('/api/revenue/dashboard', { token: admin.token });
+      const dashBiz = await request('/api/revenue/dashboard', { token: superAdmin.token });
       assert.equal(dashBiz.data.summary.totalRevenueCollected, 75000);
       assert.equal(dashBiz.data.breakdownByMethod.mpesa, 25000);
       assert.equal(dashBiz.data.breakdownByMethod.mixx, 50000);
@@ -319,7 +324,7 @@ async function runTests() {
         method: 'POST', token: vendorUserA.token, body: { payerName: 'Amina', txnRef: 'MP-REV-0004' },
       });
       const approve = await request(`/api/revenue/payment-requests/${id}/review`, {
-        method: 'POST', token: admin.token, body: { decision: 'approve' },
+        method: 'POST', token: superAdmin.token, body: { decision: 'approve' },
       });
       assert.equal(approve.status, 200);
       featuredId = approve.data.activation.featuredListingId;
@@ -330,7 +335,7 @@ async function runTests() {
       const decorated = (await request('/api/vendors')).data.vendors.find(v => v.id === vendorA.id);
       assert.equal(decorated.isFeatured, true);
       assert.equal(decorated.priorityScore, 140);
-      const dash = await request('/api/revenue/dashboard', { token: admin.token });
+      const dash = await request('/api/revenue/dashboard', { token: superAdmin.token });
       assert.equal(dash.data.summary.totalRevenueCollected, 105000);
       assert.equal(dash.data.summary.activeFeaturedListings, 1);
       assert.equal(dash.data.breakdownBySource.featured, 30000);
@@ -362,19 +367,19 @@ async function runTests() {
       assert.ok(my.data.featuredListings.some(l => l.id === featuredId && l.status === 'expired'));
       assert.ok(my.data.notifications.some(n => n.type === 'subscription_expired' && n.entityId === sub.id));
 
-      const dash = await request('/api/revenue/dashboard', { token: admin.token });
+      const dash = await request('/api/revenue/dashboard', { token: superAdmin.token });
       assert.equal(dash.data.summary.activePremiumSubscriptions, 0);
       assert.equal(dash.data.summary.activeFeaturedListings, 0);
       assert.equal(dash.data.summary.totalRevenueCollected, 105000, 'Expiry must not remove collected revenue');
       pass('Expired subscription and featured listing lose all public privileges; expiry notification recorded');
     }
 
-    console.log('\n--- 10. Manual administrator extension ---');
+    console.log('\n--- 10. Manual Super Admin extension ---');
     {
-      const subs = await request('/api/revenue/subscriptions', { token: admin.token });
+      const subs = await request('/api/revenue/subscriptions', { token: superAdmin.token });
       const expiredSub = subs.data.subscriptions.find(s => s.vendorId === vendorA.id);
       const extend = await request(`/api/revenue/subscriptions/${expiredSub.id}/extend`, {
-        method: 'POST', token: admin.token, body: { days: 10, note: 'Goodwill extension' },
+        method: 'POST', token: superAdmin.token, body: { days: 10, note: 'Goodwill extension' },
       });
       assert.equal(extend.status, 200);
       assert.equal(extend.data.subscription.status, 'active');
@@ -386,12 +391,12 @@ async function runTests() {
         method: 'POST', token: vendorUserA.token, body: { days: 30 },
       });
       assert.equal(nonAdmin.status, 403);
-      const dash = await request('/api/revenue/dashboard', { token: admin.token });
+      const dash = await request('/api/revenue/dashboard', { token: superAdmin.token });
       assert.ok(dash.data.summary.activePremiumSubscriptions >= 1);
-      pass('Admin can extend an expired subscription; vendor cannot; active subscription is restored');
+      pass('Super Admin can extend an expired subscription; vendor cannot; active subscription is restored');
     }
 
-    console.log('\n--- 11. Advertising workflow and admin campaign management ---');
+    console.log('\n--- 11. Advertising workflow and Super Admin campaign management ---');
     {
       // Pending advertising request B from earlier
       const submitB = await request(`/api/revenue/payment-requests/${requestB.id}/submit-reference`, {
@@ -400,7 +405,7 @@ async function runTests() {
       });
       assert.equal(submitB.status, 200);
       const approveB = await request(`/api/revenue/payment-requests/${requestB.id}/review`, {
-        method: 'POST', token: admin.token, body: { decision: 'approve' },
+        method: 'POST', token: superAdmin.token, body: { decision: 'approve' },
       });
       assert.equal(approveB.status, 200);
       assert.equal(approveB.data.activation.kind, 'advertising');
@@ -414,7 +419,7 @@ async function runTests() {
       assert.equal(live.priceTzs, undefined);
 
       const createCampaign = await request('/api/revenue/campaigns', {
-        method: 'POST', token: admin.token,
+        method: 'POST', token: superAdmin.token,
         body: {
           advertiserName: 'Serengeti Bridal', advertiserContact: '+255711111111', advertiserEmail: 'ads@serengeti.test',
           title: 'Serengeti Bridal Fair', description: 'Annual fair', placement: 'marketplace_banner',
@@ -425,22 +430,22 @@ async function runTests() {
       const cid = createCampaign.data.campaign.id;
       assert.equal(createCampaign.data.campaign.status, 'scheduled');
       const patch = await request(`/api/revenue/campaigns/${cid}`, {
-        method: 'PATCH', token: admin.token, body: { priceTzs: 45000, note: 'Negotiated rate' },
+        method: 'PATCH', token: superAdmin.token, body: { priceTzs: 45000, note: 'Negotiated rate' },
       });
       assert.equal(patch.status, 200);
       assert.equal(patch.data.campaign.priceTzs, 45000);
-      const all = await request('/api/revenue/campaigns', { token: admin.token });
+      const all = await request('/api/revenue/campaigns', { token: superAdmin.token });
       assert.equal(all.data.campaigns.find(c => c.id === cid).advertiserEmail, 'ads@serengeti.test');
       const noneLive = await request('/api/revenue/public/campaigns?placement=marketplace_banner');
       assert.ok(!noneLive.data.campaigns.some(c => c.id === cid), 'Scheduled campaign is not public yet');
       const cancel = await request(`/api/revenue/campaigns/${cid}`, {
-        method: 'PATCH', token: admin.token, body: { action: 'cancel' },
+        method: 'PATCH', token: superAdmin.token, body: { action: 'cancel' },
       });
       assert.equal(cancel.data.campaign.status, 'cancelled');
-      const dash = await request('/api/revenue/dashboard', { token: admin.token });
+      const dash = await request('/api/revenue/dashboard', { token: superAdmin.token });
       assert.equal(dash.data.summary.activeAdvertisingCampaigns, 1);
       assert.equal(dash.data.breakdownBySource.advertising, 50000);
-      pass('Advertising approval auto-activates campaign; public view hides contact and price; admin tracks campaigns');
+      pass('Advertising approval auto-activates campaign; public view hides contact and price; Super Admin tracks campaigns');
     }
 
     console.log('\n--- 12. Planning services and customer isolation ---');
@@ -460,7 +465,7 @@ async function runTests() {
         method: 'POST', token: customer.token, body: { payerName: 'Neema Customer', txnRef: 'MP-REV-0006' },
       });
       const approve = await request(`/api/revenue/payment-requests/${planRequestId}/review`, {
-        method: 'POST', token: admin.token, body: { decision: 'approve' },
+        method: 'POST', token: superAdmin.token, body: { decision: 'approve' },
       });
       assert.equal(approve.status, 200);
       assert.equal(approve.data.activation.kind, 'planning_service');
@@ -476,7 +481,7 @@ async function runTests() {
 
     console.log('\n--- 13. Revenue calculations and date filtering ---');
     {
-      const dash = await request('/api/revenue/dashboard', { token: admin.token });
+      const dash = await request('/api/revenue/dashboard', { token: superAdmin.token });
       // Collected: 25k (rejected no) + 50k upgrade + 30k featured + 50k advertising + 50k planning = 205k
       assert.equal(dash.data.summary.totalRevenueCollected, 205000);
       assert.equal(dash.data.summary.revenueThisMonth, 205000);
@@ -494,12 +499,12 @@ async function runTests() {
       assert.equal(dash.data.breakdownByMethod.airtel_money, undefined);
 
       const today = new Date().toISOString().slice(0, 10);
-      const todayDash = await request(`/api/revenue/dashboard?from=${today}&to=${today}`, { token: admin.token });
+      const todayDash = await request(`/api/revenue/dashboard?from=${today}&to=${today}`, { token: superAdmin.token });
       assert.equal(todayDash.data.summary.filteredRevenueCollected, 205000);
       assert.equal(todayDash.data.summary.totalRevenueCollected, 205000);
 
       const future = '2099-01-01';
-      const emptyRange = await request(`/api/revenue/dashboard?from=${future}`, { token: admin.token });
+      const emptyRange = await request(`/api/revenue/dashboard?from=${future}`, { token: superAdmin.token });
       assert.equal(emptyRange.data.summary.filteredRevenueCollected, 0);
       assert.equal(emptyRange.data.summary.totalRevenueCollected, 205000);
       assert.equal(emptyRange.data.transactions.length, 0);
@@ -523,13 +528,13 @@ async function runTests() {
       await request(`/api/revenue/payment-requests/${p2.data.paymentRequest.id}/submit-reference`, {
         method: 'POST', token: vendorUserB.token, body: { payerName: 'Baraka', txnRef: 'AIRTEL-REV-0007' },
       });
-      const dash = await request('/api/revenue/dashboard', { token: admin.token });
+      const dash = await request('/api/revenue/dashboard', { token: superAdmin.token });
       assert.equal(dash.data.summary.totalRevenueCollected, 205000);
       assert.equal(dash.data.summary.pendingVerificationCount, 1);
       assert.equal(dash.data.summary.pendingVerificationAmountTzs, 25000);
       assert.ok(dash.data.transactions.length === 5, 'Pending payment must not appear in revenue ledger');
 
-      const audit = await request('/api/revenue/audit', { token: admin.token });
+      const audit = await request('/api/revenue/audit', { token: superAdmin.token });
       const actions = audit.data.auditLogs.map(a => a.action);
       for (const expected of ['payment_approved', 'payment_rejected', 'package_updated', 'payment_instructions_updated', 'subscription_extended', 'subscription_activated', 'featured_listing_activated', 'campaign_activated']) {
         assert.ok(actions.includes(expected), `Audit log should include ${expected}`);
@@ -539,7 +544,7 @@ async function runTests() {
       pass('Pending payments are separated from collected revenue; privileged changes are audited');
     }
 
-    console.log('\n--- 15. Expiry notifications for vendor and admin controls ---');
+    console.log('\n--- 15. Expiry notifications for vendor and Super Admin controls ---');
     {
       const db = loadDatabase();
       const sub = db.vendor_subscriptions.find(s => s.vendorId === vendorA.id && s.status === 'active');

@@ -10,6 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { saveDatabase } from './db.js';
+import { isAdminRole } from './auth.js';
 import { isSupabaseConfigured, supabaseAdmin } from './supabaseAdmin.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -69,7 +70,7 @@ function publicService(s) {
 export async function handleMarketingRequest(ctx) {
   const { method, pathname, urlObj, json, err, readBody, authenticate, db } = ctx;
   const { user } = authenticate();
-  const isAdmin = user?.globalRole === 'admin';
+  const isAdmin = isAdminRole(user?.globalRole);
   const isVendor = user?.globalRole === 'provider';
 
   // Guards send the error response themselves and return true when denied.
@@ -247,7 +248,7 @@ export async function handleMarketingRequest(ctx) {
 
       if (action === 'assign') {
         const assignee = db.users.find(u => u.id === body.assigneeId);
-        if (!assignee || assignee.globalRole !== 'admin') return err('Assignee must be a MY DAY team administrator', 422);
+        if (!assignee || !isAdminRole(assignee.globalRole)) return err('Assignee must be a MY DAY team administrator', 422);
         request.assigneeId = assignee.id;
         request.updatedAt = nowIso();
         pushEvent(db, request, user, 'assignment', { note: `Assigned to ${assignee.name || assignee.email}` });

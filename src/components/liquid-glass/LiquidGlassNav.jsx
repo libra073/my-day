@@ -10,6 +10,7 @@ import AuthModal from '../AuthModal';
 import NotificationBell from '../NotificationBell';
 import { useSparkleBurst } from '../motion/MotionSparkles';
 import { useBodyScrollLock } from '../../lib/overlayLock';
+import { isAdminRole } from '../../lib/roles';
 
 export default function LiquidGlassNav({ onOpenAuth }) {
   const { role, user, isLoggedIn, logoutUser, bookings, language, setLanguage, t, theme, toggleTheme, openAuthModal } = useAppContext();
@@ -148,7 +149,7 @@ export default function LiquidGlassNav({ onOpenAuth }) {
           <span>{t('nav_provider_portal', 'Vendor Portal')}</span>
         </Link>
       )}
-      {role === 'admin' && (
+      {isAdminRole(role) && (
         <Link to="/admin" className={`cl-link motion-nav-link ${isActive('/admin') ? 'is-active' : ''}`} onClick={() => setMobileOpen(false)}
           aria-label={t('nav_admin_console', 'Admin Console')} title={t('nav_admin_console', 'Admin Console')} aria-current={isActive('/admin') ? 'page' : undefined}>
           <Shield size={15} />

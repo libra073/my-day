@@ -1,11 +1,12 @@
 // MY DAY Revenue Management API (manual payments, no payment gateway).
 //
-// Revenue is recognised only when an administrator approves a payment request.
+// Revenue is recognised only when the Super Admin approves a payment request.
 // Submitting a transaction reference moves a request to pending_verification
 // and never activates a service. Every privileged change is audited.
 
 import crypto from 'node:crypto';
 import { saveDatabase } from './db.js';
+import { isSuperAdminRole } from './auth.js';
 import { defaultPaymentInstructions } from './revenueSeed.js';
 
 const nowIso = () => new Date().toISOString();
@@ -349,6 +350,7 @@ function requestView(request, db, { includeInstructions = false } = {}) {
     payerName: request.payerName || '',
     payerPhone: request.payerPhone || '',
     txnRef: request.txnRef || '',
+    screenshotData: request.screenshotData || null,
     paymentDetails: request.paymentDetails || {},
     targetData: request.targetData || {},
     submittedAt: request.submittedAt || null,
@@ -488,7 +490,7 @@ function parseTargetData(kind, body, user, vendor, pkg) {
 export async function handleRevenueRequest(ctx) {
   const { method, pathname, urlObj, json, err, readBody, authenticate, db } = ctx;
   const { user } = authenticate();
-  const isAdmin = user?.globalRole === 'admin';
+  const isSuperAdmin = isSuperAdminRole(user?.globalRole);
 
   // Sync expiry on every revenue read/write so a stale active flag can never
   // keep a paid privilege alive past its end date.
@@ -499,14 +501,14 @@ export async function handleRevenueRequest(ctx) {
     if (!user) { err('Unauthorized', 401); return true; }
     return false;
   };
-  const requireAdmin = () => {
+  const requireSuperAdmin = () => {
     if (!user) { err('Unauthorized', 401); return true; }
-    if (!isAdmin) { err('Forbidden: administrator access required', 403); return true; }
+    if (!isSuperAdmin) { err('Forbidden: super administrator access required', 403); return true; }
     return false;
   };
   const ownsRequest = (request) => {
     if (!request || !user) return false;
-    if (isAdmin) return true;
+    if (isSuperAdmin) return true;
     if (request.requesterId === user.id) return true;
     if (request.vendorId) {
       const vendor = resolveVendor(db, user);
@@ -519,7 +521,7 @@ export async function handleRevenueRequest(ctx) {
   if (pathname === '/api/revenue/packages' && method === 'GET') {
     const all = urlObj.searchParams.get('all') === '1';
     if (all) {
-      if (requireAdmin()) return;
+      if (requireSuperAdmin()) return;
       return json({ packages: [...db.revenue_packages].sort((a, b) => (a.sort || 0) - (b.sort || 0)) });
     }
     const packages = db.revenue_packages
@@ -529,7 +531,7 @@ export async function handleRevenueRequest(ctx) {
   }
 
   if (pathname === '/api/revenue/packages' && method === 'POST') {
-    if (requireAdmin()) return;
+    if (requireSuperAdmin()) return;
     const body = await readBody();
     const slug = cleanString(body.slug, 60).toLowerCase();
     if (!/^[a-z0-9-]{3,60}$/.test(slug)) return err('A valid slug is required (lowercase letters, numbers, hyphens).', 422);
@@ -576,7 +578,7 @@ export async function handleRevenueRequest(ctx) {
 
   const packageMatch = pathname.match(/^\/api\/revenue\/packages\/([a-zA-Z0-9_-]+)$/);
   if (packageMatch && method === 'PATCH') {
-    if (requireAdmin()) return;
+    if (requireSuperAdmin()) return;
     const pkg = db.revenue_packages.find(p => p.id === packageMatch[1]);
     if (!pkg) return err('Package not found', 404);
     const body = await readBody();
@@ -639,7 +641,7 @@ export async function handleRevenueRequest(ctx) {
 
   // ------------------------------------------------- payment instructions
   if (pathname === '/api/revenue/payment-instructions' && method === 'GET') {
-    if (requireAdmin()) return;
+    if (requireSuperAdmin()) return;
     const settings = paymentSettings(db);
     const methods = {};
     for (const m of PAYMENT_METHODS) {
@@ -650,7 +652,7 @@ export async function handleRevenueRequest(ctx) {
   }
 
   if (pathname === '/api/revenue/payment-instructions' && method === 'PATCH') {
-    if (requireAdmin()) return;
+    if (requireSuperAdmin()) return;
     const body = await readBody();
     const settings = paymentSettings(db);
     const incoming = body && typeof body.methods === 'object' && body.methods ? body.methods : {};
@@ -691,7 +693,7 @@ export async function handleRevenueRequest(ctx) {
   // ----------------------------------------------------- payment requests
   if (pathname === '/api/revenue/payment-requests' && method === 'GET') {
     if (requireAuth()) return;
-    let list = isAdmin ? [...db.payment_requests] : db.payment_requests.filter(r => ownsRequest(r));
+    let list = isSuperAdmin ? [...db.payment_requests] : db.payment_requests.filter(r => ownsRequest(r));
     const status = urlObj.searchParams.get('status');
     const kind = urlObj.searchParams.get('kind');
     const from = urlObj.searchParams.get('from');
@@ -702,7 +704,7 @@ export async function handleRevenueRequest(ctx) {
     if (to) list = list.filter(r => inDateRange(r.createdAt, null, to));
     list.sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
     return json({
-      paymentRequests: list.map(r => requestView(r, db, { includeInstructions: isAdmin || r.requesterId === user.id })),
+      paymentRequests: list.map(r => requestView(r, db, { includeInstructions: isSuperAdmin || r.requesterId === user.id })),
     });
   }
 
@@ -721,7 +723,14 @@ export async function handleRevenueRequest(ctx) {
     if (!methodIsConfigured(paymentMethod, cfg)) {
       return err('Payment instructions for this method are not configured yet. Choose another method or contact MY DAY.', 422);
     }
-    const vendor = resolveVendor(db, user);
+    if (paymentMethod === 'cash' && !isSuperAdmin) {
+      return err('Cash payments are recorded by the Super Admin only.', 403);
+    }
+    let vendor = resolveVendor(db, user);
+    if (isSuperAdmin && body.vendorId) {
+      const byId = (db.vendors || []).find(v => v.id === body.vendorId);
+      if (byId) vendor = byId;
+    }
     if (['subscription', 'featured'].includes(pkg.kind)) {
       if (!isVendorUser(user) || !vendor) {
         return err('Only registered vendors can purchase this package.', 403);
@@ -809,6 +818,18 @@ export async function handleRevenueRequest(ctx) {
       for (const key of ['accountName', 'payerAccount', 'paidAt', 'note', 'bankName', 'branch']) {
         if (detailsIn[key] !== undefined) paymentDetails[key] = cleanString(detailsIn[key], key === 'note' ? 500 : 160);
       }
+      const screenshot = typeof body.screenshot === 'string'
+        ? body.screenshot
+        : (typeof detailsIn.screenshot === 'string' ? detailsIn.screenshot : '');
+      if (screenshot) {
+        if (!/^data:image\/(png|jpe?g|webp);base64,/i.test(screenshot)) {
+          return err('Payment screenshot must be a PNG, JPEG or WebP image.', 422);
+        }
+        if (screenshot.length > 2000000) {
+          return err('Payment screenshot is too large (max 1.5 MB).', 422);
+        }
+        request.screenshotData = screenshot;
+      }
       const now = nowIso();
       request.payerName = payerName;
       request.payerPhone = payerPhone;
@@ -818,7 +839,7 @@ export async function handleRevenueRequest(ctx) {
       request.submittedAt = now;
       request.updatedAt = now;
       audit(db, user, 'payment_reference_submitted', 'payment_request', request.id, {
-        note: 'Customer submitted manual payment reference; awaiting administrator verification.',
+        note: 'Customer submitted manual payment reference; awaiting Super Admin verification.',
         details: { txnRef, method: request.method, amountTzs: request.amountTzs },
       });
       await saveDatabase();
@@ -839,7 +860,7 @@ export async function handleRevenueRequest(ctx) {
     }
 
     if (sub === '/review' && method === 'POST') {
-      if (requireAdmin()) return;
+      if (requireSuperAdmin()) return;
       if (request.status !== 'pending_verification') {
         return err('This payment request is not pending verification.', 409);
       }
@@ -891,6 +912,10 @@ export async function handleRevenueRequest(ctx) {
           verifiedAmountTzs: request.amountTzs,
           txnRef: request.txnRef,
           note,
+          packageId: request.packageId,
+          vendorId: request.vendorId || null,
+          previousStatus: request.status,
+          newStatus: 'approved',
           createdAt: nowStr,
         };
         if (!db.payment_verifications) db.payment_verifications = [];
@@ -1030,6 +1055,13 @@ export async function handleRevenueRequest(ctx) {
         request.reviewedAt = nowStr;
         request.rejectionReason = null;
         request.updatedAt = nowStr;
+        const pkgName = request.packageSnapshot?.name?.en || 'package';
+        notify(
+          db, request.requesterId, 'payment_approved',
+          'Payment approved',
+          `Your payment for ${pkgName} was approved and the service is now active.`,
+          request.id, 'payment_request'
+        );
         audit(db, user, 'payment_approved', 'payment_request', request.id, {
           note: note || `Approved payment of TSh ${Number(request.amountTzs).toLocaleString()}`,
           details: { txnRef: request.txnRef, amountTzs: request.amountTzs, method: request.method, sourceType: request.kind, sourceId, transactionId: transaction.id },
@@ -1052,6 +1084,10 @@ export async function handleRevenueRequest(ctx) {
         verifiedAmountTzs: request.amountTzs,
         txnRef: request.txnRef,
         note,
+        packageId: request.packageId,
+        vendorId: request.vendorId || null,
+        previousStatus: request.status,
+        newStatus: 'rejected',
         createdAt: nowIso(),
       };
       if (!db.payment_verifications) db.payment_verifications = [];
@@ -1061,6 +1097,13 @@ export async function handleRevenueRequest(ctx) {
       request.reviewedBy = user.id;
       request.reviewedAt = verification.createdAt;
       request.updatedAt = verification.createdAt;
+      const pkgName = request.packageSnapshot?.name?.en || 'package';
+      notify(
+        db, request.requesterId, 'payment_rejected',
+        'Payment rejected',
+        `Your payment for ${pkgName} was rejected: ${note}. You may submit a corrected payment request.`,
+        request.id, 'payment_request'
+      );
       audit(db, user, 'payment_rejected', 'payment_request', request.id, {
         note,
         details: { txnRef: request.txnRef, amountTzs: request.amountTzs, method: request.method },
@@ -1079,7 +1122,7 @@ export async function handleRevenueRequest(ctx) {
   if (pathname === '/api/revenue/subscriptions' && method === 'GET') {
     if (requireAuth()) return;
     let list = db.vendor_subscriptions;
-    if (!isAdmin) {
+    if (!isSuperAdmin) {
       if (!isVendorUser(user)) return err('Forbidden: vendor access required', 403);
       const vendor = resolveVendor(db, user);
       if (!vendor) return json({ subscriptions: [] });
@@ -1093,7 +1136,7 @@ export async function handleRevenueRequest(ctx) {
 
   const subActionMatch = pathname.match(/^\/api\/revenue\/subscriptions\/([a-zA-Z0-9_-]+)\/(extend|cancel)$/);
   if (subActionMatch && method === 'POST') {
-    if (requireAdmin()) return;
+    if (requireSuperAdmin()) return;
     const subscription = db.vendor_subscriptions.find(s => s.id === subActionMatch[1]);
     if (!subscription) return err('Subscription not found', 404);
     const body = await readBody();
@@ -1163,7 +1206,7 @@ export async function handleRevenueRequest(ctx) {
   }
 
   if (pathname === '/api/revenue/featured' && method === 'GET') {
-    if (requireAdmin()) return;
+    if (requireSuperAdmin()) return;
     const status = urlObj.searchParams.get('status');
     let list = [...db.featured_listings];
     if (status) list = list.filter(l => l.status === status);
@@ -1173,7 +1216,7 @@ export async function handleRevenueRequest(ctx) {
 
   const featuredMatch = pathname.match(/^\/api\/revenue\/featured\/([a-zA-Z0-9_-]+)$/);
   if (featuredMatch && method === 'PATCH') {
-    if (requireAdmin()) return;
+    if (requireSuperAdmin()) return;
     const listing = db.featured_listings.find(l => l.id === featuredMatch[1]);
     if (!listing) return err('Featured listing not found', 404);
     const body = await readBody();
@@ -1221,7 +1264,7 @@ export async function handleRevenueRequest(ctx) {
   }
 
   if (pathname === '/api/revenue/campaigns' && method === 'GET') {
-    if (requireAdmin()) return;
+    if (requireSuperAdmin()) return;
     const status = urlObj.searchParams.get('status');
     let list = [...db.advertising_campaigns];
     if (status) list = list.filter(c => c.status === status);
@@ -1230,7 +1273,7 @@ export async function handleRevenueRequest(ctx) {
   }
 
   if (pathname === '/api/revenue/campaigns' && method === 'POST') {
-    if (requireAdmin()) return;
+    if (requireSuperAdmin()) return;
     const body = await readBody();
     const advertiserName = cleanString(body.advertiserName, 160);
     const advertiserContact = cleanString(body.advertiserContact, 120);
@@ -1283,7 +1326,7 @@ export async function handleRevenueRequest(ctx) {
 
   const campaignMatch = pathname.match(/^\/api\/revenue\/campaigns\/([a-zA-Z0-9_-]+)$/);
   if (campaignMatch && method === 'PATCH') {
-    if (requireAdmin()) return;
+    if (requireSuperAdmin()) return;
     const campaign = db.advertising_campaigns.find(c => c.id === campaignMatch[1]);
     if (!campaign) return err('Campaign not found', 404);
     const body = await readBody();
@@ -1359,7 +1402,7 @@ export async function handleRevenueRequest(ctx) {
 
   // ---------------------------------------------------------- dashboard
   if (pathname === '/api/revenue/dashboard' && method === 'GET') {
-    if (requireAdmin()) return;
+    if (requireSuperAdmin()) return;
     const from = cleanString(urlObj.searchParams.get('from'), 10);
     const to = cleanString(urlObj.searchParams.get('to'), 10);
     const now = new Date();
@@ -1420,7 +1463,7 @@ export async function handleRevenueRequest(ctx) {
   }
 
   if (pathname === '/api/revenue/audit' && method === 'GET') {
-    if (requireAdmin()) return;
+    if (requireSuperAdmin()) return;
     const limit = Math.max(1, Math.min(500, Number(urlObj.searchParams.get('limit')) || 100));
     const logs = [...(db.revenue_audit_logs || [])]
       .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)))
